@@ -1,0 +1,1316 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array,placeins}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={Reynolds' (1886) Lubrication Theory Caps Load for Every Bearing Shape but Sets No Universal Friction Floor},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Shape-independent laws of fluid-film lubrication]{Reynolds' (1886) Lubrication Theory Caps Load for Every Bearing Shape but Sets No Universal Friction Floor}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76D08; Secondary 35J20, 49K20, 74F10, 76D07}
+\keywords{hydrodynamic lubrication, Reynolds equation, cavitation, Stribeck curve, surface texture, effective slip, Stokes flow, elastohydrodynamic lubrication, squeeze film, torsional rigidity, variational bounds}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dA}{\,\mathrm{d}A}
+\newcommand{\dV}{\,\mathrm{d}V}
+\newcommand{\dS}{\,\mathrm{d}S}
+\newcommand{\Div}{\nabla\cdot}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\essinf}{\operatorname{ess\,inf}}
+\newcommand{\esssup}{\operatorname{ess\,sup}}
+\newcommand{\CapThree}{\operatorname{Cap}_3}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25747842}{December 29, 2026, 10:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/FBVBS.ZGDXT}{mathpreprints.org/FBVBS.ZGDXT}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+A thin film of liquid or gas carries the load in bearings, seals, and joints. We prove five laws for such films that hold for every pad shape and every surface texture in their class, for all weak solutions that exist. A pad of area $A$ stands above a surface that slides at speed $U$; the fluid has reference viscosity $\eta_0$; the film has smallest thickness $h_{\min}$ and ratio $r$ of largest to smallest thickness. (1)~An exact identity places the gradient of the reduced pressure on a sphere in a weighted Hilbert space, for liquids and gases, for pressure-dependent viscosity, and with mass-conserving cavitation. It gives the sharp ceiling $\eta_0U^2A/(3h_{\min})$ for the dissipation of the reduced pressure, and ratios $r$ above~$4$ do not raise this ceiling. (2)~The load of the reduced pressure is at most $(2\pi)^{-1/2}\eta_0UA^{3/2}/h_{\min}^2$. For constant viscosity, (1) and (2) bound the physical dissipation by pressure-driven flow and the physical load. (3)~For constant viscosity and a full film, the friction $F$ and the load $W>0$ satisfy $F^2/(\eta_0U\sqrt{A}\,W)\ge c(r)$ with an explicit $c(r)$ that decays like $8.187/r$. The order $1/r$ is sharp, by explicit textures on a disk and in one dimension. So in Reynolds' theory no positive constant bounds this friction number from below for all textures. (4)~In three-dimensional Stokes flow driven by shear over a periodic texture, even infinitely deep pockets that do not widen below their openings add at most the slip length $\phi w/(4\sqrt3)$ for transverse grooves of width $w$, and $\phi D/8$ for circular dimples of diameter $D$, where $\phi$ is the area fraction of the openings. (5)~For elastic surfaces and Barus viscosity we bound the smallest film thickness from above in terms of the area that carries high pressure. For nonnegative excess pressure we bound the elastic deflection from below by the load. We also bound the squeeze force in three-dimensional Stokes flow at any finite slope of the gap. Numerical solutions in 104 multidimensional cases agree with selected statements of all five laws, and we compare selected bounds with four experimental data sets under stated modeling assumptions.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/FBVBS.ZGDXT}{mathpreprints.org/FBVBS.ZGDXT} and \href{https://github.com/david44hello/paper_lubrication_shape_independent_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 10:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25747842}{doi:10.5281/zenodo.25747842} (latest \href{https://doi.org/10.5281/zenodo.25747841}{25747841}) \textperiodcentered{} \href{https://github.com/david44hello/paper_lubrication_shape_independent_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_lubrication_shape_independent_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+\suppressfloats[t]
+\begin{table}[t]
+\centering
+\caption{What was known, and what this paper proves. The exact hypotheses stand in the theorems; Table~\ref{tab:summary} lists the formulas.}
+\label{tab:known_new}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+Question & Known before & Proved here \\
+\midrule
+Pressure-driven dissipation &
+The Reynolds equation~\cite{Reynolds1886}; mass-conserving Elrod--Adams cavitation~\cite{Elrod1981,Giacopini2010,Bertocchi2013}; pressure-dependent viscosity~\cite{Barus1893}; the reduced pressure as a tool for existence proofs and estimates~\cite{BayadaChupinGrec2008} &
+One exact identity for liquids and gases, for pressure-dependent viscosity, and with cavitation; from it a sharp ceiling for the reduced dissipation, which no longer grows once $h_{\max}\ge 4h_{\min}$ (Theorem~\ref{thm:sphere}) \\ \addlinespace
+Load &
+Rayleigh's optimal step in one dimension~\cite{Rayleigh1918}, with a later closed-form extension~\cite{McAllisterRohdeMcAllister1979}; one-dimensional optimal control~\cite{Maday1968,Maday1970,Rohde1972}; numerical shape optimization in two dimensions~\cite{RohdeMcAllister1976,BuscagliaJai2006} &
+A closed-form ceiling for the load of the reduced pressure (the physical load for constant viscosity), for every pad shape and texture in two dimensions; an exact link between sliding and squeezing; a bound for the lift that cavitation or gas compression alone creates on symmetric textures (Theorem~\ref{thm:load}) \\ \addlinespace
+Friction at given load &
+Stribeck's curve~\cite{Stribeck1902}; one-dimensional sliders with least friction~\cite{Rohde1972Friction} &
+Explicit lower bounds of order $1/r$ in one and two dimensions, where $r=h_{\max}/h_{\min}$; textures that show that this order is sharp; the exact minimum for one-dimensional single steps (Theorem~\ref{thm:stribeck}) \\ \addlinespace
+Drag over deep pockets &
+Convergence of Stokes flow to the Reynolds equation in thin films~\cite{BayadaChambat1986,Bayada2026}; tests of its accuracy at finite slope~\cite{DennisFai2026}; slip bounds for flat patterned walls~\cite{Feuillebois2009}; analysis and computation of slip over grooves and periodic surfaces, with saturation at large depth~\cite{Wang2003,Kamrin2010,Nizkaya2014} &
+An explicit lower bound for the drag in three-dimensional Stokes flow over pockets of any depth; it caps the added slip length by the width of the pocket opening (Theorem~\ref{thm:stokes3d}) \\ \addlinespace
+Elastic surfaces and squeeze flow &
+Asymptotic and numerical film-thickness formulas~\cite{Grubin1949,DowsonHigginson1959,HamrockDowson1977}; existence of solutions and estimates for a regularized problem~\cite{BayadaChupinGrec2008}; squeeze force for constant gap~\cite{Stefan1874,Polya1948}; cubic trial fields near rough spheres~\cite{GerardVaretHillairet2012} &
+An explicit ceiling for the film thickness in terms of the area that carries high pressure; a floor for the elastic deflection; a closed-form bound for the squeeze force in three-dimensional Stokes flow at any finite slope (Theorem~\ref{thm:ehl}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A thin film of liquid or gas separates the solid surfaces in turbines, engines, gears, rolling bearings, air bearings, and joints. The film prevents wear, and its viscous friction costs energy~\cite{HolmbergErdemir2017}. The theory began with Reynolds' equation for the pressure in a thin film~\cite{Reynolds1886} and with Stribeck's measurements of friction~\cite{Stribeck1902}. Rayleigh~\cite{Rayleigh1918} then found the shape of a one-dimensional bearing that carries the largest load at a given smallest film thickness: a single step. Real bearings are two-dimensional, their surfaces carry dimples and grooves, the film cavitates, gases are compressible, the viscosity of oil rises with pressure, and the surfaces deform. Which limits on load, friction, and film thickness hold for every shape and every texture?
+
+In this paper we prove five laws that answer this question in five settings (Table~\ref{tab:known_new}). They are not asymptotic: they hold at every film-thickness ratio, at every speed and ambient pressure of a gas, and in Theorem~\ref{thm:stokes3d} at every depth of the pockets. They hold for every weak solution that exists; we do not prove existence.
+
+We use the following notation; Section~\ref{sec:setting} gives the details. A pad $\Omega$ of area $A$ stands at rest above a flat surface that slides at speed $U$. The film has thickness $h$ with smallest value $h_{\min}$, and $r=h_{\max}/h_{\min}$. The fluid has reference viscosity $\eta_0$ and ambient pressure $p_a$. If the viscosity $\eta(p)$ depends on the pressure $p$, we work with the reduced pressure $q(p)=\int_{p_a}^{p}\eta_0/\eta(t)\dd t$, with its load $W_q=\int_\Omega q\dA$, and with its dissipation $D_P(q)=\frac{1}{12\eta_0}\int_\Omega h^3|\nabla q|^2\dA$. For constant viscosity $q=p-p_a$, and then $W_q$ is the load $W$ and $D_P(q)$ is the part of the viscous dissipation that the pressure gradient drives.
+
+\smallskip
+\noindent\textbf{Law 1: dissipation.} Let $p_{\mathrm{inc}}$ be the pressure above ambient of the incompressible film with constant viscosity $\eta_0$ and without cavitation in the same gap. For mass-conserving cavitation we prove that $\nabla q$ lies on the sphere around $\frac12\nabla p_{\mathrm{inc}}$ that passes through $0$, in the Hilbert space with weight $h^3$ (Theorem~\ref{thm:sphere}). Density, viscosity law, and cavitation cancel from this identity. It implies
+\[
+  D_P(q)\le\frac{\eta_0U^2A}{3h_{\min}},
+\]
+and the constant $\frac13$ is sharp. It is approached by wide steps with $r=4$. Pockets deeper than four times the smallest film thickness do not raise this ceiling.
+
+\smallskip
+\noindent\textbf{Law 2: load.} Every pad and every texture satisfies
+\[
+  |W_q|\le\frac{1}{\sqrt{2\pi}}\,\frac{\eta_0UA^{3/2}}{h_{\min}^2}
+\]
+(Theorem~\ref{thm:load}). The proof links sliding to squeezing: the reduced load $|W_q|$ is bounded by the geometric mean of the squeeze-film damping of the pad and its reduced dissipation, with equality for flat inclined pads of any outline when $q=p_{\mathrm{inc}}$. P\'olya's inequality for the torsional rigidity~\cite{Polya1948} then removes the shape. We do not claim that the constant $1/\sqrt{2\pi}$ is sharp (Open Question~10.1).
+
+\smallskip
+\noindent\textbf{Law 3: friction.} Let the viscosity be constant, let $F$ be the friction force on the sliding surface, and let $W>0$. In an incompressible uncavitated film the number $F^2/(\eta_0U\sqrt A\,W)$ does not change when all thicknesses are scaled by the same factor. For a full film and $r\ge2$ we prove
+\[
+  \frac{F^2}{\eta_0U\sqrt A\,W}\ge\frac{16\sqrt\pi}{9\sqrt{C(r)}},\qquad C(r)=\frac{4(r^2+r+1)^3}{27r^2(r+1)^2},
+\]
+which decays like $8.187/r$ (Theorem~\ref{thm:stribeck}). One might expect a better bound that does not depend on $r$. There is none in Reynolds' theory: we construct textures on a circular disk for which the left side is at most $150\pi^{3/2}/r$ for $r\ge88$, in an incompressible film whose cavitation pressure is low enough that the film stays full. In one dimension the corresponding number is at least $3$ for every incompressible uncavitated single step, but it falls like $32/r$ for sliders with three levels. With cavitation the theorem needs a positive lower bound on the saturation $\theta$ of the film; it gives no bound where $\theta$ is not bounded away from zero.
+
+\smallskip
+\noindent\textbf{Law 4: deep pockets.} Reynolds' equation is not valid in a pocket that is as deep as it is wide, because the fluid recirculates there. Theorem~\ref{thm:stokes3d} therefore uses the three-dimensional Stokes equations, for a periodic texture and a flow driven by shear alone. If the pockets lie inside finitely many vertical prisms that do not wind around the periodic cell in the direction of sliding, then even infinitely deep pockets add at most the slip length
+\[
+  \frac{\phi w}{4\sqrt3}\ \text{ (transverse grooves of width } w),\qquad \frac{\phi D}{8}\ \text{ (circular dimples of diameter } D),
+\]
+where $\phi$ is the area fraction of the openings. This cap excludes grooves along the direction of sliding, and cavities that extend sideways under the land. The theorem does not decide whether the friction number of Law~3 can tend to zero in three-dimensional Stokes flow (Open Question~10.2).
+
+\smallskip
+\noindent\textbf{Law 5: elastic surfaces and squeeze flow.} In heavily loaded contacts the surfaces deform, and the viscosity follows Barus' law $\eta=\eta_0e^{\alpha(p-p_a)}$. If the pressure is at least $p_0>p_a$ on an area $A_H>0$, and exceeds $p_a$ on the area $A_+$, then the smallest film thickness $h_{\min,+}$ on the latter satisfies
+\[
+  h_{\min,+}^2\le\frac{1}{\sqrt{2\pi}}\,\frac{\eta_0\alpha UA_+^{3/2}}{(1-e^{-\alpha(p_0-p_a)})A_H}
+\]
+(Theorem~\ref{thm:ehl}). This uses only that the deformed gap is positive, and it gives no uniform ceiling for the peak pressure. Separately, for nonnegative excess pressure, classical capacity theory bounds the elastic deflection from below by the load. The third part of the theorem is an explicit upper bound for the squeeze force in three-dimensional Stokes flow, for a smooth gap of any finite slope.
+
+\begin{table}[t]
+\centering
+\caption{The five laws: formulas, scope, and tightness. Notation: Section~\ref{sec:setting} and the theorems named in the first column.}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+\textbf{Law} & \textbf{Exact Universal Bound} & \textbf{Scope / Regime} & \textbf{Tightness / Significance} \\
+\midrule
+Theorem~\ref{thm:sphere} (Hilbert Sphere \& Poiseuille) &
+$\|h^{3/2}(\nabla q - \tfrac{1}{2}\nabla p_{\mathrm{inc}})\|_2^2 = \tfrac{1}{4}\|h^{3/2}\nabla p_{\mathrm{inc}}\|_2^2$ ($\le$ for \textbf{(VI)}, $p_a>p_c$); $D_P(q)\le \frac{1}{3}\frac{\eta_0 U^2 A}{h_{\min}}$ (sharpened for $r<4$); $D_P(q)\le 3\big(\frac{r-1}{r+1}\big)^2 D_C^{\mathrm{full}}$ &
+Weak solns.\ (\S\ref{sec:setting}): 2D pad $\Omega$, $h\ge h_{\min}$, barotropic $\rho$, piezoviscous $\eta$; \textbf{(EA)} ($=$) \& \textbf{(VI)} ($=$ at $p_a=p_c$, $\le$ at $p_a>p_c$) &
+Sharp supremum approached by wide $4:1$ steps ($\alpha_*=8/9$, saturating $r\ge 4$); Cassels ratio ($U>0$) sharp at $\alpha_C=r^2/(r^2+1)$ \\[4pt]
+Theorem~\ref{thm:load} (Load Ceiling \& Reciprocity) &
+$|W_q-\tfrac{1}{2}W_{\mathrm{inc}}|\le \sqrt{3\eta_0\mathcal{T}_h D_P^{\mathrm{inc}}}$; $|W_q|\le \sqrt{(W_{\mathrm{sq}}/V)D_P^{\mathrm{inc}}}$; $|W_q|\le \frac{2\eta_0 U\sqrt{A T(\Omega)}}{h_{\min}^2}\le \frac{1}{\sqrt{2\pi}}\frac{\eta_0 U A^{3/2}}{h_{\min}^2}$ &
+Same unified nonlinear weak-solution class; symmetric textures ($W_{\mathrm{inc}}=0$) &
+Exact 100\% reciprocity equality whenever $q=p_{\mathrm{inc}}$ (admissible incompressible isoviscous or small-pressure Barus full film, $q(p_c)\le\essinf_\Omega p_{\mathrm{inc}}$ and $\esssup_\Omega p_{\mathrm{inc}}<1/\alpha$) on every linearly inclined 2D pad; captures finite-width side leakage, cavitation \& gas lift \\[4pt]
+Theorem~\ref{thm:stribeck} (Stribeck Dichotomy) &
+$\mathcal{T}_h\le \frac{A}{4\pi}\int_\Omega h^{-3}$; $\frac{F^2}{\eta_0 U\sqrt{A}W}\ge \frac{16\sqrt{\pi}}{9\sqrt{C(r)}}\theta_{\min}^{3/2}$ ($U,W>0$, $r\ge 2$); 1D floor $\ge \frac{16}{9\sqrt{C(r)}}\theta_{\min}^{3/2}$ ($U,W'>0$, $r\ge 2$); 1D 2-level $\ge 3$ vs.\ 1D/2D 3-level $O(1/r)\to 0$ &
+Isoviscous full-film liquid/gas ($\theta_{\min}=1$) \& cavitating ($\theta\ge\theta_{\min}>0$); 2-level floor $3$ \& 1D/2D collapse in incompressible uncavitated full film (2D disk: $r\ge 88$, $p_c\le p_a - 24\eta_0 UR/h_{\min}^2$) &
+Exact 1D single-step floor $3$ at $(r,\epsilon)=(\frac{5}{2},\frac{2}{27})$; explicit $1/r$ floors (as $r\to\infty$: 2D $\sim 8.187/r$, 1D $\sim 4.619/r$; full-film $r=2$: $\ge 2.652$, $\ge 1.496$) order-sharp in both 1D and 2D \\[4pt]
+Theorem~\ref{thm:stokes3d} (3D Stokes Cavity Floor) &
+$\Phi_{3D}\ge \eta U^2\int_\Omega (z_++b_0)^{-1}$; $\Phi_{3D}\ge \frac{\eta U^2 A_{\mathrm{tot}}}{h_0+\bar{b}_0+\sum_k \phi_k\ell_k\tanh(d_k/\ell_k)}$ &
+Finite-energy shear-only periodic 3D Stokes (zero mean $\nabla p$), stationary no-slip stator, domain (with bounded Lipschitz height truncations) enclosed in clearance layer + finite disjoint vertical prisms over connected Lipschitz apertures with bounded bijective $x$-lifts ($d_k\le\infty$), runner slip $b_0\in L^1$, $b_0\ge 0$ &
+Caps directional slip increment ($U>0$) at $\phi w/(4\sqrt{3})$ (grooves) \& $\phi D/8$ (dimples) as $d_k\to\infty$; tighter than incompressible uncavitated no-slip periodic Reynolds deep-pocket limit $\phi h_0/(1-\phi)$ ($h\to\infty$ a.e.\ on $\Omega_{\mathrm{ap}}$) once $h_0/(1-\phi)$ exceeds area-weighted aperture decay scale \\[4pt]
+Theorem~\ref{thm:ehl} (EHL \& Finite-Slope Squeeze) &
+$h_{\min,+}\le\Big[\frac{\eta_0\alpha U A_+^{3/2}}{\sqrt{2\pi}(1-e^{-\alpha(p_0-p_a)})A_H}\Big]^{1/2}$; $\sup_\Omega(\mathcal{K}p_{\mathrm{ex}})\ge \frac{W}{2E^* R_{\mathrm{circ}}}\ge \frac{\sqrt{3}W}{2E^* D}$; explicit 3D Stokes squeeze bound &
+Barus EHL weak soln.\ ($\alpha>0, p_0>p_a, A_H>0$); capacity ($p_{\mathrm{ex}}\ge 0, W>0$); 3D Stokes squeeze (Lipschitz $\Omega$, $C^2$ gap $>0$, $C^1$ flux, zero lateral traction) &
+Non-asymptotic EHL ceiling; sharp $L^1$ circular-punch Boussinesq floor; disk squeeze $\le \frac{3\pi\eta V R^4}{2h_0^3}(1+\frac{12}{5}\frac{h_0^2}{R^2})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip
+Table~\ref{tab:summary} collects the formulas and their scope. Section~\ref{sec:setting} fixes the setting, Sections~\ref{sec:thm1}--\ref{sec:thm5} state the theorems, and Appendix~\ref{app:proofs} contains all proofs; Step~$n.k$ always means step $k$ in the proof of Theorem~$n$ there. In Section~\ref{sec:numerics} we test selected statements of all five laws on 104 numerical solutions in two and three dimensions and on 23 one-dimensional closed-form evaluations. In Section~\ref{sec:experiments} we compare selected bounds with four published experimental data sets, three from bearing rigs and one from human finger pads, under stated modeling assumptions; a fifth data set, from a spindle bearing, only gives context. No proof depends on the computations or on the measurements. Section~\ref{sec:discussion} discusses consequences for design, the limits of the theorems, and four open questions.
+
+One comparison with earlier work stays open. Rohde~\cite{Rohde1972Friction} studied one-dimensional sliders with the least friction coefficient at a given smallest film thickness, and with the least friction force at a given load. Our result adds lower bounds for every texture in one and two dimensions, and textures whose friction number tends to zero. We could read only the published abstract of his article. A secondary account~\cite{Guzek2012} gives his least value of friction over load as $3.994\,h_{\min}/L$ for a slider of length $L$, and one of our three-level sliders has the smaller value $3.7165\,h_{\min}/L$. In a numerical search of our own, sliders whose film thickness never increases in the direction of sliding came down to $3.994$ but not below it, and our three-level sliders are not of this kind. We do not know whether this explains the difference, because we have not seen Rohde's full text (Remark~\ref{rem:rohde}).
+
+\section{Mathematical Setting and Standing Notation}\label{sec:setting}
+
+Throughout Sections~\ref{sec:thm1}--\ref{sec:thm5} we use the following definitions and notation:
+
+\begin{itemize}
+  \item \textbf{Bearing pad domain:} $\Omega\subset\R^2$ is a nonempty bounded open set (arbitrary shape, connectivity, and boundary regularity, except where Lipschitz or $C^2$ regularity is explicitly invoked in Theorems~\ref{thm:stokes3d} and~\ref{thm:ehl}) with finite two-dimensional Lebesgue measure $A:=|\Omega|\in(0,\infty)$. For each $y\in\R$, denote the horizontal slice $\Omega_y:=\{x\in\R:(x,y)\in\Omega\}$.
+  \item \textbf{Film thickness:} $h\in L^\infty(\Omega)$ with $h_{\min}:=\essinf_\Omega h>0$, $h_{\max}:=\esssup_\Omega h\in[h_{\min},\infty)$, and film-thickness ratio $r:=h_{\max}/h_{\min}\in[1,\infty)$.
+  \item \textbf{Kinematics and constitutive laws:} A flat bottom runner at $z=0$ translates at speed $U\ge 0$ along $+\mathbf{e}_x$ beneath a stationary upper surface at $z=h(x,y)$. Reference dynamic viscosity is $\eta_0>0$, ambient boundary pressure is $p_a\in\R$, and cavitation threshold is $p_c\le p_a$. Barotropic density $\rho\in C^0([p_c,\infty);(0,\infty))$ and piezoviscous dynamic viscosity $\eta\in C^0([p_c,\infty);(0,\infty))$ satisfy uniform positivity lower bounds
+  \begin{equation}\label{eq:constit-bounds}
+    m_\eta := \inf_{s\ge p_c}\eta(s) > 0, \qquad m_{\eta\rho} := \inf_{s\ge p_c}\eta(s)\rho(s) > 0.
+  \end{equation}
+  Condition~\eqref{eq:constit-bounds} holds automatically for compatible constitutive pairs combining an incompressible liquid, Dowson--Higginson compressible oil, or isothermal/polytropic gas ($\rho\propto p$ or $\rho\propto p^{1/\gamma}$ with $p_c>0$) with constant, Barus ($\eta(p)=\eta_0 e^{\alpha(p-p_a)}$, $\alpha\ge 0$), or Roelands viscosity laws (where for empirical correlations such as Dowson--Higginson or Roelands, $p_c$ is assumed to lie strictly inside the positive-branch domain on which both correlations remain strictly positive and uniformly bounded below on $[p_c,\infty)$---for example, $p_c-p_a > -1/2.3\,\mathrm{GPa}$ for the standard Dowson--Higginson density correlation $\rho/\rho_0=(1+2.3t)/(1+1.7t)$ with gauge pressure $t$ in $\mathrm{GPa}$, which vanishes at $-1/2.3\,\mathrm{GPa}$ before its pole at $-1/1.7\,\mathrm{GPa}$, and $p_c > p_a - p_R$ for Roelands viscosity with its reference pressure $p_R$).
+  \item \textbf{Kirchhoff reduced pressure and enthalpy test potential:} Define $q,\Phi:[p_c,\infty)\to\R$ by
+  \begin{equation}\label{eq:q-Phi}
+    q(s) := \int_{p_a}^{s} \frac{\eta_0}{\eta(t)}\dd t, \qquad \Phi(s) := \int_{p_a}^{s} \frac{\eta_0}{\eta(t)\rho(t)}\dd t.
+  \end{equation}
+  Both $q$ and $\Phi$ are strictly increasing $C^1$ functions with $q(p_a)=\Phi(p_a)=0$ and globally bounded derivatives $0<q'(s)\le \eta_0/m_\eta$, $0<\Phi'(s)\le \eta_0/m_{\eta\rho}$ on $[p_c,\infty)$. For isoviscous fluids ($\eta\equiv\eta_0$), $q(p)=p-p_a$; for Barus fluids ($\alpha>0$), $q(p)=(1-e^{-\alpha(p-p_a)})/\alpha < 1/\alpha$.
+  \item \textbf{Weak Reynolds formulations:}
+  \begin{enumerate}
+    \item[\textbf{(EA)}] \emph{Mass-conserving Elrod--Adams (JFO) cavitation:} A pair $(p,\theta)$ with $p-p_a\in H_0^1(\Omega)$, $p\ge p_c$ a.e.\ in $\Omega$, $\theta\in L^\infty(\Omega;[0,1])$, $(1-\theta)(p-p_c)=0$ a.e., and integrability $\rho(p)\in L^2(\Omega)$, $\frac{\rho(p)}{\eta(p)}\nabla p\in L^2(\Omega;\R^2)$, satisfying
+    \begin{equation}\label{eq:EA}
+      \int_\Omega \frac{h^3\rho(p)}{\eta(p)}\nabla p\cdot\nabla\varphi\dA = 6U\int_\Omega \theta\rho(p) h\,\partial_x\varphi\dA \qquad \forall\,\varphi\in H_0^1(\Omega).
+    \end{equation}
+    Full-film incompressible or compressible bearings correspond to $\theta\equiv 1$.
+    \item[\textbf{(VI)}] \emph{Non-mass-conserving Reynolds obstacle variational inequality:} A pressure $p\in\mathcal{K}_{\mathrm{obs}}:=\{v\in p_a+H_0^1(\Omega): v\ge p_c\text{ a.e.\ in }\Omega\}$ with $\rho(p)\in L^2(\Omega)$, $\frac{\rho(p)}{\eta(p)}\nabla p\in L^2(\Omega;\R^2)$, satisfying
+    \begin{equation}\label{eq:VI}
+      \int_\Omega \frac{h^3\rho(p)}{\eta(p)}\nabla p\cdot\nabla(v-p)\dA \ge 6U\int_\Omega \rho(p) h\,\partial_x(v-p)\dA \qquad \forall\,v\in\mathcal{K}_{\mathrm{obs}}.
+    \end{equation}
+  \end{enumerate}
+  \item \textbf{Linear reference operators on $(\Omega,h)$:} By Lax--Milgram (since $0<h_{\min}^3\le h^3\le h_{\max}^3<\infty$), there exist unique weak solutions $p_{\mathrm{inc}},\psi_h\in H_0^1(\Omega)$ of the linear incompressible uncavitated Reynolds equation and weighted squeeze-film torsion problem:
+  \begin{align}
+    \int_\Omega h^3\nabla p_{\mathrm{inc}}\cdot\nabla\varphi\dA &= 6\eta_0 U\int_\Omega h\,\partial_x\varphi\dA &&\forall\,\varphi\in H_0^1(\Omega), \label{eq:LIN}\\
+    \int_\Omega h^3\nabla\psi_h\cdot\nabla\varphi\dA &= \int_\Omega \varphi\dA &&\forall\,\varphi\in H_0^1(\Omega). \label{eq:SQ}
+  \end{align}
+  Denote the weighted torsional rigidity by $\mathcal{T}_h(\Omega):=\int_\Omega\psi_h\dA=\int_\Omega h^3|\nabla\psi_h|^2\dA\in(0,\infty)$, and the classical Saint-Venant torsional rigidity ($h\equiv 1$) by $T(\Omega):=\mathcal{T}_1(\Omega)$.
+  \item \textbf{Reduced and physical observables and slice harmonic-cubic variance:} Define the reduced Poiseuille energy $D_P(q):=\frac{1}{12\eta_0}\int_\Omega h^3|\nabla q|^2\dA$, linear Poiseuille dissipation $D_P^{\mathrm{inc}}:=\frac{1}{12\eta_0}\int_\Omega h^3|\nabla p_{\mathrm{inc}}|^2\dA$, full-film Couette dissipation $D_C^{\mathrm{full}}:=\eta_0 U^2\int_\Omega h^{-1}\dA$, cavitated Couette dissipation $D_C^{\mathrm{cav}}:=\eta_0 U^2\int_\Omega \theta h^{-1}\dA$, reduced-pressure load $W_q:=\int_\Omega q(p)\dA$, linear load $W_{\mathrm{inc}}:=\int_\Omega p_{\mathrm{inc}}\dA$, and thin-film squeeze load at approach speed $V>0$, $W_{\mathrm{sq}}:=12\eta_0 V\mathcal{T}_h(\Omega)$. For pressure-dependent viscosity $\eta(p)$, $D_P(q)$ and $W_q$ are transformed mathematical observables rather than the physical Poiseuille dissipation $D_{P,\mathrm{phys}}:=\int_\Omega\frac{h^3}{12\eta(p)}|\nabla p|^2\dA$ and physical excess-pressure load $W:=\int_\Omega(p-p_a)\dA$; they coincide identically with those physical quantities in the isoviscous case $\eta\equiv\eta_0$. For a.e.\ $y\in\R$ with $|\Omega_y|>0$, define the slice harmonic-cubic mean and variance
+  \begin{align}\label{eq:slice-var}
+    h_*^{\mathrm{opt}}(y) &:= \frac{\int_{\Omega_y} h(x,y)^{-2}\dd x}{\int_{\Omega_y} h(x,y)^{-3}\dd x}, \\
+    \mathcal{V}(h) &:= \int_\Omega \frac{\big(h(x,y)-h_*^{\mathrm{opt}}(y)\big)^2}{h(x,y)^3}\dA
+    = \int_\Omega \frac{\dA}{h} - \int_{\{|\Omega_y|>0\}} \frac{\big(\int_{\Omega_y} h^{-2}\dd x\big)^2}{\int_{\Omega_y} h^{-3}\dd x}\dd y. \nonumber
+  \end{align}
+\end{itemize}
+
+\section{Universal Barotropic--Piezoviscous--Cavitation Hilbert-Sphere Identity and Sharp \texorpdfstring{$1/3$}{1/3} Poiseuille Ceiling}\label{sec:thm1}
+
+\begin{theorem}[Universal Hilbert-Sphere Identity, Sharp $1/3$ Poiseuille Ceiling, and Cassels Ratio]\label{thm:sphere}
+Under the standing hypotheses of Section~\ref{sec:setting}, let $(p,\theta)$ solve~\eqref{eq:EA} (or let $p$ solve~\eqref{eq:VI}), and set $q:=q(p)\in H_0^1(\Omega)$.
+\begin{enumerate}
+  \item \emph{(Nonlinear-to-linear Hilbert sphere/ball.)} For~\eqref{eq:EA} at every $p_a\ge p_c$, and for~\eqref{eq:VI} at $p_a=p_c$,
+  \begin{equation}\label{eq:thm1-id}
+    \int_\Omega h^3|\nabla q|^2\dA = 6\eta_0 U\int_\Omega \big(h - h_*(y)\big)\partial_x q\dA = \int_\Omega h^3\nabla p_{\mathrm{inc}}\cdot\nabla q\dA
+  \end{equation}
+  for every $h_*\in L^\infty(\R)$, equivalently the exact Hilbert-sphere identity
+  \begin{equation}\label{eq:thm1-sphere}
+    \int_\Omega h^3\left|\nabla q - \frac{1}{2}\nabla p_{\mathrm{inc}}\right|^2\dA = \frac{1}{4}\int_\Omega h^3|\nabla p_{\mathrm{inc}}|^2\dA.
+  \end{equation}
+  For~\eqref{eq:VI} at $p_a>p_c$, the first equality in~\eqref{eq:thm1-id} becomes $\le$ (while $6\eta_0 U\int_\Omega(h-h_*(y))\partial_x q\dA = \int_\Omega h^3\nabla p_{\mathrm{inc}}\cdot\nabla q\dA$ remains an exact equality), and~\eqref{eq:thm1-sphere} holds with $\le$ in place of $=$. Moreover, for both~\eqref{eq:EA} and~\eqref{eq:VI} at every $p_a\ge p_c$, the positive-pressure truncation $q_+:=\max(q,0)\in H_0^1(\Omega)$ vanishing outside $\Omega_+:=\{p>p_a\}$ obeys the exact equality
+  \begin{equation}\label{eq:thm1-qplus}
+    \int_{\Omega_+} h^3|\nabla q_+|^2\dA = 6\eta_0 U\int_{\Omega_+}\big(h - h_*(y)\big)\partial_x q_+\dA.
+  \end{equation}
+  \item \emph{(Universal reduced Poiseuille dominance and sharp $1/3$ supremum ceiling.)} For both~\eqref{eq:EA} and~\eqref{eq:VI} at all $p_a\ge p_c$,
+  \begin{equation}\label{eq:thm1-poiseuille}
+    D_P(q) \le D_P^{\mathrm{inc}} \le 3\eta_0 U^2\mathcal{V}(h) \le \frac{\eta_0 U^2 A}{h_{\min}}\,\Psi(r), \qquad
+    \Psi(r) := \begin{cases}
+      3\left(\dfrac{r-1}{r^{3/2}+1}\right)^2, & 1\le r\le 4,\\[8pt]
+      \dfrac{1}{3}, & r\ge 4.
+    \end{cases}
+  \end{equation}
+  For every prescribed finite $r\ge 1$, the constant $\Psi(r)$ is sharp as a supremum over bounded two-dimensional pads $\Omega$ and admissible textures of ratio $r$: for $1<r\le 4$, it is approached arbitrarily closely by incompressible uncavitated step bearings on rectangles of length $L$ and width $B$, as $B/L\to\infty$, with $h=r h_{\min}$ on pocket fraction $\alpha_* = r^{3/2}/(r^{3/2}+1)$ and $h=h_{\min}$ on land fraction $1-\alpha_*$; for $r>4$, it is approached by a wide $4:1$ step ($\alpha_*=8/9$, yielding $\Psi=1/3$) modified on a vanishing-area patch of positive measure to height $r h_{\min}$. (No positive-dissipation bounded two-dimensional extremizer is asserted.)
+  \item \emph{(Sharp Cassels dissipation ratio.)} Universally in multiplicative form,
+  \begin{equation}\label{eq:thm1-cassels}
+    D_P(q) \le D_P^{\mathrm{inc}} \le 3\left(\frac{r-1}{r+1}\right)^2 D_C^{\mathrm{full}}.
+  \end{equation}
+  Whenever $U>0$ (so $D_C^{\mathrm{full}}>0$), $D_P(q)/D_C^{\mathrm{full}}\le 3\big((r-1)/(r+1)\big)^2<3$, and for $r>1$ this ratio is attained in the one-dimensional step bearing with pocket fraction $\alpha_C = r^2/(r^2+1)$ and approached arbitrarily closely in the bounded two-dimensional class as $B/L\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:sphere} stands in Appendix~\ref{app:law1}.
+
+\section{Universal 2D P\'olya--Rayleigh--Barotropic Load Ceiling and Slide--Squeeze Reciprocity}\label{sec:thm2}
+
+\begin{theorem}[Nonlinear-to-Linear Enclosure, Slide--Squeeze Reciprocity, and 2D Load Ceiling]\label{thm:load}
+Under the standing hypotheses of Section~\ref{sec:setting}, let $(p,\theta)$ solve~\eqref{eq:EA} (or $p$ solve~\eqref{eq:VI}), and let $\psi_h\in H_0^1(\Omega)$ solve~\eqref{eq:SQ} with $\mathcal{T}_h(\Omega)=W_{\mathrm{sq}}/(12\eta_0 V)$ ($V>0$).
+\begin{enumerate}
+  \item \emph{(Nonlinear-to-linear load enclosure.)}
+  \begin{equation}\label{eq:thm2-enclosure}
+    \left|W_q - \frac{1}{2}W_{\mathrm{inc}}\right| \le \sqrt{3\eta_0\,\mathcal{T}_h(\Omega)\,D_P^{\mathrm{inc}}} \le 3\eta_0 U\sqrt{\mathcal{T}_h(\Omega)\,\mathcal{V}(h)}.
+  \end{equation}
+  In particular, for any $x$-symmetric pad and texture ($\Omega$ and $h$ invariant under $x\mapsto x_0-x$, where $W_{\mathrm{inc}}=0$), cavitation- or compressibility-induced lift satisfies $|W_q|\le \sqrt{3\eta_0\mathcal{T}_h(\Omega)D_P^{\mathrm{inc}}}$.
+  \item \emph{(Exact slide--squeeze reciprocity.)} For every $V>0$,
+  \begin{equation}\label{eq:thm2-recip}
+    |W_q| \le \sqrt{\frac{W_{\mathrm{sq}}}{V}\,D_P(q)} \le \sqrt{\frac{W_{\mathrm{sq}}}{V}\,D_P^{\mathrm{inc}}} \le \sqrt{\frac{\eta_0 U^2 A}{h_{\min}}\Psi(r)\cdot\frac{W_{\mathrm{sq}}}{V}}.
+  \end{equation}
+  Equality $|W_q|=\sqrt{(W_{\mathrm{sq}}/V)D_P(q)}=\sqrt{(W_{\mathrm{sq}}/V)D_P^{\mathrm{inc}}}$ holds identically on every linearly inclined two-dimensional pad $h(x,y)=h_0-sx$ ($s\neq 0$, $h>0$) of arbitrary shape $\Omega$ whenever $q=p_{\mathrm{inc}}$---in particular for admissible incompressible full-film solutions ($\theta\equiv 1$, $\rho\equiv\rho_0$): both isoviscous ($\essinf_\Omega p_{\mathrm{inc}}\ge p_c-p_a$, automatic when $s>0$) and Barus ($\alpha>0$, $q(p_c)\le\essinf_\Omega p_{\mathrm{inc}}$ and $\esssup_\Omega p_{\mathrm{inc}}<1/\alpha$, ensuring $p=p_a-\alpha^{-1}\ln(1-\alpha p_{\mathrm{inc}})\ge p_c$ lies in $p_a+H_0^1(\Omega)$), with nonzero load whenever $U>0$. (Conversely, compressibility or cavitation can break $q=p_{\mathrm{inc}}$, e.g., an isoviscous barotropic gas or the starved~\eqref{eq:EA} film $p\equiv p_a,\ \theta=h_{\min}/h$ at $p_a=p_c$ with $U>0$, where $W_q=0$ while $D_P^{\mathrm{inc}}>0$.)
+  \item \emph{(Universal 2D aspect-ratio and P\'olya--Rayleigh--Barotropic load ceiling.)} With classical Saint-Venant torsional rigidity $T(\Omega)\le A^2/(8\pi)$,
+  \begin{equation}\label{eq:thm2-load}
+    |W_q| \le \frac{2\eta_0 U\sqrt{3\Psi(r)\,A\,T(\Omega)}}{h_{\min}^2} \le \frac{2\eta_0 U\sqrt{A\,T(\Omega)}}{h_{\min}^2} \le \frac{1}{\sqrt{2\pi}}\frac{\eta_0 U A^{3/2}}{h_{\min}^2}.
+  \end{equation}
+  Equivalently, $h_{\min}^2|W_q|\le (2\pi)^{-1/2}\eta_0 U A^{3/2}$; whenever $W_q>0$,
+  \begin{equation}\label{eq:thm2-hmin}
+    h_{\min} \le (2\pi)^{-1/4}\sqrt{\frac{\eta_0 U A^{3/2}}{W_q}} \approx 0.6316\sqrt{\frac{\eta_0 U A^{3/2}}{W_q}}.
+  \end{equation}
+  For the positive-pressure load $W_{q,+}:=\int_{\Omega_+} q_+\dA$ on $\Omega_+:=\{p>p_a\}$ ($A_+:=|\Omega_+|\le A$): if $A_+=0$, then $W_{q,+}=0$ trivially; whenever $A_+>0$, with $h_{\min,+}:=\essinf_{\Omega_+} h\ge h_{\min}$, the P\'olya ceilings $h_{\min,+}^2 W_{q,+}\le (2\pi)^{-1/2}\eta_0 U A_+^{3/2}$ and~\eqref{eq:thm2-hmin} hold with $(A,h_{\min},W_q)$ replaced by $(A_+,h_{\min,+},W_{q,+})$.
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:load} stands in Appendix~\ref{app:law2}.
+
+\section{Stribeck Friction Dichotomy: Weighted Isoperimetric \texorpdfstring{$1/r$}{1/r} Floor vs.\ Reynolds Cavity Paradox}\label{sec:thm3}
+
+\begin{theorem}[Weighted Squeeze Isoperimetry, Explicit Stribeck $1/r$ Floor, and 1D/2D Reynolds Cavity Paradox]\label{thm:stribeck}
+Under the standing hypotheses of Section~\ref{sec:setting}, consider an isoviscous fluid ($\eta\equiv\eta_0$, arbitrary barotropic $\rho(p)>0$) solving~\eqref{eq:EA} or~\eqref{eq:VI} on a bounded open pad $\Omega\subset\R^2$ with $h\in[h_{\min}, r h_{\min}]$, runner sliding friction force $F:=\int_\Omega(\theta\frac{\eta_0 U}{h}+\frac{h}{2}\partial_x p)\dA$ ($\theta\equiv 1$ for full-film or~\eqref{eq:VI}), and load $W:=\int_\Omega(p-p_a)\dA$.
+\begin{enumerate}
+  \item \emph{(Weighted 2D Fleming--Rishel squeeze-film isoperimetry.)} For every bounded open $\Omega\subset\R^2$ and $h\in L^\infty(\Omega)$ with $h\ge h_{\min}>0$,
+  \begin{equation}\label{eq:thm3-weighted}
+    \mathcal{T}_h(\Omega) \le \frac{A}{4\pi}\int_\Omega \frac{\dA}{h(x,y)^3}, \qquad
+    W_{\mathrm{sq}} \le \frac{3\eta_0 V A}{\pi}\int_\Omega \frac{\dA}{h(x,y)^3}.
+  \end{equation}
+  \item \emph{(Explicit universal Stribeck friction floor.)} Suppose $\theta\ge\theta_{\min}>0$ a.e.\ in $\Omega$ ($\theta_{\min}=1$ for every full-film liquid or barotropic gas, at every speed), and set
+  \[
+    \beta_{\mathrm{eff}}(r,\theta_{\min}):=\frac{3}{\theta_{\min}}\left(\frac{r-1}{r+1}\right)^2, \qquad
+    C(r):=\frac{4(r^2+r+1)^3}{27 r^2(r+1)^2} \in [1, r^2].
+  \]
+  Universally in multiplicative form (valid for all $r\ge 1, U>0$),
+  \begin{equation}\label{eq:thm3-mult}
+    |W| \le \frac{\kappa(r,\theta_{\min})}{\theta_{\min}^{3/2}}\frac{F^2}{\eta_0 U\sqrt{A}}, \qquad
+    \kappa(r,\theta_{\min}) := \begin{cases}
+      \dfrac{\sqrt{3}}{\sqrt{\pi}}\dfrac{\sqrt{C(r)}\,\sqrt{\beta_{\mathrm{eff}}}}{(1+\beta_{\mathrm{eff}})^2}, & \beta_{\mathrm{eff}} < \dfrac{1}{3},\\[10pt]
+      \dfrac{9}{16\sqrt{\pi}}\,\sqrt{C(r)}, & \beta_{\mathrm{eff}} \ge \dfrac{1}{3}.
+    \end{cases}
+  \end{equation}
+  Whenever $U>0$, $W>0$, and $r>1$, with Hersey number $H_e:=\eta_0 U\sqrt{A}/W$ and friction coefficient $\mu:=F/W$,
+  \begin{equation}\label{eq:thm3-ratio}
+    \frac{F^2}{\eta_0 U\sqrt{A}\,W} \ge \frac{\theta_{\min}^{3/2}}{\kappa(r,\theta_{\min})}, \qquad
+    \mu \ge \sqrt{\frac{\theta_{\min}^{3/2}}{\kappa(r,\theta_{\min})}\,H_e}.
+  \end{equation}
+  In particular, since $\sqrt{C(r)}<r$ for every $r>1$ and $\sqrt{C(r)}\sim \frac{2}{3\sqrt{3}}r$ as $r\to\infty$, for full-film bearings ($\theta_{\min}=1$) with $U>0$, $W>0$, and $r\ge 2$ we have $F^2/(\eta_0 U\sqrt{A}\,W)\ge \frac{16\sqrt{\pi}}{9\sqrt{C(r)}} > \frac{16\sqrt{\pi}}{9r}$ (giving $\ge 2.652$ at $r=2$ and asymptotic floor $\frac{8\sqrt{3\pi}}{3r}\approx 8.187/r$ as $r\to\infty$), whereas as $r\to 1^+$ the floor diverges as $(r-1)^{-1}$.
+  \item \emph{(Universal 1D $1/r$ floor, exact 1D friction dichotomy, and order-sharp 1D/2D $O(1/r)$ Stribeck collapse.)} Assume $U>0$.
+  \begin{enumerate}
+    \item[(a)] \emph{(Universal 1D $1/r$ floor and exact 2-level step dichotomy.)} For any infinitely wide one-dimensional isoviscous slider on $(0,L)$ solving the 1D analog of~\eqref{eq:EA} or~\eqref{eq:VI} with $h\in[h_{\min},r h_{\min}]$, $\theta\ge\theta_{\min}>0$ a.e., per-unit-width load $W':=\int_0^L(p-p_a)\dd x$, and runner friction $F':=\int_0^L(\theta\frac{\eta_0 U}{h}+\frac{h}{2}p')\dd x$,
+    \begin{equation}\label{eq:thm3-1d-floor}
+      |W'| \le \frac{\sqrt{\pi}\,\kappa(r,\theta_{\min})}{\theta_{\min}^{3/2}}\frac{(F')^2}{\eta_0 U} \ (r\ge 1), \;\;
+      \frac{(F')^2}{\eta_0 U W'} \ge \frac{\theta_{\min}^{3/2}}{\sqrt{\pi}\,\kappa(r,\theta_{\min})} \ (r>1,\ W'>0);
+    \end{equation}
+    for full-film bearings ($\theta_{\min}=1$) with $W'>0$ and $r\ge 2$, this yields $(F')^2/(\eta_0 U W')\ge \frac{16}{9\sqrt{C(r)}}$ ($\ge 1.496$ at $r=2$, asymptotic floor $\frac{8\sqrt{3}}{3r}\approx 4.619/r$ as $r\to\infty$). By contrast, for an infinitely wide one-dimensional incompressible uncavitated two-level step bearing on $[0,L]$ ($h=r h_{\min}$ on $(0,(1-\epsilon)L)$, $h=h_{\min}$ on $((1-\epsilon)L,L)$) with friction coefficient $\mu:=F'/W'$,
+    \begin{equation}\label{eq:thm3-2level}
+      \inf_{r>1,\,\epsilon\in(0,1)} \frac{(F')^2}{\eta_0 U W'} = 3, \qquad \inf \frac{\mu}{\sqrt{\eta_0 U/W'}} = \sqrt{3},
+    \end{equation}
+    uniquely attained at $r=5/2$ and $\epsilon=2/27$.
+    \item[(b)] \emph{(Order-sharp 1D $O(1/r)$ collapse in an incompressible uncavitated three-level slider.)} For the linear incompressible uncavitated ($\theta\equiv 1$) one-dimensional three-level deep-pocket slider with inlet land $h_1=2h_{\min}$ on $(0,(4/r)L)$, deep pocket $h_2=r h_{\min}$ on $((4/r)L,(1-1/r)L)$, and outlet land $h_3=h_{\min}$ on $((1-1/r)L,L)$ ($r>5$), the pressure obeys $p(x)>p_a$ throughout $(0,L)$ (so $(p,\theta\equiv 1)$ also solves 1D~\eqref{eq:EA} and~\eqref{eq:VI} at every $p_c\le p_a$, while restricting to the uncavitated solution excludes non-unique partially starved~\eqref{eq:EA} states) and
+    \begin{equation}\label{eq:thm3-3level}
+      \frac{(F')^2}{\eta_0 U W'} = \frac{32}{r} - \frac{160}{r^2} + O\!\left(\frac{1}{r^3}\right) \longrightarrow 0 \qquad (r\to\infty),
+    \end{equation}
+    proving that the $1/r$ scaling in~\eqref{eq:thm3-1d-floor} is order-sharp in one dimension.
+    \item[(c)] \emph{(Order-sharp 2D Stribeck collapse on a circular disk.)} For any radius $R>0$, $\eta_0>0$, $U>0$, $h_{\min}>0$, and $r\ge 4$, set $\delta:=1/r$, $a:=(1-\delta)R$, and define on the disk $\Omega=B_R(0)$ ($A=\pi R^2$, polar coordinates $(s,\vartheta)$ with $x=s\cos\vartheta$) the shrouded deep-pocket texture
+    \begin{equation}\label{eq:thm3-2d-disk}
+      h(s,\vartheta) := \begin{cases}
+        r h_{\min}, & 0\le s < a,\\
+        g(\vartheta) h_{\min}, & a\le s < R,
+      \end{cases}
+      \qquad
+      g(\vartheta) := \begin{cases}
+        2, & \cos\vartheta < 0,\\
+        1, & \cos\vartheta > 0.
+      \end{cases}
+    \end{equation}
+    Let $p-p_a\in H_0^1(B_R)$ be the linear incompressible full-film solution of~\eqref{eq:LIN}. Then $p-p_a\ge -24\eta_0 U R/h_{\min}^2$ a.e.\ in $B_R$ uniformly in $r\ge 4$ (so $(p,\theta\equiv 1)$ solves both~\eqref{eq:EA} and~\eqref{eq:VI} for every fixed cavitation threshold $p_c\le p_a - 24\eta_0 U R/h_{\min}^2$), $F\le 10\pi(\eta_0 U R^2/h_{\min})/r$, and $|W - \frac{4}{3}(\eta_0 U R^3/h_{\min}^2)/r|\le 58(\eta_0 U R^3/h_{\min}^2)/r^2$. In particular, for every $r\ge 88$, $W\ge \frac{2}{3}(\eta_0 U R^3/h_{\min}^2)/r>0$ and
+    \begin{equation}\label{eq:thm3-2d-collapse}
+      S_{2\mathrm{D}} := \frac{F^2}{\eta_0 U\sqrt{A}\,W} \le \frac{150\pi^{3/2}}{r} \longrightarrow 0 \qquad (r\to\infty),
+    \end{equation}
+    proving that no constant $C_0>0$ satisfies $S_{2\mathrm{D}}\ge C_0$ for all textures in two-dimensional thin-film Reynolds theory, and that the $1/r$ scaling in~\eqref{eq:thm3-ratio} is order-sharp in two dimensions.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Fixed film thickness, fixed load, and Rohde's sliders]\label{rem:rohde}
+At fixed $h_{\min}$, direct evaluation of the slider in Theorem~\ref{thm:stribeck}(3)(b) gives $F'/W' = (h_{\min}/L)\big(4 - \frac{6}{r} + \frac{109}{3r^2} + O(r^{-3})\big)$, which approaches $4h_{\min}/L$ from below as $r\to\infty$; at finite ratio $r=10$, for instance, unit scales $L=h_{\min}=\eta_0=U=1$ give $h_*=410/301$ (the constant in $h^3p'=6\eta_0U(h-h_*)$), internal gauge pressures $p(2/5)=288/1505$ and $p(9/10)=327/1505$ (strictly positive throughout $(0,L)$), $F'=677/1204$, $W'=2277/15050$, and $F'/W' = \frac{16925}{4554}\frac{h_{\min}}{L}\approx 3.7165\,\frac{h_{\min}}{L}$. Under unconstrained uniform rescaling $h\mapsto ch$ ($c>0$) at fixed $L,\eta_0,U$, with $S_{1\mathrm{D}}(r)$ the left-hand side of~\eqref{eq:thm3-3level} and $W'_r$ its load, one has $W'\mapsto c^{-2}W'$ and $F'\mapsto c^{-1}F'$, so choosing $c=\sqrt{W'_r/W'_0}$ preserves any prescribed positive load $W'_0$ while driving $F'=\sqrt{\eta_0 U W'_0 S_{1\mathrm{D}}(r)}\propto r^{-1/2}\to 0$ with $c h_{\min}=O(r^{-1/2})\to 0$ and $c r h_{\min}=O(r^{1/2})\to\infty$; hence prescribed load alone does not exclude this collapsing family, and any one-dimensional minimum-friction formulation admitting a strictly positive infimum requires an additional geometric admissibility restriction such as a finite clearance-ratio bound $r\le r_{\max}$ or simultaneous lower bounds on both $h_{\min}$ and $W'$. Because we had access only to the published abstract of Rohde's article~\cite{Rohde1972Friction}, and not to its full text, identifying the exact admissibility condition, friction functional (e.g., runner versus stator friction), or optimality qualification separating Rohde's results from our three-level family in both the fixed-$h_{\min}$ and prescribed-load problems remains unresolved here. A secondary account~\cite{Guzek2012} reports the least value $3.994\,h_{\min}/L$ at fixed $h_{\min}$. In a numerical search of our own, step profiles with up to twenty levels whose thickness never increases in the direction of sliding gave no value below $3.994\,h_{\min}/L$ and came close to it, whereas the three-level profiles above first increase from $2h_{\min}$ to $rh_{\min}$. Without the full text we could not check whether Rohde's admissible profiles are restricted in this way.
+\end{remark}
+
+\begin{remark}[Cavitation saturation floor and 1D mass-supply condition]\label{rem:cav-starved}
+In severely starved two-dimensional cavitating pockets where $\theta\to 0$ on a positive-measure set, $\theta_{\min}=0$ and~\eqref{eq:thm3-ratio} carries no positive lower bound. Conversely, in a one-dimensional steady Elrod--Adams film with $U>0$ and constant mass flux $J$, on any cavitated interval $J=\frac{1}{2}U\rho(p_c)\theta h$; hence any supply condition guaranteeing $J\ge\frac{1}{2}U\rho(p_c)h_{\min}$ (at $U>0$) forces $\theta(x)\ge h_{\min}/h(x)\ge 1/r$ and gives $\theta_{\min}=1/r$. (At $U=J=0$ and $p_a=p_c$, the starved state $p\equiv p_c,\ \theta\equiv 0$ satisfies $p-p_a\in H_0^1(\Omega)$ and $J\ge 0$ trivially without bounding $\theta$.)
+\end{remark}
+
+The proof of Theorem~\ref{thm:stribeck} stands in Appendix~\ref{app:law3}.
+
+\section{Non-Perturbative 3D Stokes Drag Floors and Cavity-Drag Saturation}\label{sec:thm4}
+
+\begin{theorem}[Full-3D Stokes Primal First-Hit Floor and Complementary $H(\mathrm{div})$ Cavity-Eddy Floor]\label{thm:stokes3d}
+Consider steady, incompressible, Newtonian three-dimensional Stokes flow of constant viscosity $\eta>0$, driven solely by shear (zero imposed mean pressure gradient) in a horizontally periodic open fluid cell $\mathcal{D}\subset\T^2\times(0,\infty)$, where $\T^2$ is the flat torus with periods $L_x$ and $L_y$ (period cell $\Omega=[0,L_x)\times[0,L_y)$ of area $A_{\mathrm{tot}}=L_x L_y$), bounded below by the flat sliding runner $\Gamma_0:=\Omega\times\{0\}$ moving at velocity $(U,0,0)$ with measurable Navier slip length $b_0:\Omega\to[0,\infty)$ and $b_0\in L^1(\Omega)$, and above by a stationary no-slip three-dimensional textured stator $\Gamma_{\mathrm{top}}:=\partial\mathcal{D}\setminus(\Gamma_0\cup\Gamma_{\mathrm{per}})$, where $\Gamma_{\mathrm{per}}$ denotes the lateral periodic faces (assumed bounded Lipschitz for finite depth, or with $\mathcal{D}\cap\{z<Z_m\}$ bounded Lipschitz for a sequence $Z_m\to\infty$ when pockets have infinite depth, so zero-extension across $\Gamma_{\mathrm{top}}$ lies locally in $H^1_{\mathrm{per}}(\T^2\times(0,\infty);\R^3)$). Define, with the horizontal part $\mathbf{v}_\perp:=(v_x,v_y)$ of a velocity $\mathbf{v}$, the finite-energy admissible class
+\begin{multline*}
+  \mathcal{V}_b(\mathcal{D}) := \Big\{\mathbf{v}\in H^1_{\mathrm{per}}(\mathcal{D};\R^3): \Div\mathbf{v}=0,\; \mathbf{v}|_{\Gamma_{\mathrm{top}}}=\mathbf{0},\; v_z|_{\Gamma_0}=0,\\
+  \mathbf{v}_\perp|_{\{b_0=0\}}=U\mathbf{e}_x,\; b_0^{-1/2}(\mathbf{v}_\perp-U\mathbf{e}_x)\in L^2(\{b_0>0\})\Big\}
+\end{multline*}
+and the total viscous plus slip dissipation functional
+\[
+  \mathcal{E}_{\mathcal{D}}(\mathbf{v}) := 2\eta\int_{\mathcal{D}}|\mathbf{D}(\mathbf{v})|^2\dV + \eta\int_{\{b_0>0\}}\frac{|\mathbf{v}_\perp(x,y,0)-U\mathbf{e}_x|^2}{b_0(x,y)}\dA, \qquad \mathbf{D}(\mathbf{v}):=\frac{1}{2}\big(\nabla\mathbf{v}+(\nabla\mathbf{v})^T\big).
+\]
+Let $\mathbf{u}\in\mathcal{V}_b(\mathcal{D})$ minimize $\mathcal{E}_{\mathcal{D}}$ over $\mathcal{V}_b(\mathcal{D})$ (interpreting Navier slip as the natural weak boundary condition on $\{b_0>0\}$), with minimum dissipation $\Phi_{3D}(\mathcal{D}):=\mathcal{E}_{\mathcal{D}}(\mathbf{u})$.
+\begin{enumerate}
+  \item \emph{(Primal first-hit height floor.)} With first-hit clearance $z_+(x,y):=\inf\{z>0:(x,y,z)\notin\mathcal{D}\}\in(0,\infty]$ (adopting $1/\infty:=0$ on infinite vertical rays), without any thin-film approximation (valid for overhanging or re-entrant textures),
+  \begin{equation}\label{eq:thm4-primal}
+    \Phi_{3D}(\mathcal{D}) \ge \eta U^2\int_\Omega \frac{\dA}{z_+(x,y)+b_0(x,y)} \ge \frac{\eta U^2 A_{\mathrm{tot}}}{\overline{z_+ + b_0}},
+  \end{equation}
+  where the bar denotes the average over $\Omega$, with the second inequality holding whenever $z_+\in L^1(\Omega)$.
+  \item \emph{(Complementary $H(\mathrm{div})$ cavity-eddy floor for non-winding pockets.)} Suppose $\mathcal{D}$ is contained in an open clearance layer plus pairwise-disjoint vertical prisms that contain the pockets,
+  \[
+    \mathcal{D} \subseteq \widehat{\mathcal{D}} := \big(\T^2\times(0,h_0)\big)\cup\bigcup_{k=1}^{M}\big(P_k\times(0,h_0+d_k)\big),
+  \]
+  with $h_0>0$, depths $d_k\in(0,\infty]$, and pairwise-disjoint \emph{connected} open Lipschitz apertures $P_k\subset\T^2$ ($k=1,\dots,M$) of area $A_{P_k}=|P_k|$ and area fraction $\phi_k:=A_{P_k}/A_{\mathrm{tot}}$ that are \emph{non-winding in the streamwise ($x$) direction}: each $P_k$ admits a bounded open Lipschitz lift $\widetilde{P}_k\subset\R_x\times\T_y$ (where only the coordinate $x$ is unwound from the torus) under the covering projection $\pi_x:\R_x\times\T_y\to\T^2$ such that $\pi_x|_{\widetilde{P}_k}:\widetilde{P}_k\to P_k$ is a \emph{bijection} (so $|\widetilde{P}_k|=|P_k|=A_{P_k}$ identically, and $\widetilde{P}_k$ carries a single-valued bounded streamwise coordinate $x$, enclosed at its streamwise ends by stationary no-slip sidewalls; this explicitly \emph{includes} both isolated three-dimensional pockets such as circular dimples and $y$-periodic transverse grooves $P_k=(a_k,a_k+w)\times\T_y$, while explicitly \emph{excluding} full-cell apertures $P=\T^2$ and streamwise-winding longitudinal grooves; distinct connected apertures $P_j,P_k$ are indexed separately and may still share a boundary edge). Define the centroid $x_{c,k}:=A_{P_k}^{-1}\int_{\widetilde{P}_k} x\dA$, streamwise second moment $I_{x,k}:=\int_{\widetilde{P}_k}(x-x_{c,k})^2\dA$, and characteristic decay depth $\ell_k:=\frac{1}{2}\sqrt{I_{x,k}/A_{P_k}}$. (By domain monotonicity this includes cylindrical, conical, hemispherical, transverse V-groove, and arbitrary three-dimensional cavities enclosed in $P_k\times(h_0,h_0+d_k)$.) Then with $\bar{b}_0:=A_{\mathrm{tot}}^{-1}\int_\Omega b_0\dA<\infty$ and $\tanh(\infty):=1$,
+  \begin{equation}\label{eq:thm4-dual}
+    \Phi_{3D}(\mathcal{D}) \ge \frac{\eta U^2 A_{\mathrm{tot}}}{h_0 + \bar{b}_0 + \sum_{k=1}^{M}\phi_k\,\ell_k\tanh(d_k/\ell_k)}
+    \ge \frac{\eta U^2 A_{\mathrm{tot}}}{h_0 + \bar{b}_0 + \sum_{k=1}^{M}\phi_k\ell_k}.
+  \end{equation}
+  In particular, for $U>0$ (so $\Phi_{3D}(\mathcal{D})>0$), the directional drag-equivalent slip increment $b_{\mathrm{eff}}:=\frac{\eta U^2 A_{\mathrm{tot}}}{\Phi_{3D}(\mathcal{D})}-h_0-\bar{b}_0$ (with sliding drag $F_x=\Phi_{3D}/U$ under zero imposed mean pressure gradient) obeys $b_{\mathrm{eff}}\le\sum_k\phi_k\ell_k\tanh(d_k/\ell_k)\le\sum_k\phi_k\ell_k$, yielding the universal infinite-depth caps:
+  \begin{itemize}
+    \item Transverse groove of width $w$ (periodic in $y$, bounded in $x$): $\ell = w/(4\sqrt{3})\approx 0.1443\,w$.
+    \item Circular dimple of diameter $D$: $\ell = D/8 = 0.125\,D$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:stokes3d} stands in Appendix~\ref{app:law4}.
+
+\section{Reynolds--Boussinesq Barus EHL Footprint Ceiling, Capacity Floor, and Finite-Slope 3D Stokes Squeeze Bound}\label{sec:thm5}
+
+\begin{theorem}[Reynolds--Boussinesq EHL Ceiling, Boussinesq Capacity Floor, and 3D Stokes Squeeze Bound]\label{thm:ehl}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Reynolds--Boussinesq piezoviscous EHL high-pressure footprint ceiling.)} Under the standing hypotheses of Section~\ref{sec:setting}, let $(p,\theta)$ solve~\eqref{eq:EA} (or $p$ solve~\eqref{eq:VI}) on a bounded open pressurized domain $\Omega\subset\R^2$ (area $A$) with arbitrary barotropic $\rho(p)>0$, piezoviscous $\eta(p)>0$, excess pressure $p_{\mathrm{ex}}:=p-p_a$, and positive gap $h = h_{\mathrm{rig}} + \mathcal{K}p_{\mathrm{ex}} \ge h_{\min} > 0$, where $h_{\mathrm{rig}}$ is the gap between the undeformed surfaces and $\mathcal{K}p_{\mathrm{ex}}$ is the elastic deflection defined in item~2. For any threshold $p_0>p_a$, set $\Omega_H:=\{x\in\Omega: p(x)\ge p_0\}$ ($A_H:=|\Omega_H|$) and $\Omega_+:=\{x\in\Omega: p(x)>p_a\}$ ($A_+:=|\Omega_+|\le A$). If $A_+=0$, then $W_{q,+}=0$ and $A_H=0$ trivially. Whenever $A_+>0$, set $h_{\min,+}:=\essinf_{\Omega_+} h\ge h_{\min}$, $h_{\max,+}:=\esssup_{\Omega_+} h\le h_{\max}$, and $r_+:=h_{\max,+}/h_{\min,+}\ge 1$; then universally,
+  \begin{equation}\label{eq:thm5-ehl-gen}
+    q(p_0) A_H \le W_{q,+} \le \min\!\left(\frac{1}{\sqrt{2\pi}}\frac{\eta_0 U A_+^{3/2}}{h_{\min,+}^2},\; \sqrt{\frac{3\Psi(r_+)\,A_+}{\pi}\!\left(\int_{\Omega_+}\!\frac{\dA}{h^3}\right)\frac{\eta_0^2 U^2 A_+}{h_{\min,+}}}\right).
+  \end{equation}
+  In particular, for Barus viscosity $\eta(p)=\eta_0 e^{\alpha(p-p_a)}$ ($\alpha>0$) whenever $A_H>0$,
+  \begin{equation}\label{eq:thm5-barus}
+    h_{\min} \le h_{\min,+} \le \left(\frac{1}{\sqrt{2\pi}}\frac{\eta_0\alpha U A_+^{3/2}}{(1-e^{-\alpha(p_0-p_a)}) A_H}\right)^{1/2} \le \left(\frac{1}{\sqrt{2\pi}}\frac{\eta_0\alpha U A^{3/2}}{(1-e^{-\alpha(p_0-p_a)}) A_H}\right)^{1/2}.
+  \end{equation}
+  In the high-pressure Barus regime $\alpha(p_0-p_a)\gtrsim 1$ (so $1-e^{-\alpha(p_0-p_a)}\ge c_0>0$),~\eqref{eq:thm5-barus} scales as $h_{\min,+}\le (2\pi)^{-1/4}c_0^{-1/2}(\eta_0\alpha U)^{1/2} A_+^{3/4}/A_H^{1/2}$, whereas as $\alpha\downarrow 0$ at fixed $p_0-p_a>0$ it smoothly recovers the isoviscous ceiling $(2\pi)^{-1/4}\big[\eta_0 U A_+^{3/2}/((p_0-p_a)A_H)\big]^{1/2}$.
+  \item \emph{(3D Boussinesq--Newtonian capacity elastic deflection floor.)} Separately, let $\Omega\subset\R^2$ be a bounded open contact domain with circumradius $R_{\mathrm{circ}}$, diameter $D:=\operatorname{diam}(\Omega)$, and three-dimensional Newtonian capacity $\CapThree(\overline{\Omega}\times\{0\})$, normalized so that a ball of radius $a$ has capacity $a$. For any nonnegative excess pressure $p_{\mathrm{ex}}\in L^1(\Omega)$ ($W:=\int_\Omega p_{\mathrm{ex}}\dA\ge 0$) acting on an isotropic elastic half-space of reduced modulus $E^*>0$ via $(\mathcal{K}p_{\mathrm{ex}})(\mathbf{x}):=\frac{1}{\pi E^*}\int_\Omega\frac{p_{\mathrm{ex}}(\mathbf{y})}{|\mathbf{x}-\mathbf{y}|}\dA(\mathbf{y})$ with strain energy $E_{\mathrm{el}}:=\frac{1}{2}\int_\Omega p_{\mathrm{ex}}(\mathcal{K}p_{\mathrm{ex}})\dA$ (understood in the extended-real sense allowing $+\infty$, with finite quantitative bounds under finite energy),
+  \begin{equation}\label{eq:thm5-bouss-E}
+    E_{\mathrm{el}} \ge \frac{W^2}{2\pi E^*\CapThree(\overline{\Omega}\times\{0\})} \ge \frac{W^2}{4 E^* R_{\mathrm{circ}}} \ge \frac{\sqrt{3}\,W^2}{4 E^* D},
+  \end{equation}
+  and whenever $W>0$,
+  \begin{equation}\label{eq:thm5-bouss-w}
+    \sup_\Omega(\mathcal{K}p_{\mathrm{ex}}) \ge \frac{2 E_{\mathrm{el}}}{W} \ge \frac{W}{\pi E^*\CapThree(\overline{\Omega}\times\{0\})} \ge \frac{W}{2 E^* R_{\mathrm{circ}}} \ge \frac{\sqrt{3}\,W}{2 E^* D}.
+  \end{equation}
+  For an elliptical contact of semi-axes $a\ge b$ ($e=\sqrt{1-b^2/a^2}$, complete elliptic integral $K(e)$), $\CapThree=a/K(e)$ gives $\sup_\Omega(\mathcal{K}p_{\mathrm{ex}})\ge K(e)W/(\pi E^* a)$; for a circular disk of radius $R=\sqrt{A/\pi}$, $\sup_\Omega(\mathcal{K}p_{\mathrm{ex}})\ge \sqrt{\pi}W/(2E^*\sqrt{A})$, attained in $L^1(\Omega)$ by the flat circular punch $p_{\mathrm{ex}}(\mathbf{x})=W/(2\pi R\sqrt{R^2-|\mathbf{x}|^2})$, whose deflection is the constant $W/(2E^*R)$ on the disk~\cite{Sneddon1965,Johnson1985} (which is not an $H^1$ Reynolds pressure). When paired with item~1 for a Barus contact ($\alpha>0$) satisfying $p_{\mathrm{ex}}\ge 0$ a.e.\ (e.g., $p_a=p_c$) and sustaining $p\ge p_0>p_a$ over a positive-measure footprint $A_H>0$, one automatically has $W\ge (p_0-p_a)A_H>0$, so both~\eqref{eq:thm5-barus} and~\eqref{eq:thm5-bouss-E}--\eqref{eq:thm5-bouss-w} hold simultaneously with strictly positive denominators.
+  \item \emph{(Non-perturbative Helmholtz 3D Stokes finite-slope squeeze-force upper bound.)} Let $\Omega\subset\R^2$ be bounded Lipschitz, $h\in C^2(\overline{\Omega})$ with $\min_{\overline{\Omega}} h>0$, and $\mathcal{D}=\{(x,y,z):(x,y)\in\Omega,\, 0<z<h(x,y)\}$ with upper moving surface $\Gamma_{\mathrm{top}}:=\{(x,y,h(x,y)):(x,y)\in\Omega\}$. For steady 3D incompressible Stokes squeeze flow of constant viscosity $\eta>0$ ($\mathbf{u}=\mathbf{0}$ on $z=0$, $\mathbf{u}=(0,0,-V)$ on $\Gamma_{\mathrm{top}}$ with $V>0$, zero total traction $\boldsymbol{\sigma}\mathbf{n}=\mathbf{0}$ on $\partial\Omega\times(0,h)$, where $\boldsymbol{\sigma}=-p\mathbf{I}+2\eta\mathbf{D}(\mathbf{u})$ and $\mathbf{n}$ is the outward unit normal), define the total vertical hydrodynamic squeeze force (including viscous traction) by
+  \[
+    F_{\mathrm{sq}}^{\mathrm{Stokes}} := -\int_{\Gamma_{\mathrm{top}}} (\boldsymbol{\sigma}\mathbf{n})\cdot\mathbf{e}_z\dS,
+  \]
+  interpreted via weak traction duality. For any flux $\mathbf{Q}\in C^1(\overline{\Omega};\R^2)$ with $\nabla_\perp\cdot\mathbf{Q}=V$ in $\Omega$, where $\nabla_\perp:=(\partial_x,\partial_y)$ (in particular, the Reynolds squeeze flux $\mathbf{Q}=-\frac{h^3}{12\eta}\nabla_\perp p_{\mathrm{sq}}$ when the solution $p_{\mathrm{sq}}\in H_0^1(\Omega)$ of $\nabla_\perp\cdot(h^3\nabla_\perp p_{\mathrm{sq}})=-12\eta V$ lies in $C^2(\overline{\Omega})$), define
+  \begin{align*}
+    \mathbf{A}&:=\frac{1}{h}\nabla_\perp\mathbf{Q}, &
+    \mathbf{B}&:=\frac{1}{h^2}\mathbf{Q}\otimes\nabla_\perp h, &
+    \alpha_{\mathrm{sq}}&:=\frac{\mathbf{Q}\cdot\nabla_\perp h}{h}, \\
+    \mathbf{q}&:=\frac{\mathbf{Q}}{h^2}, &
+    \mathbf{w}_1&:=\frac{V}{h}\nabla_\perp h+\nabla_\perp\alpha_{\mathrm{sq}}, &
+    \mathbf{w}_2&:=\frac{\alpha_{\mathrm{sq}}}{h}\nabla_\perp h,
+  \end{align*}
+  with symmetric parts $\mathbf{A}_s=\frac{1}{2}(\mathbf{A}+\mathbf{A}^T)$, $\mathbf{B}_s=\frac{1}{2}(\mathbf{B}+\mathbf{B}^T)$ and Frobenius norm $|\cdot|_F$. Then at arbitrary finite slope $|\nabla_\perp h|=O(1)$,
+  \begin{align}
+    F_{\mathrm{sq}}^{\mathrm{Stokes}} V &\le \int_\Omega \frac{12\eta|\mathbf{Q}|^2}{h^3}\dA
+    + \eta\int_\Omega h\Bigg\{\frac{6}{5}\Big[2|\mathbf{A}_s|_F^2 + 2(\tr\mathbf{A})^2 - 2\mathbf{A}_s:\mathbf{B}_s \nonumber\\
+    &\qquad - 2(\tr\mathbf{A})(\tr\mathbf{B}) + 8|\mathbf{B}_s|_F^2 + 8(\tr\mathbf{B})^2\Big] \nonumber\\
+    &\qquad + \frac{1}{35}\Big[-42\,\mathbf{q}\cdot\mathbf{w}_1 - 294\,\mathbf{q}\cdot\mathbf{w}_2 + 12|\mathbf{w}_1|^2 + 12\,\mathbf{w}_1\cdot\mathbf{w}_2 + 108|\mathbf{w}_2|^2\Big]\Bigg\}\dA. \label{eq:thm5-squeeze}
+  \end{align}
+  For a parallel circular disk of radius $R$ and uniform gap $h_0$ ($\mathbf{Q}=\frac{V}{2}\mathbf{x}$), \eqref{eq:thm5-squeeze} reduces to the explicit finite-aspect-ratio upper bound recovering Stefan's leading term:
+  \begin{equation}\label{eq:thm5-disk}
+    F_{\mathrm{sq}}^{\mathrm{Stokes}}(B_R, h_0) \le \frac{3\pi\eta V R^4}{2 h_0^3}\left(1 + \frac{12}{5}\frac{h_0^2}{R^2}\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Necessity of $R_{\mathrm{circ}}$ in~\eqref{eq:thm5-bouss-E}--\eqref{eq:thm5-bouss-w}]\label{rem:strip-counterexample}
+An area-only lower bound replacing $R_{\mathrm{circ}}$ by $\sqrt{A/\pi}$ is false on general planar shapes: P\'olya--Szeg\H{o} symmetrization \emph{minimizes} $\CapThree(\overline{\Omega}\times\{0\})$ on the disk, so a thin strip of length $L$ and width $A/L$ under uniform pressure $W/A$ has $E_{\mathrm{el}} = O\big(\frac{W^2}{E^* L}\ln(L^2/A)\big)\to 0$ as $L\to\infty$ at fixed area $A$. Circumradius monotonicity and Jung's theorem provide an explicit shape-universal lower bound (with disk equality for the circumradius bound; the diameter coefficient is not asserted to be sharp).
+\end{remark}
+
+The proof of Theorem~\ref{thm:ehl} stands in Appendix~\ref{app:law5}.
+
+\section{Numerical Tests}\label{sec:numerics}
+
+The proofs do not depend on this section. To test selected quantitative assertions of Theorems~\ref{thm:sphere}--\ref{thm:ehl}, we use a numerical test suite comprising $104$ direct multidimensional (2D, axisymmetric, and 3D) PDE benchmark cases (several solved at two grid or Galerkin resolutions for refinement checks) plus $23$ one-dimensional closed-form analytical evaluations ($127$ total cases; note that these cases do not exercise obstacle-inequality $p_a>p_c$ states, nonzero runner slip $b_0>0$, or infinite-depth cavities) across four independent solver families: (i) two-dimensional half-cell Dirichlet finite-volume compressible barotropic gas (bearing number $\Lambda:=6\eta_0UL_x/(p_ah_{\min}^2)\in[0.1,1000]$, where $L_x$ is the length of the computational box in the direction of sliding; solved in gauge pressure with a strictly monotone line search), mass-conserving Elrod--Adams (JFO) cavitating, and incompressible linear Reynolds solvers ($N=112\times 112$, $39$ cases); (ii) one-dimensional closed-form two-level and three-level benchmarks ($23$ evaluations, distinguishing exact analytical families from numerically optimized geometric parameters) alongside two-dimensional Cartesian full-film/gas Stribeck sweeps ($N=96\times 96$, $22$ cases) and two-resolution stretched polar finite-volume PDE solves ($80\times 160$ with $44+36$ radial cells vs.\ $160\times 320$ with $88+72$ radial cells, including exact reconstructed half-cell interface dissipation on height-jump faces) of the unit-disk $O(1/r)$ Stribeck-collapse family of Theorem~\ref{thm:stribeck}(3)(c) ($r\in[4,128]$, $6$ cases); (iii) full two- and three-dimensional staggered-grid MAC incompressible Stokes solvers at two resolutions for deep transverse grooves ($80\times 16$ vs.\ $120\times 24$ channel cells, $7$ depths up to $d/w=4$) and three-dimensional circular dimples ($32^2\times 10$ vs.\ $44^2\times 10$ channel cells, $7$ depths up to $d/D=4.03$) compared against actual periodic Reynolds solutions ($88^2$ vs.\ $176^2$ with reconstructed half-cell interface dissipation and own-mask aperture normalization), plus two-resolution axisymmetric Galerkin Stokes squeeze solvers ($384$ vs.\ $600$ modes, $13$ flat and finite-slope cases); and (iv) coupled two-dimensional Barus piezoviscous JFO Reynolds--Boussinesq EHL solvers using Kirchhoff-$q$ JFO inner updates with Anderson acceleration in pressure $p$ and exact analytical self-cell elastic kernels after Love~\cite{Love1929} with a DC-FFT convolution ($N=84\times 84$, $10$ coupled operating states up to $\alpha p_{\max}=2.512$, threshold exponent $\alpha(p_0-p_a)\in[0.088,1.256]$). Every discrete linear system eliminates zero-mode singularities explicitly, and all $127/127$ cases are consistent with the tested theorem assertions under strictly outward-rounded bounds (Table~\ref{tab:numerics}; Figures~\ref{fig:reynolds}--\ref{fig:stokes_ehl}).
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the $127$-case numerical test suite ($104$ direct multidimensional PDE benchmark cases plus $23$ one-dimensional closed-form evaluations) across selected assertions of Theorems~\ref{thm:sphere}--\ref{thm:ehl} ($127/127$ consistent; inequality bounds outward-rounded).}
+\label{tab:numerics}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+Suite & Governing Model & Cases & Key Quantitative Consistency Metric & Residual / Pass \\
+\midrule
+Suite 1 (Thms.~\ref{thm:sphere}--\ref{thm:load}) & 2D half-cell FVM: linear, gas ($\Lambda\le 10^3$), JFO ($112^2$) & $39$ PDE &
+Hilbert sphere: dev.\ $\le 4.89\times 10^{-14}$ (gas), $\le 4.45\times 10^{-15}$ (JFO upwind; $1.39$--$1.87\%$ central); linear reciprocity $=1.000000$ ($4/4$); sym.\ JFO lift $=83.9\%$--$91.2\%$ of enclosure; $D_P/(3\eta_0 U^2\mathcal{V})\le 0.9994$ \& $3\mathcal{V}/(A\Psi/h_{\min})\le 0.9918$ &
+Post-update $\|\mathrm{res}\|_\infty\le 5.96\times 10^{-10}$; $39/39$ pass \\[4pt]
+Suite 2 (Thm.~\ref{thm:stribeck}) & 1D closed-form ($23$) + 2D Cartesian ($22$) \& 2D polar disk ($6$) & $28$ PDE + $23$ 1D &
+1D 2-level min $=3.000000$ at $(\frac{5}{2},\frac{2}{27})$ (opt.\ $3.979\to 3\to 3.980$ at $r=200$); exact Thm.~\ref{thm:stribeck}(3)(b) 3-level $S(200)=0.1561$ (opt.\ $0.1561$); 2D Cartesian min margin $\ge 2.374$; 2D disk Thm.~\ref{thm:stribeck}(3)(c) drops to $S_{2\mathrm{D}}=0.9494$ at $r=128$ ($0.9487$ fine, $\propto 1/r$) &
+2D disk $80{\times}160$ vs.\ $160{\times}320$ diff $\le 0.07\%$; $51/51$ pass \\[4pt]
+Suite 3A (Thm.~\ref{thm:stokes3d}) & 2D groove ($80{\times}16$ vs.\ $120{\times}24$) \& 3D dimple ($32^2{\times}10$ vs.\ $44^2{\times}10$) Stokes vs.\ periodic Rey.\ ($88^2$ vs.\ $176^2$) & $14$ PDE &
+Groove $b_{\mathrm{eff}}/(\phi w)\to 0.0574\le 0.1443$ (diff $\le 0.64\%$) vs.\ periodic Rey.\ $0.4157$ ($2.88\times$ cap, $7.25\times$ Stokes); dimple $b_{\mathrm{eff}}/(\phi D_{\mathrm{eff}})\to 0.0457\le 0.1251$ (exact mask $\ell_{\mathrm{mask}}=0.07454$, diff $\le 1.85\%$) vs.\ $176^2$ periodic Rey.\ $0.3048$ (diff $\le 0.06\%$, $2.44\times$ cap, $6.67\times$ norm.\ / $6.81\times$ dim.\ at $d=2.40$); $\Phi_{3D}$ within $1.9\%$--$10.7\%$ (grooves) \& $2.2\%$--$6.5\%$ (dimples) &
+$\|\nabla\cdot\mathbf{u}\|_\infty\le 10^{-7}$, energy err $\le 2.20\times 10^{-8}$; $14/14$ pass \\[4pt]
+Suite 3B (Thm.~\ref{thm:ehl}(3)) & Axisymmetric Galerkin 3D Stokes squeeze ($384$ vs.\ $600$ modes) & $13$ PDE &
+Flat disk ($h_0/R\le 1$): $F_{\mathrm{gal}}/F_{\mathrm{Helm}}\in[0.9097,0.9907]$ ($F_{\mathrm{gal}}/F_{\mathrm{Rey}}\le 3.094$); sloped ($|\nabla h|\le 2$): $F_{\mathrm{gal}}/F_{\mathrm{Helm}}\in[0.6179,0.9587]$ ($F_{\mathrm{gal}}/F_{\mathrm{Rey}}\le 2.610$) &
+Successive mode diff $\le 7.72\times 10^{-4}$; rel.\ quad.\ err.\ $<10^{-10}$; $13/13$ pass \\[4pt]
+Suite 4 (Thm.~\ref{thm:ehl}(1)--(2)) & Coupled Barus--JFO--Boussinesq EHL ($84^2$) & $10$ PDE &
+$\alpha p_{\max}\in[0.176,2.512]$ ($\alpha(p_0{-}p_a)\le 1.256$): $q(p_0)A_H/W_{q,+}\in[0.1231,0.3428]$ ($W_{q,+}=W_q$ under JFO $p_c=p_a$); $h_{\min,+}/h_{\min,+}^{\max}\in[0.0373,0.1019]\le 1$; $E_{\mathrm{el}}/E_{\mathrm{el}}^{\min}(R_{\mathrm{box}})\in[2.8781,4.0575]$; $w_{\max}/w^{\min}(R_{\mathrm{box}})\in[4.1498,6.9515]$ &
+Same-state: $\Delta p\le 1.27\times 10^{-5}$, $\Delta h\le 7.04\times 10^{-7}$, comp.\ $=0$; $10/10$ pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{2D Nonlinear Reynolds, Hilbert Sphere, and Slide--Squeeze Reciprocity (Suite 1)}
+Across $39$ two-dimensional half-cell Dirichlet finite-volume simulations on square, rectangular, circular-disk, and elliptical pads (where boundary faces have half-cell width $\frac{1}{2}\Delta x$ so the discrete active face area matches the active cell area identically to machine precision; Figure~\ref{fig:reynolds}):
+\begin{itemize}
+  \item \textbf{Hilbert-sphere identity:} For $18$ nonlinear barotropic gas runs spanning four decades of compressibility number $\Lambda\in[0.1,1000]$, the Hilbert-sphere norm ratio satisfies $|\|h^{3/2}(\nabla q-\frac{1}{2}\nabla p_{\mathrm{inc}})\|_2 / (\frac{1}{2}\|h^{3/2}\nabla p_{\mathrm{inc}}\|_2)-1|\le 4.89\times 10^{-14}$ with PDE residual $\|\mathrm{res}\|_\infty\le 5.96\times 10^{-10}$ (evaluated after the final accepted Newton update). For $3$ mass-conserving Elrod--Adams (JFO) cavitation runs on converging-first symmetric textures ($26.4\%$--$39.6\%$ cavitated area fraction, residual $\le 2.08\times 10^{-12}$), the matching upwind-operator discrete Hilbert-sphere norm deviation is $\le 4.45\times 10^{-15}$, while evaluating the same discrete JFO pressure against the central-difference reference $p_{\mathrm{inc}}$ gives discretization differences of $1.39\%$--$1.87\%$.
+  \item \textbf{Consistent energy chain and sharpness of Theorems~\ref{thm:sphere} and~\ref{thm:load}:} Across all $39$ runs, every link in~\eqref{eq:thm1-poiseuille} holds simultaneously without discrete violation: $D_P(q)/(3\eta_0 U^2\mathcal{V}(h))\le 0.99938$ (peaking at the $r=20$ shrouded pocket) and $3\mathcal{V}(h)/(A\Psi(r)/h_{\min})\le 0.99179$ (peaking at $r=2$ on the 2D step pad, while $3\mathcal{V}(h)/(A/h_{\min})$ peaks near $r=4$, Figure~\ref{fig:reynolds}(a)). On all $4/4$ linearly inclined pads (square, rectangle, disk, ellipse), slide--squeeze reciprocity~\eqref{eq:thm2-recip} for $W_{\mathrm{inc}}$ holds to machine precision ($|1-|W_{\mathrm{inc}}|/\sqrt{(W_{\mathrm{sq}}/V)D_P^{\mathrm{inc}}}|\le 7.22\times 10^{-15}$, Figure~\ref{fig:reynolds}(c)). On symmetric textures where $W_{\mathrm{inc}}=0$ to $<10^{-15}$, barotropic gas lift reaches $73.4\%$ and JFO cavitation lift reaches $83.9\%$--$91.2\%$ of Theorem~\ref{thm:load}'s lift enclosure $\sqrt{3\eta_0\mathcal{T}_h D_P^{\mathrm{inc}}}$ (Figure~\ref{fig:reynolds}(b)).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_reynolds_hilbert_polya.pdf}
+\caption{Direct 2D PDE consistency tests of Theorems~\ref{thm:sphere} and~\ref{thm:load} across $39$ incompressible, barotropic compressible gas ($\Lambda\in[0.1,1000]$), and mass-conserving JFO cavitation runs ($N=112\times 112$, half-cell Dirichlet FVM). \textbf{(a)} Reduced Poiseuille energy and slice variance versus Theorem~\ref{thm:sphere}'s bounded-ratio curve $\Psi(r)$ saturating at $1/3$ for $r\ge 4$. \textbf{(b)} Symmetric-texture lift generated solely by gas compressibility or JFO cavitation ($\star$, $W_{\mathrm{inc}}=0$) reaches $73.4\%$ (gas) and $91.2\%$ (JFO) of Theorem~\ref{thm:load}'s lift enclosure without violating it. \textbf{(c)} Slide--squeeze reciprocity ratio versus P\'olya--Rayleigh load ratio across all $39$ runs, demonstrating exact $100\%$ equality for $W_{\mathrm{inc}}$ on all four linearly inclined pad shapes.}
+\label{fig:reynolds}
+\end{figure}
+
+\subsection{Stribeck Dichotomy in 1D and 2D (Suite 2)}
+Figure~\ref{fig:stribeck}(a) tests Theorem~\ref{thm:stribeck}(3)(a)--(b) across $23$ one-dimensional closed-form evaluations (distinguishing exact analytical parameterizations from numerical parameter optimization): evaluating the closed-form two-level expression directly at the exact minimizer $(r,\epsilon)=(5/2,2/27)$ yields $(F')^2/(\eta_0 U W')=3.000000000000000$, and bounded logarithmic optimization over $\epsilon\in[10^{-10},1-10^{-6}]$ (tolerance $10^{-12}$ in the variable) across the remaining $10$ ratios in $r\in[1.5,200]$ ($11$ evaluations total) shows the sampled objective decreasing from $3.978579$ at $r=1.5$ (via $3.103073$ at $r=2$) to its unique global minimum $3$ at $r=5/2$ and then increasing across the tested grid ($3.038311$ at $r=3$, $3.980050$ at $r=200$, with $\epsilon_{\mathrm{opt}}=6.345\times 10^{-8}$ at $r=200$), consistent with the large-$r$ global optimization asymptote $\inf_{\epsilon\in(0,1)} S_{1\mathrm{D}}(r,\epsilon)=4-4/r+2/r^2+O(r^{-3})\to 4$ attained along $\epsilon_{\mathrm{opt}}(r)=\frac{1}{2r^3}+\frac{3}{2r^4}+O(r^{-5})$ proved in Step~3.4 (by contrast, holding $\epsilon\in(0,1)$ fixed causes growth $\sim\epsilon^2 r^2/[3(1-\epsilon)]$). In contrast, exact closed-form evaluation of Theorem~\ref{thm:stribeck}(3)(b)'s analytical three-level family ($6$ points strictly for $r>5$, $r\in[6,200]$) collapses monotonically to $S_{1D}=0.156078$ at $r=200$ ($97.5\%$ of $32/r=0.1600$), closely tracked by $6$ separate Nelder--Mead optimized three-level profiles ($0.156066$ at $r=200$), all strictly above the 1D floor~\eqref{eq:thm3-1d-floor} ($\sim 4.619/r$). In two dimensions (Figure~\ref{fig:stribeck}(b)), all $22/22$ Cartesian full-film incompressible and $\Lambda=50$ compressible gas runs across linear wedges, shrouded pockets, and finite-width steps ($r\in[1.5,38.6]$, $N=96\times 96$) remain strictly above the floor of Theorem~\ref{thm:stribeck}(2),~\eqref{eq:thm3-ratio} (smallest ratio to the floor $\ge 2.374$, at $r=2$). In addition, $6$ two-resolution stretched polar finite-volume PDE runs of Theorem~\ref{thm:stribeck}(3)(c)'s shrouded circular disk ($r=4,8,16,32,64,128$; $80\times 160$ with $44+36$ radial cells vs.\ $160\times 320$ with $88+72$ radial cells, both with exact reconstructed half-cell interface dissipation on height-jump faces, relative change $|S_{160}-S_{80}|/S_{160}\le 0.07\%$ across all six ratios, from $0.025\%$ at $r=4$ to $0.069\%$ at $r=128$, with strictly positive pressure $p>p_a$ at all interior grid nodes and $p=p_a$ on $\partial B_R$) are directly consistent with order-sharp two-dimensional collapse: $S_{2\mathrm{D}}$ falls monotonically from $5.7085$ ($r=4$) to $2.9769$ ($r=32$), $1.7445$ ($r=64$), and $0.9494$ at $r=128$ ($0.9487$ on $160\times 320$), tracking the $1/r$ slope parallel to and strictly above the $8.187/r$ floor.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_stribeck_dichotomy.pdf}
+\caption{Numerical tests of the Stribeck friction dichotomy in 1D and 2D (Theorem~\ref{thm:stribeck}). \textbf{(a)} Exact one-dimensional two-level step floor $(F')^2/(\eta_0 U W')\ge 3$ (uniquely attained at $r=5/2,\epsilon=2/27$; the $\epsilon$-optimized objective decreases from $3.9786$ at $r=1.5$ to $3$ at $r=5/2$, then increases across the tested grid toward the analytical asymptote $4$ as $r\to\infty$ while $\epsilon_{\mathrm{opt}}\sim 1/(2r^3)$) versus exact closed-form evaluation of Theorem~\ref{thm:stribeck}(3)(b) ($r>5$) and separately optimized three-level profiles collapsing as $32/r\to 0$ ($23$ evaluations). \textbf{(b)} All $28$ two-dimensional PDE runs ($22$ Cartesian full-film/gas runs plus $6$ two-resolution stretched-polar unit-disk runs of Theorem~\ref{thm:stribeck}(3)(c), $80\times 160$ vs.\ $160\times 320$ diff $\le 0.07\%$) lie strictly above the floor of Theorem~\ref{thm:stribeck}(2) ($\sim 8.187/r$), while the shrouded unit disk tracks order-sharp $O(1/r)$ collapse in 2D down to $S_{2\mathrm{D}}=0.9494$ ($0.9487$ fine) at $r=128$.}
+\label{fig:stribeck}
+\end{figure}
+
+\subsection{Full-3D Stokes Cavity Drag, Finite-Slope Squeeze Flow, and Coupled Barus--Boussinesq EHL (Suites 3--4)}
+\begin{itemize}
+  \item \textbf{3D Stokes cavity recirculation vs.\ periodic Reynolds solutions (Theorem~\ref{thm:stokes3d}, Figure~\ref{fig:stokes_ehl}(a)):} For periodic transverse grooves ($d/w\in[0.05,4.0]$, two-resolution MAC grids $80\times 16$ vs.\ $120\times 24$ channel cells, coarse-to-fine relative change $\le 0.64\%$ across all seven depths and $\le 0.56\%$ at $d/w\in[1,4]$, fine energy balance residual $\le 1.49\times 10^{-14}$, divergence $\le 2.31\times 10^{-10}$), the fine-grid normalized slip increment $b_{\mathrm{eff}}/(\phi w)$ saturates by $d/w\approx 1$ at $0.0574$ ($0.05736\le 1/(4\sqrt{3})\approx 0.1443$), with $\Phi_{3D}$ within $1.9\%$--$10.7\%$ of Theorem~\ref{thm:stokes3d}'s floor~\eqref{eq:thm4-dual}. By contrast, the exact periodic incompressible Reynolds solution $F_{\mathrm{Rey}}/(\eta_0 U A)=4\langle h^{-1}\rangle-3\langle h^{-2}\rangle^2/\langle h^{-3}\rangle$ yields $b_{\mathrm{Rey}}/(\phi w)=0.4157$ at $d/w=4.0$---exceeding Theorem~\ref{thm:stokes3d}'s universal 3D Stokes cap by $2.88\times$ and overpredicting the actual 2D Stokes slip by $7.25\times$. For full three-dimensional circular dimples ($d/D_{\mathrm{eff}}\in[0.067,4.03]$, two-resolution MAC grids $32^2\times 10$ vs.\ $44^2\times 10$ channel cells up to $N_z=130$, coarse-to-fine diff $\le 1.85\%$, fine energy residual $\le 2.20\times 10^{-8}$, divergence $\le 9.91\times 10^{-8}$, discrete $44^2$ mask $\phi=0.2789$, equal-area diameter $D_{\mathrm{eff}}=0.5959$), Theorem~\ref{thm:stokes3d}'s bound~\eqref{eq:thm4-dual} is evaluated using the exact pixelated $44^2$ mask streamwise second moment $\ell_{\mathrm{mask}}=\frac{1}{2}\sqrt{I_x/|P|}=0.074542$ (including the within-cell $\Delta x^2/12$ contribution; equal-area circular $D_{\mathrm{eff}}/8=0.074492$ is $0.067\%$ lower), yielding $\Phi_{3D}/\Phi_{\mathrm{floor}}\in[1.02235,1.06484]$ ($2.2\%$--$6.5\%$ above floor across all seven depths) and normalized slip saturation $b_{\mathrm{eff}}/(\phi D_{\mathrm{eff}})\to 0.0457$ ($0.04571\le \ell_{\mathrm{mask}}/D_{\mathrm{eff}}=0.12508$). By contrast, the 2D periodic Reynolds PDE solution including exact reconstructed half-cell interface dissipation $\sum\Delta s\frac{R_L R_R}{R_L+R_R}(c_L-c_R)^2$ on height-jump faces and own-mask aperture normalization ($88^2$ vs.\ $176^2$, $\phi=0.2829$ on $176^2$, grid diff $\le 0.06\%$ across all seven depths and $0.033\%$ at $d=2.40$) gives at common dimensional depth $d=2.40$ ($d/D_{\mathrm{eff}}=4.027$ on $44^2$ Stokes vs.\ $3.999$ on $176^2$ Reynolds) $b_{\mathrm{Rey}}/(\phi D_{\mathrm{eff}})=0.3048$ ($0.30478$, exceeding Theorem~\ref{thm:stokes3d}'s normalized cap by $2.44\times$ and 3D Stokes by $6.67\times$ in own-mask-normalized slip, and exceeding 3D Stokes by $6.81\times$ in dimensional slip increment, $0.05176$ vs.\ $0.00760$, or $2.49\times$ above the $44^2$ mask cap $0.02079$).
+  \item \textbf{3D Stokes finite-slope squeeze flow (Theorem~\ref{thm:ehl}(3), Figure~\ref{fig:stokes_ehl}(b)):} Using a two-resolution axisymmetric Galerkin streamfunction solver ($384$ vs.\ $600$ modes, max successive coarse-to-fine relative change $\le 7.72\times 10^{-4}$ across all $13$ cases; note that the Galerkin trial space includes the baseline Helmholtz trial field~\eqref{eq:thm5-squeeze}, so $F_{\mathrm{gal}}\le F_{\mathrm{Helm}}$ holds variationally by construction while comparing $384$ vs.\ $600$ modes establishes successive-approximation agreement rather than a continuum error bound; independent Gauss--Legendre quadrature matches printed~\eqref{eq:thm5-squeeze}--\eqref{eq:thm5-disk} to relative error $<10^{-10}$), the converged 3D Stokes squeeze approximation $F_{\mathrm{gal}}$ on a flat circular disk ($h_0/R\in[0.05,1.0]$) spans $0.9966\times$ (at $h_0/R=0.05$) to $3.0931\times$ (at $h_0/R=1.0$, $\le 3.094\times$) thin-film Reynolds theory yet stays tightly bounded by~\eqref{eq:thm5-disk} at $F_{\mathrm{gal}}/F_{\mathrm{Helm}}\in[0.9097,0.9907]$. On curved paraboloids $h(\mathbf{x})=h_0+\frac{1}{2}s|\mathbf{x}|^2/R$ with slope up to $|\nabla_\perp h|_{\max}=2.0$, $F_{\mathrm{gal}}/F_{\mathrm{Rey}}$ reaches $2.610\times$ while $F_{\mathrm{gal}}/F_{\mathrm{Helm}}\in[0.6179,0.9587]\le 1$ across all $7$ finite-slope cases (successive mode diff $\le 3.47\times 10^{-4}$).
+  \item \textbf{Coupled Barus--JFO--Boussinesq EHL (Theorem~\ref{thm:ehl}(1)--(2), Figure~\ref{fig:stokes_ehl}(c)):} Across $10$ self-consistently converged coupled $84\times 84$ point-contact EHL states spanning mild to strongly piezoviscous regimes ($\alpha p_{\max}\in[0.176,2.512]$, up to $12.3\times$ Barus viscosity enhancement, with threshold exponent $\alpha(p_0-p_a)\in[0.088,1.256]$ reaching the $\alpha(p_0-p_a)>1$ regime), all five residuals are evaluated on the exact same final coupled state $(p,h,\theta)$: relative pressure update $\le 1.27\times 10^{-5}$, elastic gap coupling residual $\le 7.04\times 10^{-7}$, JFO mass-balance norm $\le 1.28\times 10^{-5}$, exact complementarity residual $=0$, and Kirchhoff identity residual $\le 4.89\times 10^{-15}$. Across all $10$ runs (where JFO cavitation with $p_c=p_a$ ensures $q\ge 0$ everywhere and hence $W_{q,+}=W_q$ identically), the footprint lower inequality in~\eqref{eq:thm5-ehl-gen} holds with $q(p_0)A_H/W_{q,+}\in[0.1231,0.3428]\le 1$, the Barus footprint ceiling holds with $h_{\min,+}/h_{\min,+}^{\max}\in[0.0373,0.1019]\le 1$, and using a padded bounding-box-centered enclosing radius $R_{\mathrm{box}}\ge R_{\mathrm{circ}}$ (yielding a valid conservative lower bound on~\eqref{eq:thm5-bouss-E}--\eqref{eq:thm5-bouss-w}), elastic strain energy obeys $E_{\mathrm{el}}/E_{\mathrm{el}}^{\min}(R_{\mathrm{box}})\in[2.8781,4.0575]\ge 1$ and peak elastic deflection obeys $w_{\max}/w^{\min}(R_{\mathrm{box}})\in[4.1498,6.9515]\ge 1$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_stokes3d_ehl_squeeze.pdf}
+\caption{Direct 3D Stokes and coupled EHL PDE tests of Theorems~\ref{thm:stokes3d} and~\ref{thm:ehl}. \textbf{(a)} Full two-resolution 2D groove ($120\times N_z$, vs.\ $80\times N_z$ diff $\le 0.64\%$) and 3D circular dimple ($44^2\times N_z$, vs.\ $32^2\times N_z$ diff $\le 1.85\%$, exact $44^2$ mask moment $\ell_{\mathrm{mask}}=0.07454$, within $0.07\%$ of the plotted ideal-circle cap $D_{\mathrm{eff}}/8$) Stokes simulations saturate rapidly below Theorem~\ref{thm:stokes3d}'s universal slip caps ($\phi w/(4\sqrt{3})$ and $\phi\ell_{\mathrm{mask}}\approx\phi D_{\mathrm{eff}}/8$), whereas periodic Reynolds solutions exceed the 3D Stokes caps by $2.88\times$ for grooves at depth $d=2.00$ ($d/w=4.0$, $7.25\times$ Stokes) and, for $176^2$ dimples with half-cell interface dissipation and own-mask normalization at depth $d=2.40$ ($d/D_{\mathrm{eff}}=4.027$ Stokes vs.\ $3.999$ Reynolds, each plotted at its own mask aspect ratio), by $2.44\times$ normalized ($6.67\times$ normalized / $6.81\times$ dimensional vs.\ Stokes; $2.49\times$ dimensional vs.\ $44^2$ mask cap). \textbf{(b)} Two-resolution Galerkin 3D Stokes squeeze approximations ($384$ vs.\ $600$ modes, diff $\le 7.72\times 10^{-4}$) span $0.9966\times$--$3.0931\times$ thin-film Reynolds theory on flat disks ($h_0/R\in[0.05,1.0]$) and reach $2.610\times$ on sloped gaps (up to $|\nabla_\perp h|=2$) while staying strictly beneath Theorem~\ref{thm:ehl}(3)'s explicit Helmholtz upper bound ($90.97\%$--$99.07\%$ tight on flat disks). \textbf{(c)} All $10$ self-consistently converged coupled Barus--JFO--Boussinesq EHL runs ($84\times 84$, $\alpha p_{\max}\le 2.512$) satisfy Theorem~\ref{thm:ehl}'s film ceiling ($\le 1$) and enclosing-box radius $R_{\mathrm{box}}$ capacity floors ($\ge 1$).}
+\label{fig:stokes_ehl}
+\end{figure}
+
+\FloatBarrier
+\section{Comparison with Published Experimental Data}\label{sec:experiments}
+
+To compare Theorems~\ref{thm:sphere}--\ref{thm:ehl} with physical hardware, without tuned parameters and without mixing operating regimes, we test selected bounds against four independent open-access experimental sliding-contact datasets---three lubricated bearing rigs (industrial half-journal and full-journal bearings, plus laser-textured pin-on-disc contacts with infrared thermography) and one human finger-pad viscous sliding study---together with one high-speed hybrid spindle bearing dataset providing industrial EHL operating context (five data sets in total). Operating regimes, contact inclinations, and fluid rheology classes are kept strictly separated (while pin-on-disc Stribeck summaries distinguish the smooth pin from the dimpled pins in inclined contact and note explicitly where pins are pooled in parallel or across the five retained dimpled geometries), we state the number of rows before and after each filter, and each dataset is classified explicitly by its level of empirical evidence in Table~\ref{tab:experiments}: (i) \emph{algebraic profile evaluation} (\emph{alg.\ eval.}, evaluating Theorem~\ref{thm:sphere}'s film-profile inequality on measured $h(\theta)$, where $\theta$ is here the angle along the journal and not the saturation, which holds identically for any positive profile and serves as a quantitative saturation diagnostic), (ii) \emph{zero-parameter limit} (\emph{limit (proxy)}, testing Theorem~\ref{thm:load} using directly measured temperature-corrected modified Hersey number under the isothermal planar-pad approximation and optical film-thickness proxy, and \emph{cond.\ thr.}, evaluating conditional clearance-ratio Stribeck thresholds where local $r$ is not co-measured), (iii) \emph{model-dependent estimate} (\emph{estimate}, conservative peak-temperature \emph{cons.\ est.}, temperature/area sensitivity \emph{sens.\ est.}, and shear-thinning \emph{non-Newt.}\ reference outside the Newtonian theorem, evaluating an ASTM~D341 Walther viscosity--temperature curve at measured bearing temperature or a contact-area sensitivity estimate), (iv) \emph{theoretical geometric prediction} (Theorem~\ref{thm:stokes3d} slip caps from measured dimple dimensions; given only in the text), and (v) \emph{operating context} (\emph{context}, EHL industrial load/pressure scale for Theorem~\ref{thm:ehl}, no bound tested). For curved half-journal and full-journal bearings, applying planar $H_0^1(\Omega)$ bounds relies on the standard thin-film unrolling approximation ($h/R\sim 10^{-3}\ll 1$) with an ambient-pressure boundary cut, uniform effective isothermal viscosity, identification of measured friction with the sliding-runner friction $F$, and treating the ultrasonic or profile-averaged fluorescence-microscopy film measurement as a measurement proxy for the global minimum $h_{\min}$. Under the standard positive-gauge-pressure (ambient-cavitation, $p\ge p_a$) load model, the measured radial load $W_{\mathrm{meas}}=\int_{\Omega_+}(p-p_a)\cos\theta\dA$ satisfies $0<W_{\mathrm{meas}}\le W_+:=\int_{\Omega_+}(p-p_a)\dA$; since $\int_{\Omega_+} h^3|\nabla q_+|^2\dA\le\int_\Omega h^3|\nabla q|^2\dA$, Step~3.3's Cauchy--Schwarz estimate extends identically to $W_+$, so both the unrolled film-thickness ceiling $h_{\min,+}\le h_{\min}^{\max}(W_+)\le h_{\min}^{\max}(W_{\mathrm{meas}})$ (Theorem~\ref{thm:load}) and the unrolled Stribeck floor $F^2/(\eta_0 U\sqrt{A}\,W_{\mathrm{meas}})\ge F^2/(\eta_0 U\sqrt{A}\,W_+)\ge S_{\mathrm{floor}}$ (Theorem~\ref{thm:stribeck}) remain valid in the tested directions when evaluated with $W_{\mathrm{meas}}$ (whereas if substantial sub-ambient negative pressure acts where $\cos\theta<0$, as in an uncavitated full-Sommerfeld film where $\int_\Omega (p-p_a)\cos\theta\dA$ can exceed $W_+$, these journal-bearing comparisons remain conditional on the positive-gauge-pressure load assumption). Summary statistics appear in Table~\ref{tab:experiments} and Figure~\ref{fig:exp_benchmarks}.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of selected bounds from Theorems~\ref{thm:sphere}--\ref{thm:ehl} with four published experimental datasets (three bearing rigs and one human finger-pad study) plus one hybrid spindle operating-context dataset (strictly separated regimes and rheology classes; all printed ranges and inequality bounds outward-rounded).}
+\label{tab:experiments}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{1.4cm}@{}}
+\toprule
+Dataset / Regime & Bound / Observable & Evidence Level & Sample Size & Measured Range (Median) & Check \\ \addlinespace[2pt]
+\midrule
+Layton et al.~\cite{Layton2026Lubricants,Layton2026Zenodo} ultrasonic $h(\theta)$ & Thm.~\ref{thm:sphere}: $3\mathcal{V}/(A/h_{\min})\le\frac{1}{3}$ & \emph{alg.\ eval.} & $12$ unique profiles ($2{,}733$ pts) & $0.1237$--$0.2436$ ($0.1892$); $r\in[3.02,5.77]$ & $12/12 \le \frac{1}{3}$ \\ \addlinespace[2pt]
+Layton et al.~\cite{Layton2026Lubricants,Layton2026Zenodo} half-journal ($T_{\max}$ peak) & Thm.~\ref{thm:load}: $h_{\min}/h_{\min}^{\max}\le 1$ & \emph{cons.\ est.} & $21$ states ($12$ exact, $9$ same-rpm peak max) & $0.2369$--$0.3460$ ($0.3015$); $W/W_{\max}\le 0.1197$ & $21/21 \le 1$ \\ \addlinespace[2pt]
+Layton et al.~\cite{Layton2026Lubricants,Layton2026Zenodo} half-journal ($T_{\mathrm{mean}}$ / $40^\circ\mathrm{C}$ ref.) & Thm.~\ref{thm:load}: $h_{\min}/h_{\min}^{\max}\le 1$ & \emph{sens.\ est.} & $21$ states ($12$ exact, $9$ same-rpm mean) & $T_{\mathrm{mean}}$: $0.2038$--$0.2781$; $40^\circ\mathrm{C}$: $0.1961$--$0.2905$ & $21/21 \le 1$ \\ \addlinespace[2pt]
+Omasta et al.~\cite{Omasta2026Lubricants,Omasta2025Zenodo} Pin~C film, parallel & Thm.~\ref{thm:load}: $h_{\mathrm{exp}}/h_{\min}^{\max}\le 1$ & \emph{limit (proxy)} & $28$ points & $0.0377$--$0.3111$ ($0.1281$) & $28/28 \le 1$ \\ \addlinespace[2pt]
+Omasta et al.~\cite{Omasta2026Lubricants,Omasta2025Zenodo} Pin~C film, $0.05^\circ$ inclined & Thm.~\ref{thm:load}: $h_{\mathrm{exp}}/h_{\min}^{\max}\le 1$ & \emph{limit (proxy)} & $36$ points & $0.1787$--$0.4822$ ($0.3318$); $r_{\mathrm{geom}}\in[1.12,1.52]$ & $36/36 \le 1$ \\ \addlinespace[2pt]
+Omasta et al.~\cite{Omasta2026Lubricants,Omasta2025Zenodo} Stribeck, parallel & Thm.~\ref{thm:stribeck}: cond.\ $r$ floor & \emph{cond.\ thr.} & $196$ points ($7$ pins) & $31.41$--$647.18$ ($120.73$) & clears $r\ge 1.04$ \\ \addlinespace[2pt]
+Omasta et al.~\cite{Omasta2026Lubricants,Omasta2025Zenodo} Stribeck, $0.05^\circ$ inclined & Thm.~\ref{thm:stribeck}: cond.\ $r$ floor & \emph{cond.\ thr.} & $35$ smooth / $177$ dimpled & Smooth: $19.42$--$108.53$ ($55.47$); dimpled: $8.66$--$157.62$ ($32.79$) & smooth $r\ge 1.07$, dimp.\ $r\ge 1.15$ \\ \addlinespace[2pt]
+Bastidas \& Allmaier~\cite{BastidasAllmaier2024,BastidasAllmaier2025Zenodo} SoliDAIR pure HD & Thm.~\ref{thm:stribeck}: $S_{\mathrm{est}}$ floor & \emph{estimate} & $47$ bins ($95{,}053$ rows) & bin min $\ge 3.58$; med.\ $3.80$--$7.29$ ($5.09$) & clears $r\ge 1.48$ \\ \addlinespace[2pt]
+Fehlberg et al.~\cite{Fehlberg2025TribLett,Fehlberg2025Zenodo} finger-pad HD ($\mathrm{Hr}>0.02$, near-Newt.) & Thm.~\ref{thm:stribeck}: $S_{\mathrm{est}}$ sens. & \emph{sens.\ est.} & $32$ near-Newt.\ pts ($|n{-}1|\le 0.05$) & $R{=}5\text{ mm}$: $14.23$--$72.32$ ($36.71$); phal.: $5.82$--$32.77$ ($15.30$) & $r\ge 1.09$ / $1.24$ \\ \addlinespace[2pt]
+Fehlberg et al.~\cite{Fehlberg2025TribLett,Fehlberg2025Zenodo} finger-pad HD ($\mathrm{Hr}>0.02$, shear-thin.) & Thm.~\ref{thm:stribeck}: $S_{\mathrm{est}}$ ref. & \emph{non-Newt.} & $90$ shear-thin.\ pts ($11$ at $\mathrm{Hr}\ge 1$) & $R{=}5\text{ mm}$: $11.27$--$300.01$ ($91.02$); phal.: $4.66$--$135.91$ ($41.03$) & $r\ge 1.12$ / $1.32$ \\ \addlinespace[2pt]
+G\"artner et al.~\cite{GartnerBrecher2023Zenodo} hybrid spindle bearing & Thm.~\ref{thm:ehl}: EHL regime & \emph{context} & $32$ speed--load cells & $\tau\in[0.0135,0.0777]\,\mathrm{N\,m}$, $p_H\in[520,2555]\,\mathrm{MPa}$ & context only \\ \addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_experimental_benchmarks.pdf}
+\caption{Comparison of selected bounds from Theorems~\ref{thm:sphere}--\ref{thm:stribeck} with four published experimental datasets (three bearing rigs and one human finger-pad study; strictly separated regimes and rheology classes). \textbf{(a)} Algebraic profile evaluation on Layton et al.~\cite{Layton2026Lubricants} ultrasonic half-journal film profiles ($12$ unique speed--load profiles, $2{,}733$ active-arc points): dimensionless harmonic-variance observable $3\mathcal{V}(h)/(A/h_{\min})\le 0.2436 < 1/3$ (Theorem~\ref{thm:sphere}). \textbf{(b)} P\'olya--Rayleigh minimum-film ceiling (Theorem~\ref{thm:load}) on Omasta et al.~\cite{Omasta2026Lubricants} Pin~C ($28$ parallel, $36$ $0.05^\circ$-inclined; zero-parameter \emph{limit}, max $0.4822$) and Layton et al.\ half-journal bearing ($21$ states at peak conservative $T_{\max}$ \emph{est.}, max $0.3460$, and embedded-thermocouple $T_{\mathrm{mean}}$ \emph{est.}, max $0.2781$). \textbf{(c)} Universal Stribeck invariant $S=F^2/(\eta U\sqrt{A}W)$ across Omasta et al.\ ($196$ parallel, $212$ $0.05^\circ$-inclined; conditional clearance-ratio checks), Bastidas \& Allmaier~\cite{BastidasAllmaier2025Zenodo} SoliDAIR pure-hydrodynamic bins ($47$ bins, $95{,}053$ rows; SAE~0W-20 \emph{estimate}), and Fehlberg et al.~\cite{Fehlberg2025TribLett,Fehlberg2025Zenodo} human finger-pad hydrodynamic sensitivity estimates ($\mathrm{Hr}>0.02$, split into $32$ near-Newtonian and $90$ shear-thinning runs; points show conservative phalange area, white diamonds show nominal $R=5\text{ mm}$ medians), all strictly exceeding Theorem~\ref{thm:stribeck}'s $r=2$ full-film floor $16\sqrt{\pi}/[9\sqrt{C(2)}]\approx 2.652$.}
+\label{fig:exp_benchmarks}
+\end{figure}
+
+\subsection{Ultrasonic Film Profiles and Half-Journal Load Ceilings (Layton et al., 2026)}
+Layton et al.~\cite{Layton2026Lubricants,Layton2026Zenodo} instrumented a $180^\circ$ half-journal bearing ($D=100.2\text{ mm}$, axial width $B=75.0\text{ mm}$, active arc area $A_{\mathrm{arc}}=\frac{\pi}{2}DB=0.011805\text{ m}^2$) lubricated with Eastman Turbo Oil~2197 ($\nu_{40}=26.98\text{ mm}^2/\text{s}$, $\nu_{100}=5.28\text{ mm}^2/\text{s}$, $\rho_{15}=996.8\text{ kg/m}^3$, supplied from a $30^\circ\mathrm{C}$ tank with near-inlet temperatures around $34^\circ\mathrm{C}$) using ultrasonic film-thickness probes and thermocouples embedded $1\text{ mm}$ below the bearing centerline surface.
+\begin{enumerate}
+  \item \textbf{Algebraic profile evaluation of Theorem~\ref{thm:sphere} (\emph{alg.\ eval.}):} The published data set~\cite{Layton2026Zenodo} stores the same $12$ operating conditions $(\mathrm{rpm},W)$ twice, once grouped by speed and once grouped by load. We use each of the $12$ speed--load profiles once ($884{,}810$ raw samples $\to 2{,}733$ positive averaged active-arc $[-90^\circ,+90^\circ]$ points; after filtering, the two copies agree exactly). Because Theorem~\ref{thm:sphere}'s harmonic-variance ceiling $3\mathcal{V}(h)/(A/h_{\min})\le\Psi(r)\le 1/3$ is an algebraic inequality valid for every positive profile (and therefore cannot fail), this evaluation quantifies how closely real journal-bearing film geometries approach the universal $1/3$ saturation limit: measured clearance ratios span $r_{\mathrm{profile}}=h_{\max}/h_{\min}\in[3.02,5.77]$ (exact max $5.7645$; noting that $h_{\max}\in[104.51,104.90]\,\mu\mathrm{m}$ in $9/12$ profiles suggests a sensor-channel ceiling, so $r_{\mathrm{profile}}$ may represent a lower estimate of the true clearance ratio), straddling $r=4$, and $3\mathcal{V}(h)/(A_{\mathrm{meas}}/h_{\min})\in[0.1237,0.2436]$ (median $0.1892$, reaching $73.1\%$ of $1/3$).
+  \item \textbf{Modeled viscosity sensitivity test of Theorem~\ref{thm:load} (\emph{cons.\ est.} and \emph{sens.\ est.}):} Across all $21/21$ steady operating points, we evaluate $\eta(T)$ from the Eastman Turbo Oil~2197 ASTM~D341 Walther curve under three modeled temperature assignments: (a) the \emph{conservative} peak embedded-thermocouple temperature $T_{\max}$ ($12/21$ exact $(\mathrm{rpm},W)$ profiles and, for the $9/21$ unmatched load states, the maximum of measured peak temperatures at the same $\mathrm{rpm}$---lowest viscosity, hence tightest ceiling $h_{\min}^{\max}\propto\sqrt{\eta}$, giving $h_{\min}/h_{\min}^{\max}(T_{\max})\in[0.2369,0.3460]$, median $0.3015$, equivalently $W/W_{\max}\le 0.1197$); (b) the mean embedded-thermocouple centerline temperature $T_{\mathrm{mean}}$ ($12/21$ exact $(\mathrm{rpm},W)$ profiles and $9/21$ same-$\mathrm{rpm}$ measured means, giving $h_{\min}/h_{\min}^{\max}(T_{\mathrm{mean}})\in[0.2038,0.2781]$, median $0.2485$, $W/W_{\max}\le 0.0774$); and (c) the $40^\circ\mathrm{C}$ lubricant-property reference temperature (giving $h_{\min}/h_{\min}^{\max}(40^\circ\mathrm{C})\in[0.1961,0.2905]$, median $0.2220$, where $4/21$ low-speed states at $1000\text{ rpm}$ have $T_{\mathrm{mean}}\in[37.79,40.00]^\circ\mathrm{C}$). All $21/21$ states lie strictly below $1$ under all three temperature models, including the strictest $T_{\max}$ bound.
+\end{enumerate}
+
+\subsection{Laser-Textured Pin-on-Disc Tests without Fitted Parameters (Omasta et al., 2026)}
+Omasta et al.~\cite{Omasta2026Lubricants,Omasta2025Zenodo} measured film thickness (via fluorescence microscopy with profile averaging, §§2.4--2.5 of~\cite{Omasta2026Lubricants}) and friction on flat circular AISI~52100 steel pins ($D_{\mathrm{pin}}=5.2\text{ mm}$, $A_{\mathrm{pin}}=2.1237\times 10^{-5}\text{ m}^2$) carrying six micro-dimpled textures (Pin~A: $D_d=100\,\mu\mathrm{m}, \phi=17.3\%, d=10\,\mu\mathrm{m}$; Pin~B: $400\,\mu\mathrm{m}, 14.2\%, d=20\,\mu\mathrm{m}$; Pins~C--D: $800\,\mu\mathrm{m}, 16.6\%, d=5\,\mu\mathrm{m}$; Pins~E--F: $800\,\mu\mathrm{m}, 16.6\%, d=10\,\mu\mathrm{m}$) plus a smooth reference pin in both parallel and $0.05^\circ$-inclined configurations. The published data set reports the infrared-thermography viscosity-corrected modified Hersey parameter $H_{\mathrm{mod}}=U\eta/W$ (in $\mathrm{m}^{-1}$), enabling direct tests without fitted parameters of Theorem~\ref{thm:load} and conditional clearance-ratio threshold evaluations for Theorem~\ref{thm:stribeck} (noting that the primary study also observes cavitation and unsteady behavior, especially in parallel contacts, and that an ideal rigid smooth parallel pin has $r=1$ and zero hydrodynamic load, so real load support in parallel tests arises from misalignment, thermal/elastic distortion, or cavitation):
+\begin{enumerate}
+  \item \textbf{Direct P\'olya--Rayleigh film ceiling (Theorem~\ref{thm:load}, \emph{limit (proxy)}):} In terms of $H_{\mathrm{mod}}$,~\eqref{eq:thm2-hmin} reads $h_{\min}\le (2\pi)^{-1/4}A_{\mathrm{pin}}^{3/4}\sqrt{H_{\mathrm{mod}}}$. Treating the fluorescence-microscopy profile-averaged film measurement $h_{\mathrm{exp}}$ as an optical measurement proxy for $h_{\min}$ (noting that the true local global minimum clearance could be smaller than the profile-averaged proxy), across all $64/64$ Pin~C measurements, $h_{\mathrm{exp}}/h_{\min}^{\max}\in[0.0377,0.3111]$ (median $0.1281$, $n=28$) in parallel contact and $h_{\mathrm{exp}}/h_{\min}^{\max}\in[0.1787,0.4822]$ (median $0.3318$, $n=36$) in $0.05^\circ$-inclined contact. The inclined convergent wedge reaches a $48.2\%$ proxy ratio relative to the universal shape-independent ceiling without violating it.
+  \item \textbf{Conditional Stribeck clearance-ratio thresholds (Theorem~\ref{thm:stribeck}, \emph{cond.\ thr.}):} From $478$ raw Stribeck rows, separating $35$ Raimondi--Boyd numerical reference rows leaves $443$ experimental points, and excluding $35$ panel-`b' Pin~C rows explicitly flagged by the dataset metadata (as pairing Pin~D's $H_{\mathrm{mod}}$ with Pin~C's friction coefficient) leaves $408$ points. Evaluating $S_{\mathrm{exp}}=\mu^2/(\sqrt{A_{\mathrm{pin}}}\,H_{\mathrm{mod}})$ gives $S_{\mathrm{exp}}\in[31.41,647.18]$ (median $120.73$, $n=196$ pooled across all $7$ pins---$1$ smooth and $6$ dimpled---clearing Theorem~\ref{thm:stribeck}'s full-film floor for all $r\ge 1.04$) in parallel contact; in $0.05^\circ$-inclined contact ($n=212$, pooled median $34.64$), separating textures shows $S_{\mathrm{exp}}\in[19.42,108.53]$ (median $55.47$, $n=35$, clearing all $r\ge 1.07$) for the smooth non-textured pin and $S_{\mathrm{exp}}\in[8.66,157.62]$ (median $32.79$, $n=177$, clearing all $r\ge 1.15$, with minimum $8.66$ on $10\,\mu\mathrm{m}$-dimpled Pin~F) across the five retained dimpled pins. Because film thickness is reported only for Pin~C ($8.79$--$35.50\,\mu\mathrm{m}$ inclined, whose $5.2\text{ mm}\times\tan 0.05^\circ = 4.54\,\mu\mathrm{m}$ wedge rise implies $r_{\mathrm{geom}}=1+4.54\,\mu\mathrm{m}/h_{\mathrm{exp}}\in[1.127,1.517]$) while inclined Pin~C friction rows are excluded, individual $r$ values are not co-measured on the retained smooth and dimpled friction pins; these comparisons therefore serve as conditional clearance-ratio consistency thresholds rather than direct co-measured-$r$ theorem tests.
+  \item \textbf{3D Stokes dimple slip caps (Theorem~\ref{thm:stokes3d}, \emph{theoretical geometric prediction}):} Under the periodic shear-only Stokes modeling assumption,~\eqref{eq:thm4-dual} predicts universal upper caps $b_{\mathrm{eff}}\le \phi D_d/8$ on the directional drag-equivalent slip increment of $2.1625\,\mu\mathrm{m}$ (Pin~A), $7.10\,\mu\mathrm{m}$ (Pin~B), and $16.60\,\mu\mathrm{m}$ (Pins~C--F), regardless of dimple depth or bottom profile. (No direct independent measurement of $b_{\mathrm{eff}}$ is reported in the dataset.)
+\end{enumerate}
+
+\subsection{High-Load Journal Bearing, Human Finger-Pad Stribeck, and Hybrid Spindle Context}
+\begin{enumerate}
+  \item \textbf{SoliDAIR journal bearing rig (Bastidas \& Allmaier, 2025~\cite{BastidasAllmaier2024,BastidasAllmaier2025Zenodo}; \emph{estimate}):} From $126{,}640$ raw rig rows ($D=76.00\text{ mm}$, $B=33.44\text{ mm}$, cylindrical area $A_{\mathrm{cyl}}=\pi DB=7984.2\text{ mm}^2$ inferred directly from speed/RPM and load/unit-load columns), strictly excluding $30{,}585$ rows that the contact-voltage label of the data set marks as mixed lubrication and $1{,}002$ stationary, low-load, or non-positive-power rows (retaining $\mathrm{rpm}>100$, $U>0.1\text{ m/s}$, $W>0.1\text{ kN}$, $p_{\mathrm{spec}}>0.05\text{ MPa}$, and $P_{\mathrm{fric}}>0\text{ W}$) yields $95{,}053$ pure-hydrodynamic rows across $47$ $(\mathrm{rpm},W)$ bins. Using a representative SAE~0W-20 Walther curve at measured shell temperature (\emph{estimate}, as the data set does not tabulate batch viscosity) and the full $360^\circ$ cylindrical area $A_{\mathrm{cyl}}$ (strictly more conservative by $\sqrt{2}$ for testing a lower bound on $S$ than the $180^\circ$ loaded arc), and evaluating Theorem~\ref{thm:stribeck}'s full-film ($\theta_{\min}=1$) floor (since the local saturation $\theta$ of the film is not measured on the rig), every bin stays strictly above the $r=2$ floor $2.652$: bin-minimum $S_{\mathrm{est}}\ge 3.58$ across all $95{,}053$ rows and bin medians lie in $[3.80,7.29]$ (exact $[3.8086,7.2811]$, median $5.09$), clearing Theorem~\ref{thm:stribeck}'s full-film floor for every clearance ratio $r\ge 1.48$ even at $W>100\text{ kN}$ and bin-median friction coefficients $\mu\in[3.81,5.43]\times 10^{-4}$ (median $4.41\times 10^{-4}$).
+  \item \textbf{Human finger-pad viscous sliding contacts (Fehlberg et al., 2025~\cite{Fehlberg2025TribLett,Fehlberg2025Zenodo}; \emph{model-dependent sensitivity estimate} \& \emph{non-Newtonian reference}):} To examine Theorem~\ref{thm:stribeck} outside rigid metallic bearings, we evaluate all $165/165$ human finger-pad friction measurements ($11$ participants) classified strictly by the primary study's Veltkamp Hersey regime thresholds~\cite{Fehlberg2025TribLett}---hydrodynamic ($\mathrm{Hr}>0.02$, $n=122$), transition ($0.01\le\mathrm{Hr}\le 0.02$, $n=9$), and mixed/boundary ($\mathrm{Hr}<0.01$, $n=34$)---and separated by fluid rheology via the published power-law exponents. Because the data set tabulates each participant's index-finger phalange area ($2.648$--$6.180\text{ cm}^2$) rather than instantaneous loaded contact footprints, while the primary study adopts an estimated circular contact radius $R=5\text{ mm}$ ($A_{\mathrm{est}}=\pi R^2=0.7854\text{ cm}^2$~\cite{Fehlberg2025TribLett}), and clearance ratios $r$ are unmeasured, we report both area choices explicitly as model-dependent sensitivity estimates ($S\propto A^{-1/2}$). Within the near-Newtonian hydrodynamic subset ($|n-1|\le 0.05$, $n=32$), the nominal $R=5\text{ mm}$ contact area gives $S_{\mathrm{est}}\in[14.23,72.32]$ (median $36.71$, clearing $r\ge 1.09$), while the strictly more conservative full phalange area gives $S_{\mathrm{est}}\in[5.82,32.77]$ (median $15.30$, clearing $r\ge 1.24$). Within the shear-thinning hydrodynamic subset ($n=90$, reported separately because Theorem~\ref{thm:stribeck} assumes Newtonian viscosity), $S_{\mathrm{est}}\in[11.27,300.01]$ (median $91.02$, clearing $r\ge 1.12$) at $R=5\text{ mm}$ and $S_{\mathrm{est}}\in[4.66,135.91]$ (median $41.03$, clearing $r\ge 1.32$) using full phalange area (with the restricted $\mathrm{Hr}\ge 1$ subset, $n=11$, giving $[16.44,175.89]$ at $R=5\text{ mm}$ and $[6.75,79.82]$ using phalange area).
+  \item \textbf{High-speed hybrid spindle bearing (G\"artner et al., 2023~\cite{GartnerBrecher2023Zenodo}; \emph{operating context}, no bound tested):} Across $32/32$ speed--load cells ($3$--$24\text{ krpm}$, $0$--$3\text{ kN}$ radial load), measured friction torque spans $0.0135$--$0.0777\text{ N\,m}$ (exact $[0.01359,0.07770]\text{ N\,m}$; power loss $6.42$--$93.00\text{ W}$) alongside companion positive Hertzian contact stresses $520$--$2555\text{ MPa}$ (from the companion ball-stress table, $64$ positive loaded-ball cells out of $76$ ball--load entries), illustrating the industrial elastohydrodynamic operating envelope relevant to Theorem~\ref{thm:ehl}.
+\end{enumerate}
+
+
+\FloatBarrier
+\section{Discussion, Design Implications, and Open Questions}\label{sec:discussion}
+
+Our five variational laws clarify both the ultimate physical ceilings of fluid-film lubrication and the exact mechanisms by which thin-film approximations succeed or break down:
+
+\begin{itemize}
+  \item \textbf{Dissipation ceiling saturation at $r=4$:} Theorem~\ref{thm:sphere} reveals that deepening surface pockets beyond four times the minimum film clearance ($h_{\max}>4h_{\min}$) can never increase the upper ceiling on reduced Poiseuille energy ($D_P(q)\le \frac{1}{3}\eta_0 U^2 A / h_{\min}$, coinciding with physical Poiseuille dissipation in isoviscous flow), regardless of two-dimensional pad shape, cavitation, piezoviscosity, or gas compressibility.
+  \item \textbf{Unified geometric design metric for load capacity:} Theorem~\ref{thm:load} shows that the classical Saint-Venant torsional rigidity $T(\Omega)$ governs finite-width side leakage across arbitrary pad shapes (recovering Rayleigh wide-bearing scaling as $B/L\to\infty$ and providing a valid $LB^2$ finite-width upper ceiling as $B/L\to 0$), while exact slide--squeeze reciprocity links dynamic impact damping directly to steady load generation.
+  \item \textbf{Aperture-limited 3D Stokes slip caps vs.\ thin-film Reynolds predictions:} Theorems~\ref{thm:stribeck} and~\ref{thm:stokes3d} govern distinct geometric limits that should be carefully separated. Consider the incompressible, uncavitated, no-slip periodic Reynolds comparator ($\nabla\cdot(h^3\nabla p)=6\eta U\partial_x h$ with $U>0$ and zero mean pressure gradient, $p\in H^1_{\mathrm{per}}(\Omega)$) on a \emph{fixed-aperture} texture having constant land clearance $h=h_0>0$ on $\Omega\setminus\Omega_{\mathrm{ap}}$ and pocket clearance $h\in L^\infty(\Omega)$ with $h\ge h_0$ on $\Omega_{\mathrm{ap}}$ ($|\Omega_{\mathrm{ap}}|=\phi A$, $\phi\in(0,1)$). Testing the weak equation with $p$ and subtracting $\int_\Omega h_0\partial_x p\dA=0$ (by periodicity) gives $\int_\Omega h^3|\nabla p|^2\dA = 6\eta U\int_{\Omega_{\mathrm{ap}}}(h-h_0)\partial_x p\dA$, whence Cauchy--Schwarz yields $\frac{1}{12\eta^2 U^2 A}\int_\Omega h^3|\nabla p|^2\dA \le \frac{3}{A}\int_{\Omega_{\mathrm{ap}}}\frac{(h-h_0)^2}{h^3}\dA \le \frac{3}{A}\int_{\Omega_{\mathrm{ap}}} h^{-1}\dA$. Combining this with $\frac{F_{\mathrm{Rey}}}{\eta U A}=\frac{1}{A}\int_\Omega h^{-1}\dA+\frac{1}{12\eta^2 U^2 A}\int_\Omega h^3|\nabla p|^2\dA$ gives the two-sided enclosure
+  \[
+    \frac{1-\phi}{h_0} + \frac{1}{A}\int_{\Omega_{\mathrm{ap}}} h^{-1}\dA \;\le\; \frac{F_{\mathrm{Rey}}}{\eta U A} \;\le\; \frac{1-\phi}{h_0} + \frac{4}{A}\int_{\Omega_{\mathrm{ap}}} h^{-1}\dA.
+  \]
+  Consequently, whenever pocket clearance tends to infinity \emph{almost everywhere throughout the aperture} ($h\to\infty$ a.e.\ on $\Omega_{\mathrm{ap}}$, e.g., uniform-depth two-height pockets $h=h_0+d$ with $d\to\infty$), dominated convergence gives $\int_{\Omega_{\mathrm{ap}}} h^{-1}\dA\to 0$, so $F_{\mathrm{Rey}}/(\eta U A)\to (1-\phi)/h_0>0$ and $b_{\mathrm{Rey}}=\eta U A/F_{\mathrm{Rey}}-h_0\to \phi h_0/(1-\phi)$ (whereas if a positive-measure shelf inside $\Omega_{\mathrm{ap}}$ remains at finite clearance while only maximum depth diverges, $\int_{\Omega_{\mathrm{ap}}} h^{-1}\dA$ remains strictly positive and $b_{\mathrm{Rey}}$ stays strictly below $\phi h_0/(1-\phi)$). By contrast, Theorem~\ref{thm:stribeck}'s Stribeck collapse constructions shrink the land fraction as $O(1/r)$ ($5/r$ in 1D, $1-(1-1/r)^2$ on the disk) at decreasing load. Within the fixed-aperture periodic shear-driven regime, Theorem~\ref{thm:stokes3d} establishes an aperture-width-limited 3D Stokes cap on the cell-averaged directional drag-equivalent slip increment---$\phi w/(4\sqrt{3})\approx 0.1443\,\phi w$ for transverse grooves and $\phi D/8=0.125\,\phi D$ for circular dimples (decay depth $\ell=w/(4\sqrt{3})$ or $D/8$)---which is strictly tighter than the periodic Reynolds deep-pocket limit $\phi h_0/(1-\phi)$ whenever $h_0/(1-\phi)$ exceeds the area-weighted aperture decay scale $\phi^{-1}\sum_k \phi_k\ell_k$, explaining the multi-fold quantitative slip overprediction of periodic Reynolds solutions for sufficiently deep uniform-depth cavities in that regime (such as the $d/w=4.0$ groove and $d/D_{\mathrm{eff}}\approx 4.0$ dimple cases in Section~\ref{sec:numerics}). The depth dependence in Theorem~\ref{thm:stokes3d}'s drag floor saturates exponentially on the scale $d\sim\ell_k$; establishing corresponding saturation of actual drag or a full-3D Stribeck bound requires additional analysis or measurements.
+  \item \textbf{Limits of the theorems:} As noted in Remark~\ref{rem:cav-starved}, the Stribeck lower bound~\eqref{eq:thm3-ratio} requires a positive saturation floor $\theta_{\min}>0$ and does not prevent drag drop in starved dead pockets where $\theta\to 0$; Theorem~\ref{thm:stokes3d}(2) requires finite-energy flow bounded above by a stationary no-slip stator with fluid domain enclosed in a clearance layer plus finitely many disjoint vertical prisms over connected Lipschitz apertures admitting bounded bijective streamwise lifts (excluding streamwise-winding longitudinal grooves and overhanging cavities outside the prisms) and restricts Navier slip to the flat runner to avoid curved-wall second-fundamental-form corrections; and Theorem~\ref{thm:ehl} bounds the minimum film thickness of existing Reynolds--Boussinesq Barus EHL weak solutions (a Reynolds-level footprint ceiling that does not exploit the Boussinesq feedback equation beyond positivity of $h$) and separately bounds the elastic deflection of nonnegative excess pressures, without establishing weak-solution existence, a uniform quantitative engineering ceiling on peak pressure, or physical resolution of the Petrusevich outlet pressure spike. (For any individual existing $H_0^1(\Omega)$ Barus weak solution, combining Step~1.5's truncated enthalpy test above pressure level $p_a+t$ with Step~3.6's dyadic Stampacchia iteration bounds $\|(q(p)-q(p_a+t))_+\|_\infty\le \frac{24\eta_0 U}{\sqrt{\pi}h_{\min}^2}|\{p-p_a>t\}|^{1/2}$, whereas Step~3.1's Sobolev inequality and $\|\nabla p\|_{L^2(\{p-p_a>t\})}\to 0$ force $|\{p-p_a>t\}|^{1/2}$ to decay super-exponentially, establishing individual essential boundedness $p\in L^\infty(\Omega)$ without yielding a uniform parameter-explicit peak bound.)
+\end{itemize}
+
+We close with four concrete open mathematical problems directly motivated by our results:
+
+\begin{itemize}
+  \item \textbf{Open Question 10.1 (Sharp 2D Finite-Width Rayleigh Constant).} Theorem~\ref{thm:load} proves $|W_q| \le 2\eta_0 U\sqrt{A\,T(\Omega)}/h_{\min}^2 \le (2\pi)^{-1/2}\eta_0 U A^{3/2}/h_{\min}^2$ across all two-dimensional pads and textures, whereas in one dimension ($T=L^3/12$) Lord Rayleigh's exact step optimum is $0.2063\,\eta_0 U L^2/h_{\min}^2$ compared with $1/\sqrt{3}\approx 0.5774$. What is the exact supremum constant $C_*(B/L)$ for finite-aspect-ratio two-dimensional rectangular or circular pads under mass-conserving Elrod--Adams cavitation?
+  \item \textbf{Open Question 10.2 (Universal 3D Stokes Stribeck Floor Under Shrinking-Land Texturing).} Theorem~\ref{thm:stokes3d} establishes an aperture-width-limited 3D Stokes drag floor for fixed-aperture periodic shear-driven textures at zero imposed pressure gradient, while Theorem~\ref{thm:stribeck} demonstrates $O(1/r)$ Stribeck collapse in thin-film Reynolds theory via shrinking-land three-level pockets (land fraction $O(1/r)$). Can a non-perturbative complementary stress--velocity principle directly couple three-dimensional load generation and viscous dissipation to determine whether full 3D incompressible Stokes flow obeys a strictly positive universal Stribeck floor $\mu\ge C_{\mathrm{Stokes}}\sqrt{\eta U\sqrt{A}/W}$, or whether shrinking-land deep cavities still permit collapse in 3D Stokes?
+  \item \textbf{Open Question 10.3 (Non-Asymptotic Two-Sided EHL Film Enclosure).} Theorem~\ref{thm:ehl} proves an explicit non-asymptotic \emph{upper} bound on $h_{\min,+}$ scaling as $(\eta_0\alpha U)^{1/2}\allowbreak A_+^{3/4} A_H^{-1/2}$ in the high-pressure Barus regime $\alpha(p_0-p_a)\gtrsim 1$ (smoothly recovering the isoviscous ceiling as $\alpha\downarrow 0$) alongside a Boussinesq elastic deflection floor, whereas Grubin's~\cite{Grubin1949} line-contact asymptotics give
+  \[
+    \frac{h_c}{R} \propto \left(\frac{\eta_0\alpha U}{R}\right)^{8/11}\left(\frac{W}{L E^* R}\right)^{-1/11}
+  \]
+  for equivalent cylinder radius $R$ and contact length $L$. Can a coupled variational inequality establish a rigorous non-asymptotic \emph{lower} bound on $h_{\min}$ for Reynolds--Boussinesq compressible or shear-thinning EHL?
+  \item \textbf{Open Question 10.4 (Inertial Finite-Reynolds-Number Lubrication Bounds).} Theorems~\ref{thm:sphere}--\ref{thm:ehl} neglect convective fluid inertia ($\mathrm{Re}_h = \rho U h^2/(\eta L)\ll 1$). What explicit variational ceilings govern hydrodynamic load support and squeeze-film dissipation when convective Navier--Stokes inertia couples to rough-wall boundary layers?
+\end{itemize}
+
+\section*{Data availability}
+The experimental data analyzed in Section~\ref{sec:experiments} are publicly available on Zenodo~\cite{Layton2026Zenodo,Omasta2025Zenodo,BastidasAllmaier2025Zenodo,Fehlberg2025Zenodo,GartnerBrecher2023Zenodo}. Section~\ref{sec:numerics} describes the numerical methods and their parameters.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:sphere}}{1}}
+\label{app:law1}
+
+\begin{proof}
+We establish Theorem~\ref{thm:sphere} in eight numbered steps.
+
+\textbf{Step 1.1 (Sobolev admissibility of $q(p),\Phi(p),\Phi_+(p)$ without $L^\infty$ bounds).}
+By~\eqref{eq:constit-bounds}--\eqref{eq:q-Phi}, extending $q$ and $\Phi$ linearly below $p_c$ yields globally Lipschitz $C^1(\R)$ functions vanishing at $p_a$ with $0<q'\le\eta_0/m_\eta$ and $0<\Phi'\le\eta_0/m_{\eta\rho}$. Since $p-p_a\in H_0^1(\Omega)$ and $p\ge p_c$ a.e., the Marcus--Mizel/Stampacchia Sobolev chain rule~\cite{MarcusMizel1972,KinderlehrerStampacchia1980,GilbargTrudinger2001} gives $q(p),\Phi(p)\in H_0^1(\Omega)$ with
+\[
+  \nabla q(p) = \frac{\eta_0}{\eta(p)}\nabla p, \qquad
+  \nabla\Phi(p) = \frac{\eta_0}{\eta(p)\rho(p)}\nabla p = \frac{1}{\rho(p)}\nabla q(p) \qquad \text{a.e.\ in }\Omega.
+\]
+Likewise, $q_+:=\max(q,0)$ and $\Phi_+:=\max(\Phi,0)$ belong to $H_0^1(\Omega)$ with $\nabla q_+=\mathbf{1}_{\{p>p_a\}}\nabla q$ and $\nabla\Phi_+=\mathbf{1}_{\{p>p_a\}}\nabla\Phi$ a.e.
+
+\textbf{Step 1.2 (Derivation of~\eqref{eq:thm1-id} for Elrod--Adams~\eqref{eq:EA}).}
+Test~\eqref{eq:EA} with $\varphi=\Phi(p)\in H_0^1(\Omega)$. Because $\frac{\rho(p)}{\eta(p)}\nabla p\in L^2(\Omega)$ and $\nabla\Phi\in L^2(\Omega)$, every integrand is in $L^1(\Omega)$ and the left-hand side simplifies identically to
+\[
+  \int_\Omega \frac{h^3\rho(p)}{\eta(p)}\nabla p\cdot\frac{\eta_0}{\eta(p)\rho(p)}\nabla p\dA = \frac{1}{\eta_0}\int_\Omega h^3|\nabla q|^2\dA.
+\]
+On the right-hand side, $\rho(p)$ cancels pointwise, leaving $6U\int_\Omega \theta h\,\partial_x q\dA$. By Stampacchia's lemma~\cite{KinderlehrerStampacchia1980}, $\nabla p=\mathbf{0}$ (hence $\partial_x q=0$) a.e.\ on $\{p=p_c\}$, while complementarity $(1-\theta)(p-p_c)=0$ gives $\theta=1$ a.e.\ on $\{p>p_c\}$. Therefore $\theta\,\partial_x q = \partial_x q$ a.e.\ in $\Omega$ even for sub-ambient cavitation $p_a>p_c$ with discontinuous $\theta$ across reformation fronts. Multiplying by $\eta_0$ yields $\int_\Omega h^3|\nabla q|^2\dA = 6\eta_0 U\int_\Omega h\,\partial_x q\dA$.
+
+\textbf{Step 1.3 (Slice-wise invariance $\int_\Omega h_*(y)\partial_x q\dA=0$).}
+For any $h_*\in L^\infty(\R)$ and any sequence $\psi_n\in C_c^\infty(\Omega)$ converging to $q$ in $H_0^1(\Omega)$, extending $\psi_n$ by zero to $\R^2$ and applying Fubini's theorem gives $\int_\Omega h_*(y)\partial_x\psi_n\dA = \int_\R h_*(y)\big(\int_\R\partial_x\psi_n(x,y)\dd x\big)\dd y = 0$. Passing to the $H_0^1$ limit yields $\int_\Omega h_*(y)\partial_x q\dA=0$, establishing the first equality in~\eqref{eq:thm1-id}.
+
+\textbf{Step 1.4 (Projection onto linear incompressible $p_{\mathrm{inc}}$).}
+Testing~\eqref{eq:LIN} with $\varphi=q\in H_0^1(\Omega)$ gives $\int_\Omega h^3\nabla p_{\mathrm{inc}}\cdot\nabla q\dA = 6\eta_0 U\int_\Omega h\,\partial_x q\dA$, establishing the second equality in~\eqref{eq:thm1-id}. Completing the square immediately yields~\eqref{eq:thm1-sphere}.
+
+\textbf{Step 1.5 (Derivation for~\eqref{eq:VI} and positive-pressure truncation~\eqref{eq:thm1-qplus}).}
+Set $L:=\eta_0/m_{\eta\rho}\ge\sup_{s\ge p_c}\Phi'(s)$ and fix $\epsilon\in(0,1/L)$. For $v_-:=p-\epsilon\Phi(p)\in p_a+H_0^1(\Omega)$, we have $\Phi(p)\le 0\implies v_-\ge p\ge p_c$ on $\{p_c\le p\le p_a\}$, while $0<\Phi(p)\le L(p-p_a)\implies v_-\ge (1-\epsilon L)p+\epsilon L p_a > p_a\ge p_c$ on $\{p>p_a\}$. Thus $v_-\in\mathcal{K}_{\mathrm{obs}}$ for every $p_a\ge p_c$. Substituting $v=v_-$ into~\eqref{eq:VI} and dividing by $-\epsilon<0$ gives $\int_\Omega h^3|\nabla q|^2\dA \le 6\eta_0 U\int_\Omega h\,\partial_x q\dA = \int_\Omega h^3\nabla p_{\mathrm{inc}}\cdot\nabla q\dA$, yielding~\eqref{eq:thm1-sphere} with $\le$. When $p_a=p_c$, $\Phi(p)\ge 0$ everywhere on $\{p\ge p_c\}$, so $v_+:=p+\epsilon\Phi(p)\in\mathcal{K}_{\mathrm{obs}}$ as well, restoring exact equality. Finally, for every $p_a\ge p_c$, both $p\pm\epsilon\Phi_+(p)\in\mathcal{K}_{\mathrm{obs}}$ (since $\Phi_+=0$ on $\{p\le p_a\}$ and $0<\Phi_+\le L(p-p_a)$ on $\{p>p_a\}$); testing~\eqref{eq:EA} with $\Phi_+$ (where $\theta=1$ on $\{p>p_a\}$) or~\eqref{eq:VI} with $p\pm\epsilon\Phi_+$ yields exact equality~\eqref{eq:thm1-qplus}.
+
+\textbf{Step 1.6 (Universal reduced Poiseuille dominance $D_P(q)\le D_P^{\mathrm{inc}}\le 3\eta_0 U^2\mathcal{V}(h)$).}
+If $D_P^{\mathrm{inc}}=0$, then $\nabla p_{\mathrm{inc}}=\mathbf{0}$ a.e.\ and~\eqref{eq:thm1-id} (or its $\le$ counterpart for~\eqref{eq:VI}) immediately gives $D_P(q)=0\le D_P^{\mathrm{inc}}$. Otherwise, Cauchy--Schwarz on~\eqref{eq:thm1-id} yields
+\[
+  \int_\Omega h^3|\nabla q|^2\dA \le \int_\Omega h^3\nabla p_{\mathrm{inc}}\cdot\nabla q\dA \le \left(\int_\Omega h^3|\nabla p_{\mathrm{inc}}|^2\dA\right)^{1/2}\left(\int_\Omega h^3|\nabla q|^2\dA\right)^{1/2},
+\]
+so $D_P(q)\le D_P^{\mathrm{inc}}$ universally. Next, test~\eqref{eq:LIN} with $\varphi=p_{\mathrm{inc}}$, subtract $\int_\Omega h_*^{\mathrm{opt}}(y)\partial_x p_{\mathrm{inc}}\dA=0$ by Step 1.3, and apply Cauchy--Schwarz:
+\[
+  \int_\Omega h^3|\nabla p_{\mathrm{inc}}|^2\dA
+  = 6\eta_0 U\int_\Omega \big(h-h_*^{\mathrm{opt}}(y)\big)\partial_x p_{\mathrm{inc}}\dA
+  \le 6\eta_0 U\,\mathcal{V}(h)^{1/2}\left(\int_\Omega h^3(\partial_x p_{\mathrm{inc}})^2\dA\right)^{1/2}.
+\]
+Using $(\partial_x p_{\mathrm{inc}})^2\le |\nabla p_{\mathrm{inc}}|^2$, squaring, and dividing by $12\eta_0$ yields $D_P^{\mathrm{inc}}\le 3\eta_0 U^2\mathcal{V}(h)$.
+
+\textbf{Step 1.7 (Sharp cubic-moment ceiling $\mathcal{V}(h)\le \frac{A}{3h_{\min}}\Psi(r)$ and supremum approximation).}
+For a.e.\ $y$ with $|\Omega_y|>0$, $h_*^{\mathrm{opt}}(y)$ minimizes $c\mapsto\int_{\Omega_y}(h-c)^2 h^{-3}\dd x$ over $c\in\R$. Setting $u(x,y):=h_{\min}/h(x,y)\in[1/r,1]$ and $c=\gamma h_{\min}$ ($\gamma\in\R$), we have $(h-\gamma h_{\min})^2 h^{-3} = h_{\min}^{-1} f_\gamma(u)$ with $f_\gamma(u):=u(1-\gamma u)^2$, hence $\mathcal{V}(h)\le \frac{A}{h_{\min}}\max_{u\in[1/r,1]} f_\gamma(u)$.
+\begin{itemize}
+  \item For $r\ge 4$, set $\gamma_r:=4/3$. Exact factorization yields
+  \[
+    f_{4/3}(u) = u\left(1-\frac{4}{3}u\right)^2 = \frac{1}{9} - \frac{1}{9}(1-u)(4u-1)^2 \le \frac{1}{9} \qquad \forall\,u\in[0,1],
+  \]
+  with equality if and only if $u\in\{1/4,1\}$, giving $3\mathcal{V}(h)\le \frac{A}{3h_{\min}}$.
+  \item For $1\le r\le 4$, pick $\gamma_r := (r^{3/2}+r)/(r^{3/2}+1)\in[1,4/3]$. The critical points of $f_{\gamma_r}$ are $u_{\max}=1/(3\gamma_r)$ (local maximum) and $u_{\min}=1/\gamma_r\in[3/4,1]$ (local minimum, $f_{\gamma_r}=0$). Writing $s:=\sqrt{r}\in[1,2]$,
+  \[
+    \frac{r-3\gamma_r}{r} = \frac{s^3-3s-2}{s^3+1} = \frac{(s-2)(s+1)^2}{s^3+1} \le 0,
+  \]
+  so $u_{\max}\le 1/r$. Hence $f_{\gamma_r}$ attains its maximum on $[1/r,1]$ at both endpoints equally: $f_{\gamma_r}(1)=f_{\gamma_r}(1/r)=\big((r-1)/(r^{3/2}+1)\big)^2$. Multiplying by $3\eta_0 U^2$ proves~\eqref{eq:thm1-poiseuille}.
+\end{itemize}
+To show that $\Psi(r)$ is sharp as a supremum over bounded pads of exact ratio $r$: on a rectangle $\Omega_{L,B}=(0,L)\times(0,B)$ ($B>2L$) with $1<r_{\mathrm{eff}}:=\min(r,4)\le 4$ and two-level step $h_0(x,y)=r_{\mathrm{eff}}h_{\min}$ on $(0,\alpha_* L)$ and $h_{\min}$ on $(\alpha_* L,L)$ ($\alpha_*=r_{\mathrm{eff}}^{3/2}/(r_{\mathrm{eff}}^{3/2}+1)$), the one-dimensional step solution $p_{1D}(x)$ satisfies $D_P^{1D}=\frac{\eta_0 U^2 L}{h_{\min}}\Psi(r)$. Testing Dirichlet's energy-maximization principle for~\eqref{eq:LIN} on $\Omega_{L,B}$ with $\varphi_B(x,y):=p_{1D}(x)\chi_B(y)\in H_0^1(\Omega_{L,B})$, where the piecewise-linear transverse cutoff $\chi_B(y)$ has fixed transition width $\delta_B=L$ ($\chi_B=1$ on $[L,B-L]$ and linear on $[0,L]$ and $[B-L,B]$, so $\int_0^B\chi_B=B-L$, $\int_0^B\chi_B^2=B-\frac{4}{3}L$, $\int_0^B(\chi_B')^2=2/L$), yields a normalized transverse gradient penalty $O(L^2/(B\delta_B))=O(L/B)\to 0$ and hence $D_P^{\mathrm{inc}}(\Omega_{L,B},h_0)/(\eta_0 U^2 BL/h_{\min})\to\Psi(r)$ as $B/L\to\infty$. For $r>4$, define $h_\delta$ on $\Omega_{L,B}$ by setting $h_\delta = r h_{\min}$ on a measurable patch $E_\delta\subset(0,\alpha_* L)\times(0,B)$ of positive measure $|E_\delta|=\delta\to 0^+$ located at the inlet (preserving step monotonicity and positive-pressure admissibility) and $h_\delta=h_0$ elsewhere (so $\esssup h_\delta/\essinf h_\delta=r$ exactly). Subtracting the weak forms~\eqref{eq:LIN} for $p_\delta$ and $p_0$ and testing with $\varphi=p_\delta-p_0$ yields
+\[
+  h_{\min}^{3/2}\|\nabla(p_\delta-p_0)\|_{L^2(\Omega_{L,B})}
+  \le \frac{h_{\max}^3}{h_{\min}^{3/2}}\|\nabla p_0\|_{L^2(E_\delta)} + \frac{6\eta_0 U h_{\max}}{h_{\min}^{3/2}}\delta^{1/2} \longrightarrow 0 \qquad (\delta\to 0^+)
+\]
+by absolute continuity of the Lebesgue integral for the fixed function $|\nabla p_0|^2\in L^1(\Omega_{L,B})$, whence $D_P^{\mathrm{inc}}(\Omega_{L,B},h_\delta)\to D_P^{\mathrm{inc}}(\Omega_{L,B},h_0)$. Thus $\Psi(r)=1/3$ is approached arbitrarily closely within the exact ratio-$r$ bounded-pad class.
+
+\textbf{Step 1.8 (Sharp Cassels dissipation ratio~\eqref{eq:thm1-cassels}).}
+If $U=0$ or $r=1$, then $D_P(q)=D_P^{\mathrm{inc}}=0$ and~\eqref{eq:thm1-cassels} holds trivially. For $U>0$ and $r>1$, define the probability measure $\mathrm{d}\nu := (\int_\Omega h^{-1}\dA)^{-1} h^{-1}\dA$ on $\Omega$ and random variable $Y:=h_{\min}/h\in[1/r,1]$. By Cauchy--Schwarz across horizontal slices $y$,
+\[
+  \left(\int_\Omega h^{-2}\dA\right)^2
+  = \left(\int \frac{\int_{\Omega_y} h^{-2}\dd x}{\sqrt{\int_{\Omega_y} h^{-3}\dd x}}\sqrt{\int_{\Omega_y} h^{-3}\dd x}\dd y\right)^2
+  \le \left(\int \frac{\big(\int_{\Omega_y} h^{-2}\dd x\big)^2}{\int_{\Omega_y} h^{-3}\dd x}\dd y\right)\left(\int_\Omega h^{-3}\dA\right),
+\]
+so $\mathcal{V}(h)/\int_\Omega h^{-1}\dA \le 1 - (\mathbb{E}_\nu[Y])^2/\mathbb{E}_\nu[Y^2]$. Because $Y\in[m,M]$ with $m=1/r, M=1$, $(Y-m)(M-Y)\ge 0$ implies $\mathbb{E}_\nu[Y^2]\le (m+M)\mathbb{E}_\nu[Y]-mM$. By the algebraic identity (Cassels/Bhatia--Davis inequality~\cite{BhatiaDavis2000})
+\[
+  \frac{(m+M)^2}{4mM}(\mathbb{E}_\nu[Y])^2 - \big((m+M)\mathbb{E}_\nu[Y]-mM\big) = \frac{\big((m+M)\mathbb{E}_\nu[Y]-2mM\big)^2}{4mM} \ge 0,
+\]
+we obtain $(\mathbb{E}_\nu[Y])^2/\mathbb{E}_\nu[Y^2]\ge 4mM/(m+M)^2 = 4r/(r+1)^2$, and hence
+\[
+  D_P(q)\le D_P^{\mathrm{inc}} \le 3\eta_0 U^2\mathcal{V}(h) \le 3\left(1-\frac{4r}{(r+1)^2}\right)D_C^{\mathrm{full}} = 3\left(\frac{r-1}{r+1}\right)^2 D_C^{\mathrm{full}}.
+\]
+For $U>0$ and $r>1$, equality in $3\eta_0 U^2\mathcal{V}(h) = 3((r-1)/(r+1))^2 D_C^{\mathrm{full}}$ holds if and only if both the slice-wise Cauchy--Schwarz step and the Cassels bound saturate: equivalently, (i) $h\in\{h_{\min},r h_{\min}\}$ a.e.\ in $\Omega$, and (ii) on a.e.\ nonempty horizontal slice $\Omega_y$, the slice harmonic-cubic ratio $\int_{\Omega_y} h^{-2}\dd x / \int_{\Omega_y} h^{-3}\dd x$ is constant and equals $\frac{2r}{r+1}h_{\min}$---equivalently (since $h_*^{\mathrm{opt}}(y)=h_{\min}\frac{1-\alpha(y)+\alpha(y)r^{-2}}{1-\alpha(y)+\alpha(y)r^{-3}}$ is strictly increasing in the slice pocket fraction $\alpha(y)$ for $r>1$), the slice fraction of $\{h=r h_{\min}\}$ equals $\alpha_C=r^2/(r^2+1)$ on a.e.\ nonempty slice $\Omega_y$. (Without the slice condition, the $y$-only binary texture $h(x,y)=r h_{\min}$ on $0<y<\alpha_C$ and $h_{\min}$ elsewhere on $(0,1)^2$ satisfies $Y\in\{1/r,1\}$ and $\mathbb{E}_\nu[Y]=2/(r+1)$ globally yet has $\mathcal{V}(h)=0$.) Exact equality in $D_P(q)=3((r-1)/(r+1))^2 D_C^{\mathrm{full}}$ further requires $D_P(q)=D_P^{\mathrm{inc}}=3\eta_0 U^2\mathcal{V}(h)$, which is attained in the one-dimensional incompressible uncavitated step bearing with pocket fraction $\alpha_C$ and approached in the bounded two-dimensional class as $B/L\to\infty$ as in Step~1.7.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:load}}{2}}
+\label{app:law2}
+
+\begin{proof}
+\textbf{Step 2.1 (Reciprocity representations).}
+Testing~\eqref{eq:SQ} with $\varphi=q$ and $\varphi=p_{\mathrm{inc}}$ yields
+\[
+  W_q = \int_\Omega h^3\nabla\psi_h\cdot\nabla q\dA, \qquad W_{\mathrm{inc}} = \int_\Omega h^3\nabla\psi_h\cdot\nabla p_{\mathrm{inc}}\dA.
+\]
+
+\textbf{Step 2.2 (Proof of~\eqref{eq:thm2-enclosure}).}
+Applying Cauchy--Schwarz in the $h^3$-weighted inner product together with~\eqref{eq:thm1-sphere} (with $\le$ for~\eqref{eq:VI} at $p_a>p_c$) gives
+\[
+  \left|W_q - \frac{1}{2}W_{\mathrm{inc}}\right|
+  = \left|\int_\Omega h^3\nabla\psi_h\cdot\left(\nabla q-\frac{1}{2}\nabla p_{\mathrm{inc}}\right)\dA\right|
+  \le \sqrt{\mathcal{T}_h(\Omega)}\cdot\frac{1}{2}\sqrt{12\eta_0 D_P^{\mathrm{inc}}}
+  = \sqrt{3\eta_0\,\mathcal{T}_h(\Omega)\,D_P^{\mathrm{inc}}}.
+\]
+Inserting $D_P^{\mathrm{inc}}\le 3\eta_0 U^2\mathcal{V}(h)$ from~\eqref{eq:thm1-poiseuille} yields the second bound. If $\Omega$ and $h$ are symmetric under $x\mapsto x_0-x$, then $\tilde{p}(x,y):=-p_{\mathrm{inc}}(x_0-x,y)\in H_0^1(\Omega)$ solves~\eqref{eq:LIN}; by Lax--Milgram uniqueness $\tilde{p}=p_{\mathrm{inc}}$, hence $W_{\mathrm{inc}}=0$.
+
+\textbf{Step 2.3 (Proof of~\eqref{eq:thm2-recip} and linear-pad equality).}
+Applying Cauchy--Schwarz directly to $W_q=\int_\Omega h^3\nabla\psi_h\cdot\nabla q\dA$ gives $|W_q|\le\sqrt{\mathcal{T}_h(\Omega)\cdot 12\eta_0 D_P(q)} = \sqrt{(W_{\mathrm{sq}}/V)D_P(q)}$, and Theorem~\ref{thm:sphere} gives~\eqref{eq:thm2-recip}. For a linearly inclined pad $h(x,y)=h_0-sx$, integration by parts in~\eqref{eq:LIN} gives $\int_\Omega h^3\nabla p_{\mathrm{inc}}\cdot\nabla\varphi\dA = 6\eta_0 U s\int_\Omega\varphi\dA$ for all $\varphi\in H_0^1(\Omega)$; comparing with~\eqref{eq:SQ} yields $p_{\mathrm{inc}}=6\eta_0 U s\,\psi_h$ identically, saturating Cauchy--Schwarz at $100\%$.
+
+\textbf{Step 2.4 (Proof of~\eqref{eq:thm2-load}--\eqref{eq:thm2-hmin} and positive-pressure version).}
+By Dirichlet's principle for~\eqref{eq:SQ} and the P\'olya--Saint-Venant isoperimetric inequality $T(\Omega)\le A^2/(8\pi)$~\cite{Polya1948,PolyaWeinstein1950,PolyaSzego1951},
+\[
+  \mathcal{T}_h(\Omega)
+  = \sup_{\varphi\in H_0^1(\Omega)\setminus\{0\}} \frac{\big(\int_\Omega\varphi\dA\big)^2}{\int_\Omega h^3|\nabla\varphi|^2\dA}
+  \le \frac{T(\Omega)}{h_{\min}^3} \le \frac{A^2}{8\pi h_{\min}^3}.
+\]
+Substituting $W_{\mathrm{sq}}/V = 12\eta_0\mathcal{T}_h(\Omega)\le 12\eta_0 T(\Omega)/h_{\min}^3$ into~\eqref{eq:thm2-recip} yields~\eqref{eq:thm2-load}--\eqref{eq:thm2-hmin} because $3\Psi(r)\le 1$ and $2/\sqrt{8\pi}=1/\sqrt{2\pi}$. Note that on a rectangle $[0,L]\times[0,B]$ ($A=BL$), $T(\Omega)\sim BL^3/12$ as $B/L\to\infty$ gives $2\sqrt{AT(\Omega)}\sim BL^2/\sqrt{3}$ (Rayleigh wide-bearing scaling), whereas in the narrow-pad limit $B/L\to 0$, $T(\Omega)\sim LB^3/12$ gives the valid finite-width upper bound $2\sqrt{AT(\Omega)}\sim LB^2/\sqrt{3}$ (which captures lateral side-leakage decay with $B$, while remaining looser by $O(L/B)$ than the $O(B^3)$ load scaling of classical smooth-wedge short-bearing theory).
+
+Finally, if $A_+=0$, then $W_{q,+}=0$ immediately. Whenever $A_+>0$, for $q_+=\max(q,0)\in H_0^1(\Omega)$ extended by zero to $\R^2$, let $q_+^*$ denote its symmetric decreasing rearrangement on the disk $B_{R_+}$ of area $A_+=|\Omega_+|>0$. By the P\'olya--Szeg\H{o} Dirichlet-energy inequality~\cite{PolyaSzego1951,LiebLoss2001} (requiring no openness assumption on $\Omega_+$),
+\begin{align*}
+  W_{q,+}^2 = \left(\int_{B_{R_+}} q_+^*\dA\right)^2
+  &\le T(B_{R_+})\int_{B_{R_+}} |\nabla q_+^*|^2\dA \\
+  &\le \frac{A_+^2}{8\pi}\int_{\Omega_+} |\nabla q_+|^2\dA
+  \le \frac{A_+^2}{8\pi h_{\min,+}^3}\int_{\Omega_+} h^3|\nabla q_+|^2\dA.
+\end{align*}
+Bounding $\int_{\Omega_+} h^3|\nabla q_+|^2\dA \le 12\eta_0\cdot\frac{\eta_0 U^2 A_+}{h_{\min,+}}\Psi(r_+)$ (with $h_{\max,+}:=\esssup_{\Omega_+} h$ and $r_+:=h_{\max,+}/h_{\min,+}\ge 1$, taking the constant slice shift $h_*(y)\equiv \gamma_{r_+} h_{\min,+}$ in~\eqref{eq:thm1-qplus} so no openness of $\Omega_+$ is needed) via Step~1.7 yields $h_{\min,+}^2 W_{q,+}\le (2\pi)^{-1/2}\eta_0 U A_+^{3/2}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:stribeck}}{3}}
+\label{app:law3}
+
+\begin{proof}
+\textbf{Step 3.1 (Proof of~\eqref{eq:thm3-weighted}).}
+Extending any $\varphi\in H_0^1(\Omega)$ by zero to $\R^2$ puts $\varphi\in W^{1,1}(\R^2)$. By Cauchy--Schwarz and the sharp two-dimensional Fleming--Rishel/Sobolev--isoperimetric inequality $\|\varphi\|_{L^2(\R^2)}\le \frac{1}{2\sqrt{\pi}}\|\nabla\varphi\|_{L^1(\R^2)}$~\cite{FlemingRishel1960,FedererFleming1960,Mazya2011,EvansGariepy2015},
+\[
+  \left|\int_\Omega\varphi\dA\right|
+  \le A^{1/2}\|\varphi\|_{L^2(\Omega)}
+  \le \frac{A^{1/2}}{2\sqrt{\pi}}\int_\Omega|\nabla\varphi|\dA
+  \le \frac{A^{1/2}}{2\sqrt{\pi}}\left(\int_\Omega h^3|\nabla\varphi|^2\dA\right)^{1/2}\left(\int_\Omega h^{-3}\dA\right)^{1/2}.
+\]
+Squaring and taking the supremum over $\varphi\in H_0^1(\Omega)\setminus\{0\}$ in Dirichlet's principle for $\mathcal{T}_h(\Omega)$ yields~\eqref{eq:thm3-weighted}.
+
+\textbf{Step 3.2 (Runner-friction energy balance).}
+For $\eta\equiv\eta_0$, $q=p-p_a$, and Theorem~\ref{thm:sphere} gives $\frac{U}{2}\int_\Omega h\partial_x p\dA \ge \frac{1}{12\eta_0}\int_\Omega h^3|\nabla p|^2\dA = D_P$ (with equality for~\eqref{eq:EA} and~\eqref{eq:VI} at $p_a=p_c$). Hence $UF = D_C^{\mathrm{cav}} + \frac{U}{2}\int_\Omega h\partial_x p\dA \ge \theta_{\min}D_C^{\mathrm{full}} + D_P$.
+
+\textbf{Step 3.3 (Cubic endpoint-moment bound and proof of~\eqref{eq:thm3-mult}--\eqref{eq:thm3-ratio}).}
+Set $u:=h_{\min}/h\in[a,1]$ with $a:=1/r\in(0,1]$ and denote the uniform area average by $\mathbb{E}[\cdot]:=A^{-1}\int_\Omega(\cdot)\dA$. Since $u\in[a,1]$, the exact cubic factorization
+\[
+  u^3 - \big((1+a+a^2)u - a(1+a)\big) = (u-1)(u-a)(u+1+a) \le 0
+\]
+yields $\mathbb{E}[u^3]\le (1+a+a^2)m - a(1+a)$, where $m:=\mathbb{E}[u]\in[a,1]$. Maximizing $m\mapsto \big((1+a+a^2)m - a(1+a)\big)/m^3$ over $m>0$ gives its unique maximum at $m_* = \frac{3a(1+a)}{2(1+a+a^2)} = \frac{3(r+1)}{2(r^2+r+1)}\in[a,1]$, with maximum value $C(r)=\frac{4(r^2+r+1)^3}{27 r^2(r+1)^2}$ (note $r^2-C(r)=\frac{(r-1)(23r^5+65r^4+68r^3+40r^2+16r+4)}{27r^2(r+1)^2}>0$ for all $r>1$). Therefore $\int_\Omega h^{-3}\dA \le \frac{C(r)}{A^2}(\int_\Omega h^{-1}\dA)^3$. Inserting this into~\eqref{eq:thm3-weighted} yields
+\[
+  \mathcal{T}_h(\Omega) \le \frac{C(r)}{4\pi A}\left(\int_\Omega\frac{\dA}{h}\right)^3 = \frac{C(r)}{4\pi A}\left(\frac{D_C^{\mathrm{full}}}{\eta_0 U^2}\right)^3.
+\]
+Substituting into $|W|\le\sqrt{12\eta_0\mathcal{T}_h(\Omega)D_P}$ (Theorem~\ref{thm:load}) gives $|W|\le\sqrt{\frac{3}{\pi}}\frac{\sqrt{C(r)}}{\eta_0 U^3\sqrt{A}}(D_C^{\mathrm{full}})^{3/2} D_P^{1/2}$. Put $X:=\theta_{\min}D_C^{\mathrm{full}}\ge 0$ and $Y:=D_P\ge 0$. Then $X+Y\le UF$ by Step 3.2 and $Y\le\beta_{\mathrm{eff}} X$ by~\eqref{eq:thm1-cassels}. Defining $g(t):=t^{1/2}/(1+t)^2$ on $t=Y/X\ge 0$ (with the $X=0$ or $Y=0$ cases trivial) gives $X^{3/2}Y^{1/2}=(X+Y)^2 g(t)\le (UF)^2 g(t)$. Because $g(t)$ increases strictly on $[0,1/3]$ to its global maximum $g(1/3)=3\sqrt{3}/16$ and decreases on $[1/3,\infty)$, maximizing $g(t)$ over $t\in[0,\beta_{\mathrm{eff}}]$ proves~\eqref{eq:thm3-mult}--\eqref{eq:thm3-ratio}.
+
+\textbf{Step 3.4 (Proof of the 1D $1/r$ floor~\eqref{eq:thm3-1d-floor} and exact 2-level sum-of-squares floor~\eqref{eq:thm3-2level}).}
+For~\eqref{eq:thm3-1d-floor}, any $\varphi\in H_0^1(0,L)$ obeys $\int_0^L\varphi\dd x = -\int_0^L(x-L/2)\varphi'\dd x$ (by integration by parts on $C_c^\infty(0,L)$ and density), hence $|\int_0^L\varphi\dd x|\le \frac{L}{2}\int_0^L|\varphi'|\dd x\le \frac{L}{2}\big(\int_0^L h^3(\varphi')^2\dd x\big)^{1/2}\big(\int_0^L h^{-3}\dd x\big)^{1/2}$ and $\mathcal{T}_h^{1\mathrm{D}}\le \frac{L^2}{4}\int_0^L h^{-3}\dd x$. Setting $\varphi=p-p_a$ yields $|W'|\le \sqrt{3\eta_0 D_P'}\,L\big(\int_0^L h^{-3}\dd x\big)^{1/2}$. Applying Step~3.3's cubic-chord bound $\int_0^L h^{-3}\dd x\le \frac{C(r)}{L^2}\big(\int_0^L h^{-1}\dd x\big)^3 = \frac{C(r)}{L^2}(D_C'^{\,\mathrm{full}}/(\eta_0 U^2))^3$ cancels $L$ identically and gives $|W'|\le \frac{\sqrt{3 C(r)}}{\eta_0 U^3}(D_C'^{\,\mathrm{full}})^{3/2}(D_P')^{1/2}$---identical to the 2D estimate in Step~3.3 with $(\pi A)^{-1/2}$ replaced by $1$. Repeating Step~3.3 using the 1D energy balance $U F'\ge \theta_{\min}D_C'^{\,\mathrm{full}}+D_P'$ and 1D Cassels bound $D_P'\le 3((r-1)/(r+1))^2 D_C'^{\,\mathrm{full}}$ proves~\eqref{eq:thm3-1d-floor}.
+
+For~\eqref{eq:thm3-2level}, scale $L=h_{\min}=\eta_0=U=1$, write $m_k:=\epsilon+(1-\epsilon)r^{-k}$ ($k=1,2,3$), and integrate $h^3 p'=6(h-m_2/m_3)$ with $p(0)=p(1)=0$. This yields $W' = \frac{3\epsilon(1-\epsilon)(r-1)}{\epsilon r^3 + 1-\epsilon}$ and $F' = 4m_1 - 3m_2^2/m_3$. Reparametrizing $\epsilon = v/(v+r)$ ($v>0$) yields the exact rational sum-of-squares identity
+\[
+  \frac{(F')^2}{\eta_0 U W'} - 3 = \frac{\Big(r^2 v^2 - \frac{4r^2-3r-5}{2}v + 1\Big)^2 + \frac{3}{4}v(r-1)^2\Big[(4rv-2)^2 + (2r-5)^2 v\Big]}{3v(r-1)(r+v)(r^2 v+1)} \ge 0.
+\]
+The denominator is strictly positive for $r>1, v>0$; the numerator vanishes if and only if $2r-5=0$ ($r=5/2$) and $4rv-2=0$ ($v=1/5$, i.e., $\epsilon=2/27$), at which the first square also vanishes identically. Moreover, for each fixed $r>1$, setting $z:=r^3\epsilon/(1-\epsilon)\in(0,\infty)$ (so $\epsilon=z/(r^3+z)$) yields
+\[
+  S_{1\mathrm{D}}(r,\epsilon) = \frac{\big(z^2 + (4r^2-6r+4)z + r^2\big)^2}{3z(r-1)(r^3+z)(z+1)},
+\]
+which diverges as $z\to 0^+$ and $z\to\infty$. Since $4r^2-6r+4=4(r-\frac{3}{4})^2+\frac{7}{4}>0$, the quadratic factor in the numerator is strictly positive on $(0,\infty)$, and logarithmic differentiation shows that $\partial_z S_{1\mathrm{D}}$ has the exact sign of the quartic
+\[
+  P_r(z) := z^4 + (2r^3-4r^2+6r-2)z^3 + 3r^2(r-1)z^2 + 2r^2(r^3-3r^2+2r-1)z - r^5.
+\]
+For every $r>1$, writing $r=1+t$ ($t>0$) gives $2r^3-4r^2+6r-2=2t^3+2t^2+4t+2>0$, $3r^2(r-1)>0$, and $-r^5<0$; regardless of the sign of the linear coefficient $2r^2(r^3-3r^2+2r-1)$, the nonzero coefficients of $P_r$ exhibit exactly one sign change. By Descartes' rule of signs and $P_r(0)=-r^5<0$, $P_r$ has a unique positive root $z_*(r)$, which is the unique global minimizer of $S_{1\mathrm{D}}(r,\cdot)$ on $(0,\infty)$. Direct expansion gives $P_r\big(\frac{1}{2}+\frac{3}{2r}+\frac{c}{r^2}\big) = (2c-6)r^3 + O(r^2)$ as $r\to\infty$, so for all sufficiently large $r$ we have $P_r(\frac{1}{2}+\frac{3}{2r})<0<P_r(\frac{1}{2}+\frac{3}{2r}+\frac{4}{r^2})$, bracketing $z_*(r)\in\big(\frac{1}{2}+\frac{3}{2r},\,\frac{1}{2}+\frac{3}{2r}+\frac{4}{r^2}\big)$. Consequently,
+\begin{align*}
+  \epsilon_{\mathrm{opt}}(r) &= \frac{z_*(r)}{r^3+z_*(r)} = \frac{1}{2r^3} + \frac{3}{2r^4} + O\!\left(\frac{1}{r^5}\right), \\
+  \inf_{\epsilon\in(0,1)} S_{1\mathrm{D}}(r,\epsilon) &= 4 - \frac{4}{r} + \frac{2}{r^2} + O\!\left(\frac{1}{r^3}\right) \longrightarrow 4 \qquad (r\to\infty).
+\end{align*}
+
+\textbf{Step 3.5 (Constructive proof of the 3-level Reynolds Cavity Paradox~\eqref{eq:thm3-3level}).}
+With $L=h_{\min}=\eta_0=U=1$ and $r>5$, set $h_1=2$ on $(0,4/r)$, $h_2=r$ on $(4/r,1-1/r)$, and $h_3=1$ on $(1-1/r,1)$. Direct evaluation gives $m_1 = \frac{4}{r}-\frac{5}{r^2}$, $m_2 = \frac{2}{r}+\frac{1}{r^2}-\frac{5}{r^3}$, $m_3 = \frac{3}{2r}+\frac{1}{r^3}-\frac{5}{r^4}$, whence $h_*=m_2/m_3 = \frac{4}{3}+O(r^{-1})$. Moreover, $2m_3-m_2=(r^3-r^2+7r-10)/r^4>0$ and $m_2-m_3=(r^3+2r^2-12r+10)/(2r^4)>0$ for all $r>5$, so $h_3<h_*<h_1<h_2$, $p'(x)>0$ on $(0,1-1/r)$, $p'(x)<0$ on $(1-1/r,1)$, and $p(x)>p_a$ strictly on $(0,L)$. Computing $F'=4m_1-3m_2^2/m_3 = \frac{8}{r}+O(r^{-2})$ and $p(4/r)=\frac{2}{r}+O(r^{-2})$ (flat across the deep pocket up to $O(r^{-2})$) gives $W'=\frac{2}{r}+O(r^{-2})$, and exact rational expansion yields $(F')^2/W' = 32/r - 160/r^2 + O(r^{-3})\to 0$.
+
+\textbf{Step 3.6 (Proof of order-sharp 2D Stribeck collapse~\eqref{eq:thm3-2d-disk}--\eqref{eq:thm3-2d-collapse}).}
+Write $\tilde{p}:=p-p_a\in H_0^1(B_R)$, $\delta:=1/r\in(0,1/4]$, $a:=(1-\delta)R$, and $\mathcal{A}_\delta:=B_R\setminus\overline{B_a}$.
+Direct integration yields $\int_{B_R} h^{-1}\dA = \frac{\pi R^2}{h_{\min}}(\frac{5}{2}\delta - \frac{11}{4}\delta^2 + \delta^3)\le \frac{5\pi R^2}{2h_{\min}}\delta$, so $D_C^{\mathrm{full}}\le \frac{5\pi}{2}\frac{\eta_0 U^2 R^2}{h_{\min}}\delta$. By~\eqref{eq:thm1-cassels} ($D_P\le 3 D_C^{\mathrm{full}}$) and Step~3.2 ($UF=D_C^{\mathrm{full}}+D_P$),
+\[
+  F \le \frac{4 D_C^{\mathrm{full}}}{U} \le 10\pi\frac{\eta_0 U R^2}{h_{\min}}\delta, \qquad
+  \int_{B_R} h^3|\nabla\tilde{p}|^2\dA = 12\eta_0 D_P \le 90\pi\frac{\eta_0^2 U^2 R^2}{h_{\min}}\delta.
+\]
+Because $h=h_{\min}/\delta$ on $B_a$ and $h\ge h_{\min}$ on $\mathcal{A}_\delta$, this implies
+\[
+  \|\nabla\tilde{p}\|_{L^2(B_a)} \le \sqrt{90\pi}\,\frac{\eta_0 U R}{h_{\min}^2}\delta^2, \qquad
+  \|\nabla\tilde{p}\|_{L^2(\mathcal{A}_\delta)} \le \sqrt{90\pi}\,\frac{\eta_0 U R}{h_{\min}^2}\delta^{1/2}.
+\]
+Now test~\eqref{eq:LIN} with the radial function $\varphi\in H_0^1(B_R)$ equal to $1$ on $B_a$ and $\ln(s/R)/\ln(a/R)$ on $\mathcal{A}_\delta$, so $\nabla\varphi=\mathbf{0}$ on $B_a$ and $\nabla\varphi=\frac{1}{s\ln(1-\delta)}\mathbf{e}_s$ on $\mathcal{A}_\delta$. Approximating $\tilde{p}$ in $H_0^1(B_R)$ by $\psi_n\in C_c^\infty(B_R)$ (for which $\int_a^R\partial_s\psi_n\dd s = -\psi_n(a,\vartheta)$) and passing to the $H^1$ trace limit on $\partial B_a$ gives
+\[
+  \int_{\mathcal{A}_\delta} h^3\nabla\tilde{p}\cdot\nabla\varphi\dA = \frac{h_{\min}^3}{-\ln(1-\delta)}\int_0^{2\pi} g(\vartheta)^3\tilde{p}(a,\vartheta)\dd\vartheta.
+\]
+On the right-hand side of~\eqref{eq:LIN}, $\int_0^{2\pi} g(\vartheta)\cos\vartheta\dd\vartheta = 2(-2)+1(2)=-2$ and $\int_a^R\dd s = \delta R$, giving $6\eta_0 U\int_{\mathcal{A}_\delta} h\,\partial_x\varphi\dA = \frac{12\eta_0 U h_{\min} R\delta}{-\ln(1-\delta)}$. Canceling $-\ln(1-\delta)>0$ yields the exact trace identity
+\[
+  \int_0^{2\pi} g(\vartheta)^3\tilde{p}(a,\vartheta)\dd\vartheta = 12\frac{\eta_0 U R}{h_{\min}^2}\delta.
+\]
+Set $\bar{p}_a := \frac{1}{\pi a^2}\int_{B_a}\tilde{p}\dA$ and $v:=\tilde{p}-\bar{p}_a\in H^1(B_a)$ ($\int_{B_a} v\dA=0$). Expanding any $v\in C^\infty(\overline{B_a})$ in polar Fourier series $v(s,\vartheta)=\sum_{n\in\mathbb{Z}} v_n(s)e^{in\vartheta}$: for $n\neq 0$, $v_n(0)=0$ and AM--GM gives $|v_n(a)|^2 = 2\operatorname{Re}\int_0^a \overline{v_n}v_n'\dd s \le \frac{1}{|n|}\int_0^a(|v_n'|^2 + \frac{n^2}{s^2}|v_n|^2)s\dd s$; for $n=0$, $\int_0^a v_0(s)s\dd s=0$ gives $v_0(a)=\frac{2}{a^2}\int_0^a(v_0(a)-v_0(s))s\dd s = \frac{1}{a^2}\int_0^a t^2 v_0'(t)\dd t$, whence $|v_0(a)|^2 \le \frac{1}{4}\int_0^a|v_0'(t)|^2 t\dd t$ by Cauchy--Schwarz. Summing by Parseval and extending by density of $C^\infty(\overline{B_a})$ in $H^1(B_a)$ proves the sharp trace--Poincar\'e bound $\big(\int_0^{2\pi}|v(a,\vartheta)|^2\dd\vartheta\big)^{1/2}\le\|\nabla v\|_{L^2(B_a)}$. Since $\int_0^{2\pi}g^3\dd\vartheta = 9\pi$ and $\int_0^{2\pi}g^6\dd\vartheta = 65\pi$,
+\[
+  \left|9\pi\bar{p}_a - 12\frac{\eta_0 U R}{h_{\min}^2}\delta\right|
+  = \left|\int_0^{2\pi} g(\vartheta)^3 v(a,\vartheta)\dd\vartheta\right|
+  \le \sqrt{65\pi}\,\|\nabla\tilde{p}\|_{L^2(B_a)} \le 15\pi\sqrt{26}\,\frac{\eta_0 U R}{h_{\min}^2}\delta^2,
+\]
+so $|\pi a^2\bar{p}_a - \frac{4}{3}(1-\delta)^2\frac{\eta_0 U R^3}{h_{\min}^2}\delta|\le \frac{5\pi\sqrt{26}}{3}\frac{\eta_0 U R^3}{h_{\min}^2}\delta^2$. On the annulus $\mathcal{A}_\delta$, approximating $\tilde{p}$ by $\psi_n\in C_c^\infty(B_R)$ (with $\psi_n(s,\vartheta)=-\int_s^R\partial_t\psi_n\dd t$) and using $t^2-a^2\le 2R(t-a)$ and $t\ge a\ge \frac{3}{4}R$ yields
+\begin{align*}
+  \left|\int_{\mathcal{A}_\delta}\tilde{p}\dA\right|
+  &\le \|\nabla\tilde{p}\|_{L^2(\mathcal{A}_\delta)}\left(2\pi\int_a^R\frac{(t^2-a^2)^2}{4t}\dd t\right)^{1/2} \\
+  &\le \sqrt{90\pi}\,\frac{\eta_0 U R}{h_{\min}^2}\delta^{1/2}\cdot\frac{2\sqrt{2\pi}}{3}R^2\delta^{3/2}
+  = 4\pi\sqrt{5}\,\frac{\eta_0 U R^3}{h_{\min}^2}\delta^2.
+\end{align*}
+Combining $W=\pi a^2\bar{p}_a + \int_{\mathcal{A}_\delta}\tilde{p}\dA$ with $(1-\delta)^2\ge 1-2\delta$ and $\frac{8}{3}+\frac{5\pi\sqrt{26}}{3}+4\pi\sqrt{5}<58$ gives $|W - \frac{4}{3}\frac{\eta_0 U R^3}{h_{\min}^2}\delta|\le 58\frac{\eta_0 U R^3}{h_{\min}^2}\delta^2$. For $r=1/\delta\ge 88$, $58\delta<2/3$, giving $W\ge\frac{2}{3}\frac{\eta_0 U R^3}{h_{\min}^2}\delta>0$ and $S_{2\mathrm{D}} = F^2/(\eta_0 U\sqrt{\pi} R W)\le 150\pi^{3/2}/r\to 0$.
+
+Finally, to prove the uniform lower bound on $\tilde{p}$ for fixed $p_c<p_a$: for any $k\ge 0$, test~\eqref{eq:LIN} with $\varphi_k:=(-\tilde{p}-k)_+\in H_0^1(B_R)$ supported on $A_k:=\{\tilde{p}<-k\}$ (where $\nabla\varphi_k=-\nabla\tilde{p}$). Cauchy--Schwarz gives $\int_{A_k}h^3|\nabla\varphi_k|^2\dA \le 36\eta_0^2 U^2\int_{A_k} h^{-1}\dA$, whence $\|\nabla\varphi_k\|_{L^2(A_k)}\le \frac{6\eta_0 U}{h_{\min}^2}|A_k|^{1/2}$. By sharp two-dimensional Fleming--Rishel (Step~3.1), $\|\varphi_k\|_{L^2(A_k)}\le \frac{1}{2\sqrt{\pi}}|A_k|^{1/2}\|\nabla\varphi_k\|_{L^2(A_k)}\le K_0|A_k|$ with $K_0:=\frac{3}{\sqrt{\pi}}\frac{\eta_0 U}{h_{\min}^2}$, so $|A_\ell|\le K_0^2|A_k|^2/(\ell-k)^2$ for all $\ell>k\ge 0$. Setting $M:=8 K_0|B_R|^{1/2}=24\frac{\eta_0 U R}{h_{\min}^2}$ and $k_j:=M(1-2^{-j})$, induction yields $|A_{k_j}|\le 2^{-4j}|B_R|$ for all $j\ge 0$, hence $|A_M|=0$ and $p-p_a\ge -24\eta_0 U R/h_{\min}^2$ a.e.\ in $B_R$ uniformly for all $r\ge 1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:stokes3d}}{4}}
+\label{app:law4}
+
+\begin{proof}
+\textbf{Step 4.1 (Reflection--zero-extension Plancherel identity for~\eqref{eq:thm4-primal}).}
+Extend $\mathbf{u}\in\mathcal{V}_b(\mathcal{D})$ by zero across $\Gamma_{\mathrm{top}}$ to $\T^2\times(0,\infty)$, and then extend across the flat runner $z=0$ to $\T^2\times\R$ by even reflection of $\mathbf{u}_\perp$ and odd reflection of $u_z$: $\bar{\mathbf{u}}_\perp(x,y,-z):=\mathbf{u}_\perp(x,y,z)$ and $\bar{u}_z(x,y,-z):=-u_z(x,y,z)$ for $z>0$. Because $u_z|_{\Gamma_0}=0$ and $\mathbf{u}|_{\Gamma_{\mathrm{top}}}=\mathbf{0}$, we have $\bar{\mathbf{u}}\in H^1_{\mathrm{per}}(\T^2\times\R;\R^3)$ with $\Div\bar{\mathbf{u}}=0$ weakly on $\T^2\times\R$ and identical norms on $z>0$ and $z<0$. Applying the Fourier series in $(x,y)\in\T^2$ and Fourier transform in $z\in\R$ directly to $\bar{\mathbf{u}}\in H^1_{\mathrm{per}}(\T^2\times\R;\R^3)$ (with wavevector $\boldsymbol{\xi}=(k_x,k_y,\xi_z)$), incompressibility $\boldsymbol{\xi}\cdot\widehat{\bar{\mathbf{u}}}(\boldsymbol{\xi})=0$ a.e.\ gives $\sum_{i,j}\widehat{\partial_i\bar{u}_j}\,\overline{\widehat{\partial_j\bar{u}_i}} = \sum_{i,j}(i\xi_i\widehat{\bar{u}}_j)(-i\xi_j\overline{\widehat{\bar{u}}_i}) = +|\boldsymbol{\xi}\cdot\widehat{\bar{\mathbf{u}}}|^2 = 0$ a.e.; Plancherel's theorem and evenness in $z$ immediately yield $2\int_{\mathcal{D}}|\mathbf{D}(\mathbf{u})|^2\dV = \int_{\mathcal{D}}|\nabla\mathbf{u}|^2\dV$. (Restricting Navier slip to the flat runner ensures the reflection across $z=0$ preserves $\Div\bar{\mathbf{u}}=0$ without boundary-curvature second-fundamental-form corrections.)
+
+\textbf{Step 4.2 (Vertical Cauchy--Schwarz along first-hit segments).}
+For a.e.\ $(x,y)\in\Omega$, the segment $(0,z_+(x,y))$ lies in $\mathcal{D}$ with $u_x(x,y,z_+)=0$, so $\int_0^{z_+}(\partial_z u_x)^2\dd z \ge u_x(x,y,0)^2/z_+$. Where $b_0=0$, $u_x(x,y,0)=U$; where $b_0>0$, $\min_{s\in\R}\big(s^2/z_+ + (U-s)^2/b_0\big) = U^2/(z_++b_0)$. Integrating over $\Omega$ and applying Jensen's inequality proves~\eqref{eq:thm4-primal}.
+
+\textbf{Step 4.3 (Zero extension to the open enclosure $\widehat{\mathcal{D}}$).}
+Extending $\mathbf{u}\in\mathcal{V}_b(\mathcal{D})$ by zero on $\widehat{\mathcal{D}}\setminus\mathcal{D}$ produces an admissible field $\tilde{\mathbf{u}}\in\mathcal{V}_b(\widehat{\mathcal{D}})$ with identical runner trace and exact dissipation identity $\mathcal{E}_{\widehat{\mathcal{D}}}(\tilde{\mathbf{u}}) = \mathcal{E}_{\mathcal{D}}(\mathbf{u}) = \Phi_{3D}(\mathcal{D})$. (This direct identity avoids requiring existence of a separate minimizer on an unbounded $\widehat{\mathcal{D}}$.)
+
+\textbf{Step 4.4 (Piecewise-smooth solenoidal trial stress $\boldsymbol{\sigma}$ on the clearance slab and pocket prisms).}
+Define a piecewise-smooth symmetric tensor $\boldsymbol{\sigma}$ on the clearance slab $\mathcal{D}_0:=\T^2\times(0,h_0)$ and each individual pocket prism $\mathcal{D}_k:=\widetilde{P}_k\times(h_0,h_0+d_k)$ ($k=1,\dots,M$):
+\begin{itemize}
+  \item In $\mathcal{D}_0=\T^2\times(0,h_0)$: set $\sigma_{xz}=\sigma_{zx}=1$ and all other components $0$ (smooth, $\Div\boldsymbol{\sigma}=\mathbf{0}$, and $\T^2$-periodic).
+  \item In each pocket prism $\mathcal{D}_k=\widetilde{P}_k\times(h_0,h_0+d_k)$ with $\xi:=z-h_0\in(0,d_k)$, $g_k\in C^1([0,d_k])$ (for $d_k=\infty$, $g_k\in C^1([0,\infty))\cap H^1(0,\infty)$) satisfying $g_k(0)=1$, and single-valued streamwise coordinate $x$ on the bounded lift $\widetilde{P}_k\subset\R_x\times\T_y$:
+  \[
+    \sigma_{xz}=\sigma_{zx}=g_k(\xi), \quad \sigma_{xx}=-(x-x_{c,k})g_k'(\xi), \quad \sigma_{yy}=\frac{1}{2}\sigma_{xx}, \quad \sigma_{zz}=\sigma_{xy}=\sigma_{yz}=0.
+  \]
+\end{itemize}
+Inside each $\mathcal{D}_k$, $\partial_x\sigma_{xx}+\partial_z\sigma_{xz}=-g_k'+g_k'=0$, $\partial_y\sigma_{yy}=0$, and $\partial_x\sigma_{zx}+\partial_z\sigma_{zz}=0$. Across each mouth $P_k\times\{h_0\}$, the normal traction $\boldsymbol{\sigma}\mathbf{e}_z=(1,0,0)$ from $\mathcal{D}_0$ matches $(g_k(0),0,0)=(1,0,0)$ from $\mathcal{D}_k$. Because $\widetilde{P}_k\subset\R_x\times\T_y$ is bounded in $x$, $\sigma_{xx}$ is single-valued with stationary no-slip sidewalls at its streamwise ends ($\tilde{\mathbf{u}}=\mathbf{0}$ on $\partial\widetilde{P}_k\times(h_0,h_0+d_k)$); across any $y$-periodic seam on $\Gamma_{\mathrm{per}}$ (as for a $y$-periodic transverse groove $P_k=(a_k,a_k+w)\times\T_y$), the normal traction $\boldsymbol{\sigma}(\pm\mathbf{e}_y)=\pm(0,-\frac{1}{2}(x-x_{c,k})g_k'(\xi),0)$ is independent of $y$, hence traction-continuous in $H_{\mathrm{per}}(\mathrm{div})$ and canceling identically against $\tilde{\mathbf{u}}\in H^1_{\mathrm{per}}(\widehat{\mathcal{D}})$.
+
+\textbf{Step 4.5 (Piecewise Green's identity, common truncation sequence, and Euler--Lagrange optimization).}
+Since $\tr\mathbf{D}(\tilde{\mathbf{u}})=0$, $\boldsymbol{\sigma}:\mathbf{D}(\tilde{\mathbf{u}})=\dev(\boldsymbol{\sigma}):\mathbf{D}(\tilde{\mathbf{u}})$. Fix any truncation height $Z>0$ and apply Green's identity~\cite{KellerRubenfeldMolyneux1967,Temam2001} \emph{piecewise} on the smooth periodic slab $\mathcal{D}_0$ and each individual bounded Lipschitz prism $\mathcal{D}_{k,Z}:=\widetilde{P}_k\times(h_0,h_0+\min(d_k,Z))$ ($k=1,\dots,M$)---requiring no global Lipschitz regularity of $\widehat{\mathcal{D}}$ even if distinct apertures share a boundary edge. On $\mathcal{D}_0$, $\T^2$-periodicity cancels lateral faces, $\tilde{\mathbf{u}}=\mathbf{0}$ on the solid land $(\Omega\setminus\bigcup_k P_k)\times\{h_0\}$, and $\boldsymbol{\sigma}(-\mathbf{e}_z)=(-1,0,0)$ on $\Gamma_0$ while $\boldsymbol{\sigma}\mathbf{e}_z=(1,0,0)$ on $P_k\times\{h_0\}$. On each $\mathcal{D}_{k,Z}$, any $y$-periodic seam cancels identically (Step~4.4), $\tilde{\mathbf{u}}=\mathbf{0}$ on the stationary sidewalls and (for $d_k\le Z$) solid floor, and the mouth traction $\boldsymbol{\sigma}(-\mathbf{e}_z)=(-1,0,0)$ cancels the opposing mouth integral from $\mathcal{D}_0$. Summing $\mathcal{D}_0$ and $\mathcal{D}_{1,Z},\dots,\mathcal{D}_{M,Z}$ yields
+\begin{multline*}
+  \int_{\widehat{\mathcal{D}}\cap\{z<h_0+Z\}} \dev(\boldsymbol{\sigma}):\mathbf{D}(\tilde{\mathbf{u}})\dV
+  = -\int_{\Gamma_0}\tilde{u}_x(x,y,0)\dA \\
+  + \sum_{k:\,d_k>Z}\int_{P_k\times\{z=h_0+Z\}} g_k(Z)\,\tilde{u}_x(x,y,h_0+Z)\dA.
+\end{multline*}
+If every $d_k<\infty$, taking $Z>\max_k d_k$ leaves no top-cap sum. If any of the finitely many pockets have $d_k=\infty$, set $g_k(\xi)=e^{-\xi/\ell_k}$ (so $\dev(\boldsymbol{\sigma})\in L^2(\widehat{\mathcal{D}})$); since $\tilde{\mathbf{u}}\in L^2(\widehat{\mathcal{D}};\R^3)$, Fubini gives $\int_0^\infty\sum_{k:d_k=\infty}\|\tilde{u}_x(\cdot,h_0+Z)\|_{L^2(P_k)}^2\dd Z<\infty$, yielding a single common sequence $\tilde{Z}_n\to\infty$ along which every top-cap integral vanishes, and dominated convergence yields
+\[
+  \int_{\widehat{\mathcal{D}}} \dev(\boldsymbol{\sigma}):\mathbf{D}(\tilde{\mathbf{u}})\dV = -U A_{\mathrm{tot}} + \int_{\{b_0>0\}}\big(U-\tilde{u}_x(x,y,0)\big)\dA.
+\]
+Rearranging and applying Cauchy--Schwarz on $L^2(\widehat{\mathcal{D}})\times L^2(\{b_0>0\})$ together with $\mathcal{E}_{\widehat{\mathcal{D}}}(\tilde{\mathbf{u}})=\Phi_{3D}(\mathcal{D})$ yields
+\[
+  (U A_{\mathrm{tot}})^2 \le \Phi_{3D}(\mathcal{D})\left(\frac{1}{2\eta}\int_{\widehat{\mathcal{D}}}|\dev(\boldsymbol{\sigma})|^2\dV + \frac{1}{\eta}\int_{\{b_0>0\}} b_0\dA\right).
+\]
+On $\mathcal{D}_0$, $|\dev(\boldsymbol{\sigma})|^2=2$, contributing $\eta^{-1} A_{\mathrm{tot}} h_0$. Inside pocket $k$, $\tr\boldsymbol{\sigma}=\frac{3}{2}\sigma_{xx}$ gives $|\dev(\boldsymbol{\sigma})|^2 = \frac{1}{2}(x-x_{c,k})^2(g_k')^2 + 2g_k^2$, contributing $\frac{A_{P_k}}{\eta}\int_0^{d_k}[\ell_k^2(g_k')^2+g_k^2]\dd\xi$. Minimizing over $g_k(0)=1$ gives $g_k(\xi)=\cosh((d_k-\xi)/\ell_k)/\cosh(d_k/\ell_k)$ ($d_k<\infty$) and $e^{-\xi/\ell_k}$ ($d_k=\infty$), with minimum integral $\ell_k\tanh(d_k/\ell_k)$, proving~\eqref{eq:thm4-dual}. Evaluating $I_x/A_P = w^2/12$ (transverse groove of width $w$) and $I_x/A_P = D^2/16$ (circular disk of diameter $D$) yields the groove and dimple caps.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:ehl}}{5}}
+\label{app:law5}
+
+\begin{proof}
+\textbf{Step 5.1 (Proof of~\eqref{eq:thm5-ehl-gen}--\eqref{eq:thm5-barus}).}
+If $A_+=0$, then $W_{q,+}=0$ and $A_H=0$ trivially. Assume $A_+>0$. Because $p_0>p_a$, $\Omega_H\subseteq\Omega_+$ and $q_+\ge q(p_0)>0$ a.e.\ on $\Omega_H$, whence $W_{q,+}\ge q(p_0)A_H$. The first upper bound in~\eqref{eq:thm5-ehl-gen} is Theorem~\ref{thm:load} (Step 2.4) applied to $q_+$. For the weighted bound, apply Fleming--Rishel (Step 3.1) to $q_+\in H_0^1(\Omega)$ vanishing outside $\Omega_+$:
+\[
+  W_{q,+} \le \frac{A_+^{1/2}}{2\sqrt{\pi}}\left(\int_{\Omega_+} h^3|\nabla q_+|^2\dA\right)^{1/2}\left(\int_{\Omega_+} \frac{\dA}{h^3}\right)^{1/2}.
+\]
+Bounding $\int_{\Omega_+} h^3|\nabla q_+|^2\dA\le 12\eta_0\frac{\eta_0 U^2 A_+}{h_{\min,+}}\Psi(r_+)$ via~\eqref{eq:thm1-qplus} and Step~1.7 (using the constant slice shift $h_*(y)\equiv\gamma_{r_+} h_{\min,+}$, requiring no openness of $\Omega_+$) gives~\eqref{eq:thm5-ehl-gen}. Substituting Barus $q(p_0)=(1-e^{-\alpha(p_0-p_a)})/\alpha$ yields~\eqref{eq:thm5-barus}.
+
+\textbf{Step 5.2 (Proof of~\eqref{eq:thm5-bouss-E}--\eqref{eq:thm5-bouss-w}).}
+For $W=0$, \eqref{eq:thm5-bouss-E} is trivial; for $W>0$ and $E_{\mathrm{el}}=+\infty$, both~\eqref{eq:thm5-bouss-E} and~\eqref{eq:thm5-bouss-w} hold trivially since $E_{\mathrm{el}}=\frac{1}{2}\int_\Omega p_{\mathrm{ex}}(\mathcal{K}p_{\mathrm{ex}})\dA\le \frac{1}{2}W\sup_\Omega(\mathcal{K}p_{\mathrm{ex}})$ forces $\sup_\Omega(\mathcal{K}p_{\mathrm{ex}})=+\infty$. For $W>0$ and finite $E_{\mathrm{el}}$, define the Borel probability measure $\mu:=W^{-1} p_{\mathrm{ex}}\dA\times\delta_0(z)$ on $K:=\overline{\Omega}\times\{0\}\subset\R^3$. By definition of three-dimensional Newtonian capacity~\cite{Landkof1972},
+\[
+  \CapThree(K)^{-1} = \inf_{\nu\in\mathcal{P}(K)}\iint_{K\times K}\frac{\dd\nu(\mathbf{x})\dd\nu(\mathbf{y})}{|\mathbf{x}-\mathbf{y}|} \le \frac{2\pi E^* E_{\mathrm{el}}}{W^2}.
+\]
+Monotonicity of $\CapThree$ under $K\subseteq\overline{B_{R_{\mathrm{circ}}}}(\mathbf{x}_0)\times\{0\}$~\cite{Landkof1972} and the disk equilibrium capacity $\CapThree(\overline{B_R}\times\{0\})=2R/\pi$~\cite{Sneddon1965,Johnson1985} yield $E_{\mathrm{el}}\ge W^2/(4E^* R_{\mathrm{circ}})$. Jung's theorem in $\R^2$ ($R_{\mathrm{circ}}\le D/\sqrt{3}$~\cite{Jung1901}) gives the third inequality in~\eqref{eq:thm5-bouss-E}, and $E_{\mathrm{el}}=\frac{1}{2}\int_\Omega p_{\mathrm{ex}}(\mathcal{K}p_{\mathrm{ex}})\dA\le \frac{1}{2}W\sup_\Omega(\mathcal{K}p_{\mathrm{ex}})$ yields~\eqref{eq:thm5-bouss-w}. For an ellipse of semi-axes $a\ge b$, $\CapThree=a/K(e)$~\cite{Landkof1972,Johnson1985}.
+
+\textbf{Step 5.3 (Proof of~\eqref{eq:thm5-squeeze}--\eqref{eq:thm5-disk}).}
+Testing the Stokes momentum equation against $\mathbf{w}=\mathbf{v}-\mathbf{u}$ for any divergence-free trial field $\mathbf{v}\in H^1(\mathcal{D};\R^3)$ matching only the essential velocity boundary conditions $\mathbf{v}|_{z=0}=\mathbf{0}$ and $\mathbf{v}|_{\Gamma_{\mathrm{top}}}=(0,0,-V)$ (the actual solution $\mathbf{u}$ satisfies the natural zero-total-traction lateral condition $\boldsymbol{\sigma}\mathbf{n}=\mathbf{0}$ on $\partial\Omega\times(0,h)$, whereas trial velocities need not satisfy that natural traction condition) yields Helmholtz's upper bound $F_{\mathrm{sq}}^{\mathrm{Stokes}}V = 2\eta\int_{\mathcal{D}}|\mathbf{D}(\mathbf{u})|^2\dV \le 2\eta\int_{\mathcal{D}}|\mathbf{D}(\mathbf{v})|^2\dV$~\cite{KimKarrila1991}. With $\zeta:=z/h(x,y)\in[0,1]$, set
+\[
+  \mathbf{v}_\perp(x,y,z) := \frac{6\mathbf{Q}(x,y)}{h(x,y)}\zeta(1-\zeta), \qquad
+  v_z(x,y,z) := -V(3\zeta^2 - 2\zeta^3) + 6\alpha_{\mathrm{sq}}(x,y)\zeta^2(1-\zeta).
+\]
+Direct differentiation confirms $\mathbf{v}|_{z=0}=\mathbf{0}$, $\mathbf{v}|_{z=h}=(0,0,-V)$, and $\nabla_\perp\cdot\mathbf{v}_\perp + \partial_z v_z = 0$ identically at arbitrary finite slope $|\nabla_\perp h|$. Defining the basis polynomials $P_0(\zeta)=6(1-2\zeta)$, $P_1(\zeta)=6\zeta(1-\zeta)$, $P_2(\zeta)=6\zeta(2-3\zeta)$, $R_1(\zeta)=6\zeta^2(1-\zeta)$, $R_2(\zeta)=-6\zeta^2(2-3\zeta)$, the rate-of-strain blocks are exactly
+\[
+  \mathbf{D}_\perp(\mathbf{v}) = P_1\mathbf{A}_s - P_2\mathbf{B}_s, \qquad
+  D_{zz}(\mathbf{v}) = -P_1\tr\mathbf{A} + P_2\tr\mathbf{B}, \qquad
+  2\mathbf{D}_{\perp z}(\mathbf{v}) = P_0\mathbf{q} + R_1\mathbf{w}_1 + R_2\mathbf{w}_2.
+\]
+Integrating $2|\mathbf{D}(\mathbf{v})|^2 = 2|\mathbf{D}_\perp|_F^2 + 2 D_{zz}^2 + |2\mathbf{D}_{\perp z}|^2$ over $z=h\zeta\in[0,h]$ using the exact rational moments
+\[
+  \int_0^1 P_0^2 = 12,\quad \int_0^1 P_1^2 = \frac{6}{5},\quad \int_0^1 P_1 P_2 = \frac{3}{5},\quad \int_0^1 P_2^2 = \frac{24}{5},
+\]
+\[
+  \int_0^1 2 P_0 R_1 = -\frac{6}{5},\quad \int_0^1 2 P_0 R_2 = -\frac{42}{5},\quad \int_0^1 R_1^2 = \frac{12}{35},\quad \int_0^1 2 R_1 R_2 = \frac{12}{35},\quad \int_0^1 R_2^2 = \frac{108}{35},
+\]
+yields~\eqref{eq:thm5-squeeze}. Setting $h\equiv h_0$, $\Omega=B_R$, and $\mathbf{Q}=\frac{V}{2}\mathbf{x}$ gives $\mathbf{B}=\mathbf{0}$, $\mathbf{w}_1=\mathbf{w}_2=\mathbf{0}$, $\mathbf{A}_s=\frac{V}{2h_0}\mathbf{I}_2$, and~\eqref{eq:thm5-disk}.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Reynolds1886}
+Osborne Reynolds.
+\newblock On the theory of lubrication and its application to {Mr. Beauchamp
+  Tower's} experiments, including an experimental determination of the
+  viscosity of olive oil.
+\newblock {\em Philosophical Transactions of the Royal Society of London},
+  177:157--234, 1886.
+\newblock \href{https://doi.org/10.1098/rstl.1886.0005}{\nolinkurl{doi:10.1098/rstl.1886.0005}}.
+
+\bibitem{Elrod1981}
+Harold~G. Elrod.
+\newblock A cavitation algorithm.
+\newblock {\em Journal of Lubrication Technology}, 103(3):350--354, 1981.
+\newblock \href{https://doi.org/10.1115/1.3251669}{\nolinkurl{doi:10.1115/1.3251669}}.
+
+\bibitem{Giacopini2010}
+Matteo Giacopini, Mark~T. Fowell, Daniele Dini, and Antonio Strozzi.
+\newblock A mass-conserving complementarity formulation to study lubricant
+  films in the presence of cavitation.
+\newblock {\em Journal of Tribology}, 132(4):041702, 2010.
+\newblock \href{https://doi.org/10.1115/1.4002215}{\nolinkurl{doi:10.1115/1.4002215}}.
+
+\bibitem{Bertocchi2013}
+Luca Bertocchi, Daniele Dini, Matteo Giacopini, Mark~T. Fowell, and Andrea
+  Baldini.
+\newblock Fluid film lubrication in the presence of cavitation: a
+  mass-conserving two-dimensional formulation for compressible, piezoviscous
+  and non-{Newtonian} fluids.
+\newblock {\em Tribology International}, 67:61--71, 2013.
+\newblock \href{https://doi.org/10.1016/j.triboint.2013.05.018}{\nolinkurl{doi:10.1016/j.triboint.2013.05.018}}.
+
+\bibitem{Barus1893}
+Carl Barus.
+\newblock Isothermals, isopiestics and isometrics relative to viscosity.
+\newblock {\em American Journal of Science}, s3-45(266):87--96, 1893.
+\newblock \href{https://doi.org/10.2475/ajs.s3-45.266.87}{\nolinkurl{doi:10.2475/ajs.s3-45.266.87}}.
+
+\bibitem{BayadaChupinGrec2008}
+Guy Bayada, Laurent Chupin, and B{\'e}r{\'e}nice Grec.
+\newblock An unconditional existence result for elastohydrodynamic piezoviscous
+  lubrication problems with {Elrod--Adams} model of cavitation.
+\newblock {\em Differential and Integral Equations}, 21(1--2):41--62, 2008.
+\newblock \href{https://doi.org/10.57262/die/1356039058}{\nolinkurl{doi:10.57262/die/1356039058}}.
+
+\bibitem{Rayleigh1918}
+Lord Rayleigh.
+\newblock Notes on the theory of lubrication.
+\newblock {\em The London, Edinburgh, and Dublin Philosophical Magazine and
+  Journal of Science}, 35(205):1--12, 1918.
+\newblock \href{https://doi.org/10.1080/14786440108635730}{\nolinkurl{doi:10.1080/14786440108635730}}.
+
+\bibitem{McAllisterRohdeMcAllister1979}
+Marialuisa~N. McAllister, Steve~M. Rohde, and Gregory~T. McAllister.
+\newblock Constructive solution of the 1918 problem of {Lord Rayleigh}.
+\newblock {\em Proceedings of the American Mathematical Society}, 76(1):60--66,
+  1979.
+\newblock \href{https://doi.org/10.1090/S0002-9939-1979-0534391-7}{\nolinkurl{doi:10.1090/S0002-9939-1979-0534391-7}}.
+
+\bibitem{Maday1968}
+Clarence~J. Maday.
+\newblock A bounded variable approach to the optimum slider bearing.
+\newblock {\em Journal of Lubrication Technology}, 90(1):240--242, 1968.
+\newblock \href{https://doi.org/10.1115/1.3601542}{\nolinkurl{doi:10.1115/1.3601542}}.
+
+\bibitem{Maday1970}
+Clarence~J. Maday.
+\newblock The maximum principle approach to the optimum one-dimensional journal
+  bearing.
+\newblock {\em Journal of Lubrication Technology}, 92(3):482--487, 1970.
+\newblock \href{https://doi.org/10.1115/1.3451447}{\nolinkurl{doi:10.1115/1.3451447}}.
+
+\bibitem{Rohde1972}
+Steve~M. Rohde.
+\newblock A demonstrably optimum one dimensional journal bearing.
+\newblock {\em Journal of Lubrication Technology}, 94(2):188--192, 1972.
+\newblock \href{https://doi.org/10.1115/1.3451682}{\nolinkurl{doi:10.1115/1.3451682}}.
+
+\bibitem{RohdeMcAllister1976}
+Steve~M. Rohde and Gregory~T. McAllister.
+\newblock On the optimization of fluid film bearings.
+\newblock {\em Proceedings of the Royal Society of London. A},
+  351(1667):481--497, 1976.
+\newblock \href{https://doi.org/10.1098/rspa.1976.0153}{\nolinkurl{doi:10.1098/rspa.1976.0153}}.
+
+\bibitem{BuscagliaJai2006}
+Gustavo~C. Buscaglia and Mohammed Jai.
+\newblock Optimization tools in the analysis of micro-textured lubricated
+  devices.
+\newblock {\em Inverse Problems in Science and Engineering}, 14(4):365--378,
+  2006.
+\newblock \href{https://doi.org/10.1080/17415970600573452}{\nolinkurl{doi:10.1080/17415970600573452}}.
+
+\bibitem{Stribeck1902}
+Richard Stribeck.
+\newblock {Die wesentlichen Eigenschaften der Gleit- und Rollenlager}.
+\newblock {\em Zeitschrift des Vereines deutscher Ingenieure}, 46:1341--1348,
+  1432--1438, 1463--1470, 1902.
+
+\bibitem{Rohde1972Friction}
+Steve~M. Rohde.
+\newblock The optimum slider bearing in terms of friction.
+\newblock {\em Journal of Lubrication Technology}, 94(3):275--279, 1972.
+\newblock \href{https://doi.org/10.1115/1.3451707}{\nolinkurl{doi:10.1115/1.3451707}}.
+
+\bibitem{BayadaChambat1986}
+Guy Bayada and Mich{\`e}le Chambat.
+\newblock The transition between the {Stokes} equations and the {Reynolds}
+  equation: a mathematical proof.
+\newblock {\em Applied Mathematics and Optimization}, 14:73--93, 1986.
+\newblock \href{https://doi.org/10.1007/bf01442229}{\nolinkurl{doi:10.1007/bf01442229}}.
+
+\bibitem{Bayada2026}
+Guy Bayada, Jos{\'e}~M. Rodr{\'i}guez, and Raquel Taboada-V{\'a}zquez.
+\newblock A generalized {Reynolds} model for lubrication between arbitrary
+  smooth surfaces.
+\newblock \href{https://arxiv.org/abs/2612.28391}{arXiv:2612.28391} [math.AP], 2026.
+
+\bibitem{DennisFai2026}
+Sarah Dennis and Thomas~G. Fai.
+\newblock Fast solver for the {Reynolds} equation on piecewise linear
+  geometries.
+\newblock \href{https://arxiv.org/abs/2601.20841}{arXiv:2601.20841} [math.NA], 2026.
+
+\bibitem{Feuillebois2009}
+Fran{\c{c}}ois Feuillebois, Martin~Z. Bazant, and Olga~I. Vinogradova.
+\newblock Effective slip over superhydrophobic surfaces in thin channels.
+\newblock {\em Physical Review Letters}, 102(2):026001, 2009.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.102.026001}{\nolinkurl{doi:10.1103/PhysRevLett.102.026001}}.
+
+\bibitem{Wang2003}
+Chang-Yi Wang.
+\newblock Flow over a surface with parallel grooves.
+\newblock {\em Physics of Fluids}, 15(5):1114--1121, 2003.
+\newblock \href{https://doi.org/10.1063/1.1560925}{\nolinkurl{doi:10.1063/1.1560925}}.
+
+\bibitem{Kamrin2010}
+Ken Kamrin, Martin~Z. Bazant, and Howard~A. Stone.
+\newblock Effective slip boundary conditions for arbitrary periodic surfaces:
+  the surface mobility tensor.
+\newblock {\em Journal of Fluid Mechanics}, 658:409--437, 2010.
+\newblock \href{https://doi.org/10.1017/S0022112010001801}{\nolinkurl{doi:10.1017/S0022112010001801}}.
+
+\bibitem{Nizkaya2014}
+Tatiana~V. Nizkaya, Evgeny~S. Asmolov, and Olga~I. Vinogradova.
+\newblock Gas cushion model and hydrodynamic boundary conditions for
+  superhydrophobic textures.
+\newblock {\em Physical Review E}, 90(4):043017, 2014.
+\newblock \href{https://doi.org/10.1103/PhysRevE.90.043017}{\nolinkurl{doi:10.1103/PhysRevE.90.043017}}.
+
+\bibitem{Grubin1949}
+A.~N. Grubin.
+\newblock Fundamentals of the hydrodynamic theory of lubrication of heavily
+  loaded cylindrical surfaces.
+\newblock In Kh.~F. Ketova, editor, {\em Investigation of the Contact of
+  Machine Components}, pages 115--166. TsNIITMASh, Moscow (DSIR Translation No.
+  337), 1949.
+
+\bibitem{DowsonHigginson1959}
+Duncan Dowson and Gordon~R. Higginson.
+\newblock A numerical solution to the elasto-hydrodynamic problem.
+\newblock {\em Journal of Mechanical Engineering Science}, 1(1):6--15, 1959.
+\newblock \href{https://doi.org/10.1243/jmes_jour_1959_001_004_02}{\nolinkurl{doi:10.1243/jmes_jour_1959_001_004_02}}.
+
+\bibitem{HamrockDowson1977}
+Bernard~J. Hamrock and Duncan Dowson.
+\newblock Isothermal elastohydrodynamic lubrication of point contacts: Part
+  {III}---fully flooded results.
+\newblock {\em Journal of Lubrication Technology}, 99(2):264--275, 1977.
+\newblock \href{https://doi.org/10.1115/1.3453074}{\nolinkurl{doi:10.1115/1.3453074}}.
+
+\bibitem{Stefan1874}
+Josef Stefan.
+\newblock Versuche {\"{u}}ber die scheinbare {Adh{\"{a}}sion}.
+\newblock {\em Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften in
+  Wien, Mathematisch-Naturwissenschaftliche Classe}, 69:713--735, 1874.
+
+\bibitem{Polya1948}
+George P{\'o}lya.
+\newblock Torsional rigidity, principal frequency, electrostatic capacity and
+  symmetrization.
+\newblock {\em Quarterly of Applied Mathematics}, 6(3):267--277, 1948.
+\newblock \href{https://doi.org/10.1090/qam/26817}{\nolinkurl{doi:10.1090/qam/26817}}.
+
+\bibitem{GerardVaretHillairet2012}
+David G{\'e}rard-Varet and Matthieu Hillairet.
+\newblock Computation of the drag force on a sphere close to a wall.
+\newblock {\em ESAIM: Mathematical Modelling and Numerical Analysis},
+  46(5):1201--1224, 2012.
+\newblock \href{https://doi.org/10.1051/m2an/2012001}{\nolinkurl{doi:10.1051/m2an/2012001}}.
+
+\bibitem{HolmbergErdemir2017}
+Kenneth Holmberg and Ali Erdemir.
+\newblock Influence of tribology on global energy consumption, costs and
+  emissions.
+\newblock {\em Friction}, 5(3):263--284, 2017.
+\newblock \href{https://doi.org/10.1007/s40544-017-0183-5}{\nolinkurl{doi:10.1007/s40544-017-0183-5}}.
+
+\bibitem{Guzek2012}
+Agata Guzek.
+\newblock PhD thesis, The University of Western Australia, 2012.
+\newblock Chapter~3, pp.~22--23.
+  \url{https://research-repository.uwa.edu.au/files/3245822/Guzek_Agata_2012.pdf}.
+
+\bibitem{Sneddon1965}
+Ian~N. Sneddon.
+\newblock The relation between load and penetration in the axisymmetric
+  {Boussinesq} problem for a punch of arbitrary profile.
+\newblock {\em International Journal of Engineering Science}, 3(1):47--57,
+  1965.
+\newblock \href{https://doi.org/10.1016/0020-7225(65)90019-4}{\nolinkurl{doi:10.1016/0020-7225(65)90019-4}}.
+
+\bibitem{Johnson1985}
+Kenneth~L. Johnson.
+\newblock {\em Contact Mechanics}.
+\newblock Cambridge University Press, 1985.
+
+\bibitem{Love1929}
+Augustus E.~H. Love.
+\newblock The stress produced in a semi-infinite solid by pressure on part of
+  the boundary.
+\newblock {\em Philosophical Transactions of the Royal Society of London.
+  Series A}, 228:377--420, 1929.
+\newblock \href{https://doi.org/10.1098/rsta.1929.0009}{\nolinkurl{doi:10.1098/rsta.1929.0009}}.
+
+\bibitem{Layton2026Lubricants}
+James Layton, Humberto Medina, Hasna Fadhila, and Benjamin~C. Rothwell.
+\newblock Experimental investigation of a highly loaded half-journal bearing.
+\newblock {\em Lubricants}, 14(2):76, 2026.
+\newblock \href{https://doi.org/10.3390/lubricants14020076}{\nolinkurl{doi:10.3390/lubricants14020076}}.
+
+\bibitem{Layton2026Zenodo}
+James Layton, Humberto Medina, Hasna Fadhila, and Benjamin Rothwell.
+\newblock Experimental investigation of a highly-loaded half-journal bearing.
+\newblock Zenodo, 2026.
+\newblock \href{https://doi.org/10.5281/zenodo.18375341}{\nolinkurl{doi:10.5281/zenodo.18375341}}.
+
+\bibitem{Omasta2026Lubricants}
+Milan Omasta, Tom{\'a}{\v{s}} Knoth, Petr {\v{S}}perka, Michal Haj{\v{z}}man,
+  Ivan K{\v{r}}upka, Pavel Polach, and Martin Hartl.
+\newblock Experimental study of the effect of surface texture in sliding
+  contacts using infrared thermography.
+\newblock {\em Lubricants}, 14(2):64, 2026.
+\newblock \href{https://doi.org/10.3390/lubricants14020064}{\nolinkurl{doi:10.3390/lubricants14020064}}.
+
+\bibitem{Omasta2025Zenodo}
+Milan Omasta, Tom{\'a}{\v{s}} Knoth, Petr {\v{S}}perka, Michal Haj{\v{z}}man,
+  Ivan K{\v{r}}upka, Pavel Polach, and Martin Hartl.
+\newblock Data for a publication ``experimental study of the effect of surface
+  texture in sliding contacts using infrared thermography''.
+\newblock Zenodo, 2025.
+\newblock \href{https://doi.org/10.5281/zenodo.17814593}{\nolinkurl{doi:10.5281/zenodo.17814593}}.
+
+\bibitem{BastidasAllmaier2024}
+Sophia Bastidas and Hannes Allmaier.
+\newblock Friction and wear in journal bearings: accurate testing and
+  simulation with an outlook on predictive maintenance with machine learning.
+\newblock In {\em Tribology}. IntechOpen, 2024.
+\newblock \href{https://doi.org/10.5772/intechopen.1003822}{\nolinkurl{doi:10.5772/intechopen.1003822}}.
+
+\bibitem{BastidasAllmaier2025Zenodo}
+Sophia Bastidas and Hannes Allmaier.
+\newblock {SoliDAIR} journal bearings dataset.
+\newblock Zenodo, 2025.
+\newblock \href{https://doi.org/10.5281/zenodo.17530066}{\nolinkurl{doi:10.5281/zenodo.17530066}}.
+
+\bibitem{Fehlberg2025TribLett}
+Maja Fehlberg, Dominik~S. Schmidt, Sairam Saikumar, M{\"u}ge Cavdan, Knut
+  Drewing, and Roland Bennewitz.
+\newblock A touch of {Stribeck} -- finger-pad friction in viscous liquid
+  spreading.
+\newblock {\em Tribology Letters}, 73(3):91, 2025.
+\newblock \href{https://doi.org/10.1007/s11249-025-02024-w}{\nolinkurl{doi:10.1007/s11249-025-02024-w}}.
+
+\bibitem{Fehlberg2025Zenodo}
+Maja Fehlberg, Dominik~Sebastian Schmidt, Sairam Saikumar, and M{\"u}ge Cavdan.
+\newblock Data set for manuscript ``a touch of {Stribeck} -- finger-pad
+  friction in viscous liquid spreading''.
+\newblock Zenodo, 2025.
+\newblock \href{https://doi.org/10.5281/zenodo.15365365}{\nolinkurl{doi:10.5281/zenodo.15365365}}.
+
+\bibitem{GartnerBrecher2023Zenodo}
+Marcus G{\"a}rtner, Christian Brecher, Stephan Neus, Hans-Martin Eckel, Andreas
+  Bartelt, Maik Hoppert, and Mohammad~Reza Ilkhani.
+\newblock The friction of radially loaded hybrid spindle bearings under high
+  speeds.
+\newblock Zenodo, 2023.
+\newblock \href{https://doi.org/10.5281/zenodo.7986707}{\nolinkurl{doi:10.5281/zenodo.7986707}}.
+
+\bibitem{MarcusMizel1972}
+Moshe Marcus and Victor~J. Mizel.
+\newblock Absolute continuity on tracks and mappings of {Sobolev} spaces.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 45:294--320, 1972.
+\newblock \href{https://doi.org/10.1007/bf00251378}{\nolinkurl{doi:10.1007/bf00251378}}.
+
+\bibitem{KinderlehrerStampacchia1980}
+David Kinderlehrer and Guido Stampacchia.
+\newblock {\em An Introduction to Variational Inequalities and Their
+  Applications}.
+\newblock SIAM, 2000.
+\newblock Originally published by Academic Press, 1980.
+\newblock \href{https://doi.org/10.1137/1.9780898719451}{\nolinkurl{doi:10.1137/1.9780898719451}}.
+
+\bibitem{GilbargTrudinger2001}
+David Gilbarg and Neil~S. Trudinger.
+\newblock {\em Elliptic Partial Differential Equations of Second Order}.
+\newblock Springer, 2nd edition, 2001.
+
+\bibitem{BhatiaDavis2000}
+Rajendra Bhatia and Chandler Davis.
+\newblock A better bound on the variance.
+\newblock {\em The American Mathematical Monthly}, 107(4):353--357, 2000.
+\newblock \href{https://doi.org/10.1080/00029890.2000.12005203}{\nolinkurl{doi:10.1080/00029890.2000.12005203}}.
+
+\bibitem{PolyaWeinstein1950}
+George P{\'o}lya and Alexander Weinstein.
+\newblock On the torsional rigidity of multiply connected cross-sections.
+\newblock {\em Annals of Mathematics}, 52(1):154--163, 1950.
+\newblock \href{https://doi.org/10.2307/1969516}{\nolinkurl{doi:10.2307/1969516}}.
+
+\bibitem{PolyaSzego1951}
+George P{\'o}lya and G{\'a}bor Szeg{\H{o}}.
+\newblock {\em Isoperimetric Inequalities in Mathematical Physics}.
+\newblock Princeton University Press, 1951.
+
+\bibitem{LiebLoss2001}
+Elliott~H. Lieb and Michael Loss.
+\newblock {\em Analysis}.
+\newblock American Mathematical Society, 2nd edition, 2001.
+
+\bibitem{FlemingRishel1960}
+Wendell~H. Fleming and Raymond Rishel.
+\newblock An integral formula for total gradient variation.
+\newblock {\em Archiv der Mathematik}, 11:218--222, 1960.
+\newblock \href{https://doi.org/10.1007/bf01236935}{\nolinkurl{doi:10.1007/bf01236935}}.
+
+\bibitem{FedererFleming1960}
+Herbert Federer and Wendell~H. Fleming.
+\newblock Normal and integral currents.
+\newblock {\em Annals of Mathematics}, 72(3):458--520, 1960.
+\newblock \href{https://doi.org/10.2307/1970227}{\nolinkurl{doi:10.2307/1970227}}.
+
+\bibitem{Mazya2011}
+Vladimir Maz'ya.
+\newblock {\em Sobolev Spaces with Applications to Elliptic Partial
+  Differential Equations}.
+\newblock Springer, 2nd edition, 2011.
+
+\bibitem{EvansGariepy2015}
+Lawrence~C. Evans and Ronald~F. Gariepy.
+\newblock {\em Measure Theory and Fine Properties of Functions}.
+\newblock CRC Press, revised edition, 2015.
+
+\bibitem{KellerRubenfeldMolyneux1967}
+Joseph~B. Keller, Lester~A. Rubenfeld, and John~E. Molyneux.
+\newblock Extremum principles for slow viscous flows with applications to
+  suspensions.
+\newblock {\em Journal of Fluid Mechanics}, 30(1):97--125, 1967.
+\newblock \href{https://doi.org/10.1017/s0022112067001326}{\nolinkurl{doi:10.1017/s0022112067001326}}.
+
+\bibitem{Temam2001}
+Roger Temam.
+\newblock {\em Navier--{Stokes} Equations: Theory and Numerical Analysis}.
+\newblock AMS Chelsea Publishing, 2001.
+
+\bibitem{Landkof1972}
+Naum~S. Landkof.
+\newblock {\em Foundations of Modern Potential Theory}.
+\newblock Springer-Verlag, 1972.
+\newblock \href{https://doi.org/10.1007/978-3-642-65183-0}{\nolinkurl{doi:10.1007/978-3-642-65183-0}}.
+
+\bibitem{Jung1901}
+Heinrich W.~E. Jung.
+\newblock {\"{U}}ber die kleinste {Kugel}, die eine r{\"{a}}umliche {Figur}
+  einschlie{\ss}t.
+\newblock {\em Journal f{\"{u}}r die reine und angewandte Mathematik},
+  123:241--257, 1901.
+
+\bibitem{KimKarrila1991}
+Sangtae Kim and Seppo~J. Karrila.
+\newblock {\em Microhydrodynamics: Principles and Selected Applications}.
+\newblock Butterworth-Heinemann, 1991.
+
+\end{thebibliography}
+
+\end{document}
